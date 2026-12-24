@@ -1049,7 +1049,8 @@
       "pairings": [
         "Quẩy nóng",
         "Trà đá"
-      ]
+      ],
+      "image": "./public/images/pho-bo.jpg"
     },
     {
       "id": "bun-cha",
@@ -1136,7 +1137,8 @@
       "pairings": [
         "Nem cua bể",
         "Trà đá"
-      ]
+      ],
+      "image": "./public/images/bun-cha.jpg"
     },
     {
       "id": "bun-bo-hue",
@@ -1223,7 +1225,8 @@
       "pairings": [
         "Rau sống Huế",
         "Chả cua"
-      ]
+      ],
+      "image": "./public/images/bun-bo-hue.jpg"
     },
     {
       "id": "bun-rieu-cua",
@@ -1310,7 +1313,8 @@
       "pairings": [
         "Quẩy nóng",
         "Rau sống"
-      ]
+      ],
+      "image": "./public/images/bun-rieu-cua.jpg"
     },
     {
       "id": "hu-tieu-nam-vang",
@@ -1397,7 +1401,8 @@
       "pairings": [
         "Bánh quẩy",
         "Nước tương ớt"
-      ]
+      ],
+      "image": "./public/images/hu-tieu-nam-vang.jpg"
     },
     {
       "id": "mi-quang",
@@ -1485,7 +1490,8 @@
       "pairings": [
         "Bánh tráng nướng",
         "Ớt xanh"
-      ]
+      ],
+      "image": "./public/images/mi-quang.jpg"
     },
     {
       "id": "banh-canh-cua",
@@ -1572,7 +1578,8 @@
       "pairings": [
         "Bánh quẩy",
         "Nước mắm ớt"
-      ]
+      ],
+      "image": "./public/images/banh-canh-cua.jpg"
     },
     {
       "id": "chao-long",
@@ -1659,7 +1666,8 @@
       "pairings": [
         "Quẩy nóng",
         "Nước mắm gừng"
-      ]
+      ],
+      "image": "./public/images/chao-long.jpg"
     },
     {
       "id": "bun-dau-mam-tom",
@@ -1746,7 +1754,8 @@
       "pairings": [
         "Trà đá",
         "Dưa chuột"
-      ]
+      ],
+      "image": "./public/images/bun-dau-mam-tom.jpg"
     },
     {
       "id": "pho-ga",
@@ -1827,7 +1836,8 @@
       "pairings": [
         "Quẩy nóng",
         "Muối tiêu chanh"
-      ]
+      ],
+      "image": "./public/images/pho-ga.jpg"
     },
     {
       "id": "ca-kho-to",
@@ -1915,7 +1925,8 @@
       "pairings": [
         "Cơm trắng",
         "Rau luộc"
-      ]
+      ],
+      "image": "./public/images/ca-kho-to.jpg"
     },
     {
       "id": "suon-xao-chua-ngot",
@@ -2002,7 +2013,8 @@
       "pairings": [
         "Cơm trắng",
         "Dưa chuột"
-      ]
+      ],
+      "image": "./public/images/suon-xao-chua-ngot.jpg"
     },
     {
       "id": "ga-kho-gung",
@@ -2090,7 +2102,8 @@
       "pairings": [
         "Cơm trắng",
         "Rau luộc"
-      ]
+      ],
+      "image": "./public/images/ga-kho-gung.jpg"
     },
     {
       "id": "thit-ram-man-ngot",
@@ -2178,7 +2191,8 @@
       "pairings": [
         "Cơm trắng",
         "Dưa chua"
-      ]
+      ],
+      "image": "./public/images/thit-ram-man-ngot.jpg"
     },
     {
       "id": "ca-ran-sot-ca",
@@ -2265,7 +2279,8 @@
       "pairings": [
         "Cơm trắng",
         "Rau muống luộc"
-      ]
+      ],
+      "image": "./public/images/ca-ran-sot-ca.jpg"
     },
     {
       "id": "bo-luc-lac",
@@ -2353,7 +2368,8 @@
       "pairings": [
         "Khoai tây chiên",
         "Xà lách dầu giấm"
-      ]
+      ],
+      "image": "./public/images/bo-luc-lac.jpg"
     },
     {
       "id": "tom-rim-thit",
@@ -2440,7 +2456,8 @@
       "pairings": [
         "Cơm trắng",
         "Canh rau"
-      ]
+      ],
+      "image": "./public/images/tom-rim-thit.jpg"
     },
     {
       "id": "ga-nuong-sa-ot",
@@ -2530,7 +2547,8 @@
       "pairings": [
         "Xôi trắng",
         "Dưa chuột"
-      ]
+      ],
+      "image": "./public/images/ga-nuong-sa-ot.jpg"
     },
     {
       "id": "dau-phu-nhoi-thit",
@@ -2617,7 +2635,8 @@
       "pairings": [
         "Cơm trắng",
         "Rau muống luộc"
-      ]
+      ],
+      "image": "./public/images/dau-phu-nhoi-thit.jpg"
     },
     {
       "id": "trung-duc-thit",
@@ -2698,7 +2717,8 @@
       "pairings": [
         "Cơm trắng",
         "Dưa chua"
-      ]
+      ],
+      "image": "./public/images/trung-duc-thit.jpg"
     },
     {
       "id": "cha-la-lot",
@@ -2779,7 +2799,8 @@
       "pairings": [
         "Bún tươi",
         "Nước mắm chua ngọt"
-      ]
+      ],
+      "image": "./public/images/cha-la-lot.jpg"
     },
     {
       "id": "bo-kho",
@@ -2867,7 +2888,8 @@
       "pairings": [
         "Bánh mì giòn",
         "Muối tiêu chanh"
-      ]
+      ],
+      "image": "./public/images/bo-kho.jpg"
     },
     {
       "id": "ca-loc-nuong-trui",
@@ -2948,7 +2970,8 @@
       "pairings": [
         "Bánh tráng cuốn",
         "Mắm me"
-      ]
+      ],
+      "image": "./public/images/ca-loc-nuong-trui.jpg"
     },
     {
       "id": "vit-om-sau",
@@ -3035,7 +3058,8 @@
       "pairings": [
         "Bún tươi",
         "Rau rút"
-      ]
+      ],
+      "image": "./public/images/vit-om-sau.jpg"
     },
     {
       "id": "nem-ran",
@@ -3122,7 +3146,8 @@
       "pairings": [
         "Bún tươi",
         "Nước mắm chua ngọt"
-      ]
+      ],
+      "image": "./public/images/nem-ran.jpg"
     },
     {
       "id": "canh-chua-ca-loc",
@@ -3210,7 +3235,8 @@
       "pairings": [
         "Cơm trắng",
         "Cá kho tộ"
-      ]
+      ],
+      "image": "./public/images/canh-chua-ca-loc.jpg"
     },
     {
       "id": "canh-cua-rau-day",
@@ -3291,7 +3317,8 @@
       "pairings": [
         "Cà pháo muối",
         "Thịt rang cháy cạnh"
-      ]
+      ],
+      "image": "./public/images/canh-cua-rau-day.jpg"
     },
     {
       "id": "canh-suon-nau-sau",
@@ -3373,7 +3400,8 @@
       "pairings": [
         "Cơm trắng",
         "Rau muống xào tỏi"
-      ]
+      ],
+      "image": "./public/images/canh-suon-nau-sau.jpg"
     },
     {
       "id": "canh-bi-do-thit-bam",
@@ -3455,7 +3483,8 @@
       "pairings": [
         "Cơm trắng",
         "Cá kho tộ"
-      ]
+      ],
+      "image": "./public/images/canh-bi-do-thit-bam.jpg"
     },
     {
       "id": "rau-muong-xao-toi",
@@ -3531,7 +3560,8 @@
       "pairings": [
         "Cơm trắng",
         "Thịt kho tàu"
-      ]
+      ],
+      "image": "./public/images/rau-muong-xao-toi.jpg"
     },
     {
       "id": "nom-hoa-chuoi",
@@ -3612,7 +3642,8 @@
       "pairings": [
         "Bánh đa nướng",
         "Nem rán"
-      ]
+      ],
+      "image": "./public/images/nom-hoa-chuoi.jpg"
     },
     {
       "id": "goi-ga-bap-cai",
@@ -3693,7 +3724,8 @@
       "pairings": [
         "Cháo gà",
         "Bánh phồng tôm"
-      ]
+      ],
+      "image": "./public/images/goi-ga-bap-cai.jpg"
     },
     {
       "id": "goi-ngo-sen",
@@ -3774,7 +3806,8 @@
       "pairings": [
         "Bánh phồng tôm",
         "Cháo gà"
-      ]
+      ],
+      "image": "./public/images/goi-ngo-sen.jpg"
     },
     {
       "id": "ca-tim-nuong-mo-hanh",
@@ -3849,7 +3882,8 @@
       "pairings": [
         "Cơm trắng",
         "Thịt nướng"
-      ]
+      ],
+      "image": "./public/images/ca-tim-nuong-mo-hanh.jpg"
     },
     {
       "id": "muop-dang-xao-trung",
@@ -3930,7 +3964,8 @@
       "pairings": [
         "Cơm trắng",
         "Canh bí đỏ"
-      ]
+      ],
+      "image": "./public/images/muop-dang-xao-trung.jpg"
     },
     {
       "id": "banh-mi-thit-nuong",
@@ -4018,7 +4053,8 @@
       "pairings": [
         "Cà phê sữa đá",
         "Trà đá"
-      ]
+      ],
+      "image": "./public/images/banh-mi-thit-nuong.jpg"
     },
     {
       "id": "banh-xeo-mien-tay",
@@ -4105,7 +4141,8 @@
       "pairings": [
         "Rau sống",
         "Nước mắm chua ngọt"
-      ]
+      ],
+      "image": "./public/images/banh-xeo-mien-tay.jpg"
     },
     {
       "id": "banh-cuon-nhan-thit",
@@ -4192,7 +4229,8 @@
       "pairings": [
         "Chả quế",
         "Trà nóng"
-      ]
+      ],
+      "image": "./public/images/banh-cuon-nhan-thit.jpg"
     },
     {
       "id": "goi-cuon-tom-thit",
@@ -4273,7 +4311,8 @@
       "pairings": [
         "Tương đậu phộng",
         "Trà đá"
-      ]
+      ],
+      "image": "./public/images/goi-cuon-tom-thit.jpg"
     },
     {
       "id": "banh-beo-hue",
@@ -4355,7 +4394,8 @@
       "pairings": [
         "Nước mắm ngọt",
         "Trà nóng"
-      ]
+      ],
+      "image": "./public/images/banh-beo-hue.jpg"
     },
     {
       "id": "banh-khot-vung-tau",
@@ -4437,7 +4477,8 @@
       "pairings": [
         "Rau sống",
         "Nước mắm chua ngọt"
-      ]
+      ],
+      "image": "./public/images/banh-khot-vung-tau.jpg"
     },
     {
       "id": "xoi-ga-xe",
@@ -4519,7 +4560,8 @@
       "pairings": [
         "Trà nóng",
         "Dưa chuột"
-      ]
+      ],
+      "image": "./public/images/xoi-ga-xe.jpg"
     },
     {
       "id": "xoi-gac",
@@ -4607,7 +4649,8 @@
       "pairings": [
         "Giò lụa",
         "Trà nóng"
-      ]
+      ],
+      "image": "./public/images/xoi-gac.jpg"
     },
     {
       "id": "che-buoi",
@@ -4689,7 +4732,8 @@
       "pairings": [
         "Đá bào",
         "Nước cốt dừa"
-      ]
+      ],
+      "image": "./public/images/che-buoi.jpg"
     },
     {
       "id": "che-dau-xanh-danh",
@@ -4771,7 +4815,8 @@
       "pairings": [
         "Nước cốt dừa",
         "Đá bào"
-      ]
+      ],
+      "image": "./public/images/che-dau-xanh-danh.jpg"
     },
     {
       "id": "che-hat-sen-long-nhan",
@@ -4853,7 +4898,8 @@
       "pairings": [
         "Trà sen",
         "Đá viên"
-      ]
+      ],
+      "image": "./public/images/che-hat-sen-long-nhan.jpg"
     },
     {
       "id": "che-ba-mau",
@@ -4935,7 +4981,8 @@
       "pairings": [
         "Đá bào",
         "Nước cốt dừa"
-      ]
+      ],
+      "image": "./public/images/che-ba-mau.jpg"
     },
     {
       "id": "tao-pho-nuoc-duong",
@@ -5017,7 +5064,8 @@
       "pairings": [
         "Trân châu",
         "Trà nóng"
-      ]
+      ],
+      "image": "./public/images/tao-pho-nuoc-duong.jpg"
     },
     {
       "id": "sua-chua-nep-cam",
@@ -5099,7 +5147,8 @@
       "pairings": [
         "Đá bào",
         "Dừa nạo"
-      ]
+      ],
+      "image": "./public/images/sua-chua-nep-cam.jpg"
     },
     {
       "id": "ca-phe-sua-da",
@@ -5175,7 +5224,8 @@
       "pairings": [
         "Bánh mì thịt nướng",
         "Bánh flan"
-      ]
+      ],
+      "image": "./public/images/ca-phe-sua-da.jpg"
     }
   ],
   "feasts": [

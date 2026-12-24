@@ -9,13 +9,13 @@
   const PAGE_SIZE = 12;
 
   const IMAGE_KEY_MAP = {
-    'mon-nuoc': './public/images/canh-mang-mong-gio.jpg',
-    'mon-kho': './public/images/thit-kho-tau.jpg',
-    'mon-nuong': './public/images/thit-ngam-mam.jpg',
+    'mon-nuoc': './public/images/cat-mon-nuoc.jpg',
+    'mon-kho': './public/images/cat-mon-kho.jpg',
+    'mon-nuong': './public/images/cat-mon-nuong.jpg',
     'canh-chua': './public/images/cat-canh-chua.jpg',
-    'goi-rau': './public/images/dua-mon.jpg',
-    'banh-an-vat': './public/images/banh-tet.jpg',
-    'che-trang-mieng': './public/images/thit-dong.jpg'
+    'goi-rau': './public/images/cat-goi-rau.jpg',
+    'banh-an-vat': './public/images/cat-banh-an-vat.jpg',
+    'che-trang-mieng': './public/images/cat-che-trang-mieng.jpg'
   };
 
   function resolveImage(dish) {

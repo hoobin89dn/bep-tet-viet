@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bếp Tết Việt — Hướng dẫn nấu ăn ngày Tết ba miền</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%23A6261E'/%3E%3Ctext x='32' y='41' text-anchor='middle' font-size='30' fill='%23FAF6EE'%3E%E2%9D%96%3C/text%3E%3C/svg%3E" />
+  <meta name="description" content="Khám phá công thức nấu ăn ngày Tết chuẩn vị ba miền Bắc – Trung – Nam. Hướng dẫn từng bước trực quan, quy đổi khẩu phần tự động, đồng hồ đếm ngược và danh sách đi chợ tiện lợi." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Cormorant+Garamond:ital,wght@0,600;0,700;1,500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./src/styles.css" />
+</head>
+<body>
+  <!-- Top Navigation -->
+  <header class="site-header" id="siteHeader">
+    <div class="container header-inner">
+      <a href="#top" class="brand" aria-label="Bếp Tết Việt - Trang chủ">
+        <span class="brand-mark" aria-hidden="true">❖</span>
+        <span class="brand-text">
+          <strong>Bếp Tết Việt</strong>
+          <small>Ẩm thực sum vầy</small>
+        </span>
+      </a>
+
+      <nav class="main-nav" aria-label="Điều hướng chính">
+        <a href="#mon-tet">Món Tết</a>
+        <a href="#mam-co">Mâm Cỗ 3 Miền</a>
+        <button class="nav-btn" id="openSavedBtn" type="button">
+          Đã lưu <span class="badge-count" id="savedCount">0</span>
+        </button>
+      </nav>
+
+      <button class="cart-btn" id="openShoppingBtn" type="button" aria-label="Mở danh sách đi chợ">
+        <span class="cart-icon" aria-hidden="true">🧺</span>
+        <span class="cart-label">Đi chợ</span>
+        <span class="badge-count accent" id="shoppingCount">0</span>
+      </button>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero Editorial Section -->
+    <section class="hero">
+      <div class="hero-media">
+        <img src="./public/images/hero-tet-feast.jpg" alt="Mâm cỗ ngày Tết Việt Nam với bánh chưng xanh, thịt kho tàu trứng vịt và dưa hành" />
+        <div class="hero-scrim"></div>
+      </div>
+      <div class="container hero-content">
+        <p class="eyebrow">Cẩm nang bếp xuân • Bắc – Trung – Nam</p>
+        <h1 class="hero-title">Tinh hoa mâm cỗ<br /><em>ngày Tết Việt</em></h1>
+        <p class="hero-subtitle">
+          Hướng dẫn từng bước trực quan, tự động quy đổi khẩu phần, tích hợp đồng hồ đếm ngược và danh sách đi chợ cho 9 món Tết truyền thống.
+        </p>
+        <div class="hero-actions">
+          <a href="#mon-tet" class="btn btn-primary">Khám phá công thức</a>
+          <a href="#mam-co" class="btn btn-ghost">Gợi ý mâm cỗ</a>
+        </div>
+        <div class="hero-stats" aria-label="Thống kê nội dung">
+          <div><strong>9</strong><span>Món Tết chọn lọc</span></div>
+          <div><strong>3</strong><span>Miền Bắc • Trung • Nam</span></div>
+          <div><strong>Timer</strong><span>Bấm giờ từng bước</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Recipes Explorer -->
+    <section class="section" id="mon-tet">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="section-kicker">Bộ sưu tập Tết</p>
+            <h2 class="section-title">Chọn món cho gian bếp nhà bạn</h2>
+          </div>
+          <div class="search-wrap">
+            <span class="search-icon" aria-hidden="true">⌕</span>
+            <input type="search" id="searchInput" placeholder="Tìm món, nguyên liệu (vd: thịt ba chỉ, măng...)" aria-label="Tìm kiếm món ăn hoặc nguyên liệu" />
+          </div>
+        </div>
+
+        <!-- Region & Category Filters -->
+        <div class="filter-bar">
+          <div class="pill-group" id="regionFilters" role="tablist" aria-label="Lọc theo vùng miền">
+            <button class="pill active" data-region="all" type="button">Tất cả miền</button>
+            <button class="pill" data-region="Miền Bắc" type="button">Miền Bắc</button>
+            <button class="pill" data-region="Miền Trung" type="button">Miền Trung</button>
+            <button class="pill" data-region="Miền Nam" type="button">Miền Nam</button>
+          </div>
+
+          <div class="filter-right">
+            <select id="categoryFilter" class="select-clean" aria-label="Lọc theo loại món">
+              <option value="all">Tất cả loại món</option>
+              <option value="Bánh Tết">Bánh Tết</option>
+              <option value="Món chính">Món chính</option>
+              <option value="Canh">Canh</option>
+              <option value="Món ăn kèm">Món ăn kèm</option>
+            </select>
+            <select id="sortFilter" class="select-clean" aria-label="Sắp xếp món ăn">
+              <option value="default">Thứ tự gợi ý</option>
+              <option value="time-asc">Nấu nhanh nhất</option>
+              <option value="difficulty">Độ khó: Dễ → Khó</option>
+            </select>
+          </div>
+        </div>
+
+        <p class="results-meta" id="resultsMeta">Đang hiển thị 9 món ăn</p>
+
+        <!-- Recipe Grid -->
+        <div class="recipe-grid" id="recipeGrid" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <!-- Curated 3-Region Feast Planner -->
+    <section class="section feast-section" id="mam-co">
+      <div class="container">
+        <div class="section-head center">
+          <p class="section-kicker">Lên kế hoạch nhanh</p>
+          <h2 class="section-title">Gợi ý Mâm Cỗ Tết Ba Miền</h2>
+          <p class="section-desc">
+            Chọn một mâm cỗ truyền thống để xem lịch chuẩn bị trước Tết và gom toàn bộ nguyên liệu vào danh sách đi chợ chỉ với 1 lần bấm.
+          </p>
+        </div>
+
+        <div class="feast-grid" id="feastGrid"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <strong class="footer-brand">Bếp Tết Việt</strong>
+        <p>Dự án ẩm thực số — Dữ liệu công thức được chuẩn hóa bởi <strong>Muse</strong>, hình ảnh minh họa bởi <strong>AI</strong>.</p>
+      </div>
+      <div class="footer-links">
+        <a href="#mon-tet">9 Món Tết</a>
+        <a href="#mam-co">Mâm Cỗ 3 Miền</a>
+        <a href="#top">Lên đầu trang ↑</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Active Floating Timer Bar -->
+  <div class="floating-timer hidden" id="floatingTimer" role="status" aria-live="polite">
+    <div class="ft-info">
+      <span class="ft-label" id="ftLabel">Đồng hồ nấu</span>
+      <strong class="ft-time" id="ftTime">00:00</strong>
+    </div>
+    <div class="ft-actions">
+      <button type="button" class="ft-btn" id="ftToggleBtn">Tạm dừng</button>
+      <button type="button" class="ft-btn ghost" id="ftCloseBtn" aria-label="Đóng đồng hồ">✕</button>
+    </div>
+  </div>
+
+  <!-- Recipe Detail & Cooking Mode Modal -->
+  <div class="modal-backdrop hidden" id="recipeModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-panel">
+      <button class="modal-close" id="closeModalBtn" type="button" aria-label="Đóng công thức">✕</button>
+      <div class="modal-body" id="modalBody"></div>
+    </div>
+  </div>
+
+  <!-- Shopping List / Saved Drawer -->
+  <div class="drawer-backdrop hidden" id="drawerBackdrop">
+    <aside class="drawer-panel" id="drawerPanel" role="dialog" aria-modal="true" aria-label="Danh sách">
+      <div class="drawer-head">
+        <h3 id="drawerTitle">Danh sách đi chợ</h3>
+        <button class="drawer-close" id="closeDrawerBtn" type="button" aria-label="Đóng ngăn kéo">✕</button>
+      </div>
+      <div class="drawer-body" id="drawerBody"></div>
+    </aside>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast hidden" id="toast" role="status" aria-live="polite"></div>
+
+  <!-- Scripts (works on both file:// and http://localhost) -->
+  <script src="./src/data/recipes.js"></script>
+  <script src="./src/cook-utils.js"></script>
+  <script src="./src/app.js"></script>
+</body>
+</html>

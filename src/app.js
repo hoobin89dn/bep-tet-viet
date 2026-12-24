@@ -5,23 +5,42 @@
   const DATA = window.TET_RECIPES_DATA || { dishes: [], feasts: [] };
   const U = window.CookUtils;
   const DISHES = DATA.dishes || [];
-  const FEASTS = DATA.feasts || [];
+  const TET_FEASTS = DATA.feasts || [];
   const PAGE_SIZE = 12;
 
-  const IMAGE_KEY_MAP = {
-    'mon-nuoc': './public/images/cat-mon-nuoc.jpg',
-    'mon-kho': './public/images/cat-mon-kho.jpg',
-    'mon-nuong': './public/images/cat-mon-nuong.jpg',
-    'canh-chua': './public/images/cat-canh-chua.jpg',
-    'goi-rau': './public/images/cat-goi-rau.jpg',
-    'banh-an-vat': './public/images/cat-banh-an-vat.jpg',
-    'che-trang-mieng': './public/images/cat-che-trang-mieng.jpg'
-  };
+  const DAILY_COMBOS = [
+    {
+      region: 'Cơm nhà 30–40 phút',
+      title: 'Cơm Chiều Nhanh Gọn',
+      subtitle: 'Bộ 3 món dễ nấu, đủ đạm – rau – canh cho bữa tối trong tuần',
+      dishIds: ['thit-ram-man-ngot', 'canh-bi-do-thit-bam', 'rau-muong-xao-toi'],
+      timelineNote: 'Ướp thịt ram trước 15 phút, song song nấu canh bí đỏ và xào rau muống ở lửa lớn.'
+    },
+    {
+      region: 'Miền Tây & Đậm Đà',
+      title: 'Mâm Cơm Miền Tây',
+      subtitle: 'Cá kho tộ mặn ngọt ăn cùng canh chua cá lóc thanh mát và rau giòn',
+      dishIds: ['ca-kho-to', 'canh-chua-ca-loc', 'muop-dang-xao-trung'],
+      timelineNote: 'Kho cá tộ lửa nhỏ 40 phút, trong lúc đó sơ chế và nấu canh chua cá lóc cho nóng.'
+    },
+    {
+      region: 'Cuối Tuần Sum Vầy',
+      title: 'Bữa Tiệc Cuối Tuần',
+      subtitle: 'Bún chả Hà Nội, gỏi ngó sen giòn mát và chè hạt sen thanh tao',
+      dishIds: ['bun-cha', 'goi-ngo-sen', 'che-hat-sen-long-nhan'],
+      timelineNote: 'Nấu chè hạt sen trước để lạnh, trộn gỏi ngó sen trước bữa ăn 10 phút, nướng chả sau cùng.'
+    }
+  ];
+
+  const PANTRY_ITEMS = [
+    'Thịt ba chỉ', 'Thịt gà', 'Thịt bò', 'Tôm', 'Trứng',
+    'Cá', 'Đậu phụ', 'Cà chua', 'Hành lá', 'Mộc nhĩ',
+    'Sả', 'Bún', 'Gạo nếp', 'Nước cốt dừa'
+  ];
 
   function resolveImage(dish) {
     if (dish.image) return dish.image;
-    if (dish.imageKey && IMAGE_KEY_MAP[dish.imageKey]) return IMAGE_KEY_MAP[dish.imageKey];
-    return './public/images/hero-tet-feast.jpg';
+    return './public/images/' + dish.id + '.jpg';
   }
 
   const STORAGE_KEYS = {
@@ -48,12 +67,20 @@
     category: 'all',
     sort: 'default',
     query: '',
+    pantry: [],
+    feastTab: 'daily',
     visibleCount: PAGE_SIZE,
     saved: readStore(STORAGE_KEYS.saved, []),
     shopping: readStore(STORAGE_KEYS.shopping, []),
     progress: readStore(STORAGE_KEYS.progress, {}),
     activeDishId: null,
     targetServings: 4,
+    cookMode: {
+      active: false,
+      dishId: null,
+      stepIdx: 0,
+      wakeLock: null
+    },
     timer: {
       intervalId: null,
       remaining: 0,
@@ -66,6 +93,9 @@
     heroDishCount: document.getElementById('heroDishCount'),
     recipeGrid: document.getElementById('recipeGrid'),
     feastGrid: document.getElementById('feastGrid'),
+    feastTabs: document.getElementById('feastTabs'),
+    pantryChips: document.getElementById('pantryChips'),
+    clearPantryBtn: document.getElementById('clearPantryBtn'),
     resultsMeta: document.getElementById('resultsMeta'),
     loadMoreWrap: document.getElementById('loadMoreWrap'),
     loadMoreBtn: document.getElementById('loadMoreBtn'),
@@ -90,6 +120,15 @@
     ftTime: document.getElementById('ftTime'),
     ftToggleBtn: document.getElementById('ftToggleBtn'),
     ftCloseBtn: document.getElementById('ftCloseBtn'),
+    cookOverlay: document.getElementById('cookOverlay'),
+    cookDishName: document.getElementById('cookDishName'),
+    cookWakeBadge: document.getElementById('cookWakeBadge'),
+    cookExitBtn: document.getElementById('cookExitBtn'),
+    cookProgressFill: document.getElementById('cookProgressFill'),
+    cookStage: document.getElementById('cookStage'),
+    cookPrevBtn: document.getElementById('cookPrevBtn'),
+    cookNextBtn: document.getElementById('cookNextBtn'),
+    cookCounter: document.getElementById('cookCounter'),
     toast: document.getElementById('toast')
   };
 
@@ -118,6 +157,12 @@
     return 3;
   }
 
+  function countPantryMatches(dish) {
+    if (!state.pantry.length) return 0;
+    const ingText = (dish.ingredients || []).map(i => i.item).join(' ').toLowerCase();
+    return state.pantry.reduce((sum, p) => sum + (ingText.includes(p.toLowerCase()) ? 1 : 0), 0);
+  }
+
   function getFilteredDishes() {
     const q = state.query.trim().toLowerCase();
     let list = DISHES.filter(d => {
@@ -131,10 +176,13 @@
         ].join(' ').toLowerCase();
         if (!hay.includes(q)) return false;
       }
+      if (state.pantry.length && countPantryMatches(d) === 0) return false;
       return true;
     });
 
-    if (state.sort === 'time-asc') {
+    if (state.pantry.length) {
+      list = [...list].sort((a, b) => countPantryMatches(b) - countPantryMatches(a));
+    } else if (state.sort === 'time-asc') {
       list = [...list].sort((a, b) => (a.prepMinutes + a.cookMinutes) - (b.prepMinutes + b.cookMinutes));
     } else if (state.sort === 'difficulty') {
       list = [...list].sort((a, b) => diffRank(a.difficulty) - diffRank(b.difficulty));
@@ -147,6 +195,28 @@
     els.savedCount.textContent = String(state.saved.length);
     const unchecked = state.shopping.filter(i => !i.checked).length;
     els.shoppingCount.textContent = String(unchecked);
+  }
+
+  function renderPantry() {
+    els.pantryChips.innerHTML = PANTRY_ITEMS.map(item => {
+      const active = state.pantry.includes(item);
+      return `<button type="button" class="pantry-chip ${active ? 'active' : ''}" data-pantry="${escapeHtml(item)}">${escapeHtml(item)}</button>`;
+    }).join('');
+    els.clearPantryBtn.classList.toggle('hidden', state.pantry.length === 0);
+
+    els.pantryChips.querySelectorAll('[data-pantry]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const val = btn.dataset.pantry;
+        if (state.pantry.includes(val)) {
+          state.pantry = state.pantry.filter(x => x !== val);
+        } else {
+          state.pantry.push(val);
+        }
+        state.visibleCount = PAGE_SIZE;
+        renderPantry();
+        renderRecipes();
+      });
+    });
   }
 
   function toggleSave(dishId, e) {
@@ -167,13 +237,14 @@
   function renderRecipes() {
     const fullList = getFilteredDishes();
     const visible = fullList.slice(0, state.visibleCount);
-    els.resultsMeta.textContent = `Đang hiển thị ${visible.length} / ${fullList.length} món (tổng ${DISHES.length} công thức)`;
+    const pantryNote = state.pantry.length ? ` • lọc theo ${state.pantry.length} nguyên liệu tủ lạnh` : '';
+    els.resultsMeta.textContent = `Đang hiển thị ${visible.length} / ${fullList.length} món (tổng ${DISHES.length} công thức)${pantryNote}`;
 
     if (!fullList.length) {
       els.recipeGrid.innerHTML = `
         <div class="empty-state">
           <p><strong>Không tìm thấy món ăn phù hợp.</strong></p>
-          <p>Hãy thử xóa từ khóa hoặc chuyển bộ lọc về "Tất cả miền".</p>
+          <p>Hãy thử bớt nguyên liệu tủ lạnh hoặc chuyển bộ lọc về "Tất cả miền".</p>
         </div>
       `;
       els.loadMoreWrap.classList.add('hidden');
@@ -184,6 +255,10 @@
       const saved = state.saved.includes(d.id);
       const totalMin = (d.prepMinutes || 0) + (d.cookMinutes || 0);
       const occ = d.occasion || 'Món Tết';
+      const matches = countPantryMatches(d);
+      const matchHtml = matches > 0
+        ? `<span class="match-badge">✓ Khớp ${matches}/${state.pantry.length} nguyên liệu</span>`
+        : '';
       return `
         <article class="recipe-card" data-dish-id="${escapeHtml(d.id)}">
           <div class="card-media">
@@ -198,6 +273,7 @@
             </button>
           </div>
           <div class="card-body">
+            ${matchHtml}
             <h3 class="card-title">${escapeHtml(d.name)}</h3>
             <p class="card-desc">${escapeHtml(d.shortDesc)}</p>
             <div class="card-meta">
@@ -227,7 +303,8 @@
   }
 
   function renderFeasts() {
-    els.feastGrid.innerHTML = FEASTS.map((f, idx) => {
+    const activeList = state.feastTab === 'daily' ? DAILY_COMBOS : TET_FEASTS;
+    els.feastGrid.innerHTML = activeList.map((f, idx) => {
       const dishesHtml = (f.dishIds || []).map(id => {
         const d = DISHES.find(x => x.id === id);
         if (!d) return '';
@@ -245,7 +322,7 @@
           <h3>${escapeHtml(f.title)}</h3>
           <p class="feast-sub">${escapeHtml(f.subtitle)}</p>
           <div class="feast-dishes">${dishesHtml}</div>
-          <p class="feast-timeline"><strong>Lịch chuẩn bị:</strong> ${escapeHtml(f.timelineNote)}</p>
+          <p class="feast-timeline"><strong>Gợi ý chuẩn bị:</strong> ${escapeHtml(f.timelineNote)}</p>
           <button class="btn btn-secondary" data-add-feast="${idx}" type="button">
             + Thêm cả mâm vào giỏ đi chợ
           </button>
@@ -258,8 +335,8 @@
     });
     els.feastGrid.querySelectorAll('[data-add-feast]').forEach(btn => {
       btn.addEventListener('click', () => {
-        const feast = FEASTS[Number(btn.dataset.addFeast)];
-        if (feast) addDishesToShopping(feast.dishIds, 6, feast.title);
+        const feast = activeList[Number(btn.dataset.addFeast)];
+        if (feast) addDishesToShopping(feast.dishIds, state.feastTab === 'daily' ? 4 : 6, feast.title);
       });
     });
   }
@@ -302,11 +379,14 @@
     return state.progress[dishId];
   }
 
-  function openRecipeModal(dishId) {
+  function openRecipeModal(dishId, updateHash = true) {
     const dish = DISHES.find(d => d.id === dishId);
     if (!dish) return;
     state.activeDishId = dishId;
     state.targetServings = dish.baseServings || 4;
+    if (updateHash && window.location.hash !== `#mon=${dishId}`) {
+      history.replaceState(null, '', `#mon=${dishId}`);
+    }
     renderModalContent(dish);
     els.recipeModal.classList.remove('hidden');
     document.body.style.overflow = 'hidden';
@@ -316,6 +396,20 @@
     els.recipeModal.classList.add('hidden');
     document.body.style.overflow = '';
     state.activeDishId = null;
+    if (window.location.hash.startsWith('#mon=')) {
+      history.replaceState(null, '', window.location.pathname + window.location.search);
+    }
+  }
+
+  function shareDishLink(dish) {
+    const url = `${window.location.origin}${window.location.pathname}#mon=${dish.id}`;
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(url).then(() => {
+        showToast(`Đã sao chép link: ${dish.name}`);
+      }).catch(() => showToast(`Link: ${url}`));
+    } else {
+      showToast(`Link: ${url}`);
+    }
   }
 
   function renderModalContent(dish) {
@@ -398,6 +492,12 @@
       </div>
 
       <div class="modal-content">
+        <div class="modal-hero-actions">
+          <button type="button" class="btn btn-secondary btn-sm" id="startCookModeBtn">🍳 Nấu toàn màn hình</button>
+          <button type="button" class="btn btn-outline btn-sm" id="shareDishBtn">🔗 Chia sẻ link món</button>
+          <button type="button" class="btn btn-outline btn-sm" id="printDishBtn">🖨 In công thức</button>
+        </div>
+
         <div class="modal-stats">
           <div class="stat-box"><span>Sơ chế</span><strong>${U.formatDuration(dish.prepMinutes)}</strong></div>
           <div class="stat-box"><span>Chế biến</span><strong>${U.formatDuration(dish.cookMinutes)}</strong></div>
@@ -437,7 +537,7 @@
                 <ul>${(dish.tips || []).map(t => `<li>${escapeHtml(t)}</li>`).join('')}</ul>
               </div>
               <div class="info-card">
-                <h4>Bảo quản & Gợi ý ăn kèm</h4>
+                <h4>Bảo quản &amp; Gợi ý ăn kèm</h4>
                 <p style="margin-bottom:8px;">${escapeHtml(dish.storage)}</p>
                 <p><strong>Ăn kèm:</strong> ${(dish.pairings || []).map(escapeHtml).join(' • ')}</p>
               </div>
@@ -446,6 +546,10 @@
         </div>
       </div>
     `;
+
+    document.getElementById('startCookModeBtn').addEventListener('click', () => openCookMode(dish.id));
+    document.getElementById('shareDishBtn').addEventListener('click', () => shareDishLink(dish));
+    document.getElementById('printDishBtn').addEventListener('click', () => window.print());
 
     els.modalBody.querySelectorAll('[data-srv]').forEach(btn => {
       btn.addEventListener('click', () => {
@@ -492,6 +596,78 @@
     }
   }
 
+  // Hands-Free Fullscreen Cooking Mode
+  async function requestWakeLock() {
+    try {
+      if ('wakeLock' in navigator) {
+        state.cookMode.wakeLock = await navigator.wakeLock.request('screen');
+        els.cookWakeBadge.classList.remove('hidden');
+      }
+    } catch (e) {
+      els.cookWakeBadge.classList.add('hidden');
+    }
+  }
+  function releaseWakeLock() {
+    try {
+      if (state.cookMode.wakeLock) {
+        state.cookMode.wakeLock.release();
+        state.cookMode.wakeLock = null;
+      }
+    } catch (e) {}
+    els.cookWakeBadge.classList.add('hidden');
+  }
+
+  function openCookMode(dishId) {
+    const dish = DISHES.find(d => d.id === dishId);
+    if (!dish || !(dish.steps || []).length) return;
+    state.cookMode.active = true;
+    state.cookMode.dishId = dishId;
+    state.cookMode.stepIdx = 0;
+    els.cookDishName.textContent = dish.name;
+    els.cookOverlay.classList.remove('hidden');
+    requestWakeLock();
+    renderCookStep();
+  }
+
+  function closeCookMode() {
+    state.cookMode.active = false;
+    els.cookOverlay.classList.add('hidden');
+    releaseWakeLock();
+  }
+
+  function renderCookStep() {
+    const dish = DISHES.find(d => d.id === state.cookMode.dishId);
+    if (!dish) return;
+    const steps = dish.steps || [];
+    const idx = Math.max(0, Math.min(steps.length - 1, state.cookMode.stepIdx));
+    state.cookMode.stepIdx = idx;
+    const st = steps[idx];
+    const pct = Math.round(((idx + 1) / steps.length) * 100);
+
+    els.cookProgressFill.style.width = `${pct}%`;
+    els.cookCounter.textContent = `Bước ${idx + 1} / ${steps.length}`;
+    els.cookPrevBtn.disabled = idx === 0;
+    els.cookPrevBtn.style.opacity = idx === 0 ? '0.45' : '1';
+    els.cookNextBtn.textContent = idx === steps.length - 1 ? 'Hoàn tất ✓' : 'Bước tiếp →';
+
+    const timerHtml = st.timerSeconds
+      ? `<button type="button" class="timer-btn" id="cookTimerBtn">⏱ Bấm giờ ${U.formatTimer(st.timerSeconds)}</button>`
+      : '';
+
+    els.cookStage.innerHTML = `
+      <span class="cook-step-kicker">Bước ${idx + 1} trên ${steps.length}</span>
+      <h2 class="cook-step-title">${escapeHtml(st.title)}</h2>
+      <p class="cook-step-detail">${escapeHtml(st.detail)}</p>
+      ${st.tip ? `<div class="cook-step-tip"><strong>Mẹo bếp:</strong> ${escapeHtml(st.tip)}</div>` : ''}
+      ${timerHtml}
+    `;
+
+    const tBtn = document.getElementById('cookTimerBtn');
+    if (tBtn) {
+      tBtn.addEventListener('click', () => startTimer(st.timerSeconds, `${dish.name} — ${st.title}`));
+    }
+  }
+
   function startTimer(seconds, label) {
     stopTimerInterval();
     state.timer.remaining = seconds;
@@ -528,7 +704,7 @@
   function openShoppingDrawer() {
     els.drawerTitle.textContent = 'Danh sách đi chợ';
     if (!state.shopping.length) {
-      els.drawerBody.innerHTML = '<p style="color:var(--ink-soft);">Chưa có nguyên liệu nào. Hãy mở một món ăn hoặc chọn <strong>Mâm Cỗ 3 Miền</strong> để thêm nhanh.</p>';
+      els.drawerBody.innerHTML = '<p style="color:var(--ink-soft);">Chưa có nguyên liệu nào. Hãy mở một món ăn hoặc chọn <strong>Mâm Cơm &amp; Mâm Cỗ</strong> để thêm nhanh.</p>';
     } else {
       const done = state.shopping.filter(i => i.checked).length;
       els.drawerBody.innerHTML = `
@@ -605,6 +781,7 @@
     els.drawerBackdrop.classList.add('hidden');
   }
 
+  // Bind global controls
   els.searchInput.addEventListener('input', e => {
     state.query = e.target.value;
     state.visibleCount = PAGE_SIZE;
@@ -637,6 +814,20 @@
     state.visibleCount += PAGE_SIZE;
     renderRecipes();
   });
+  els.clearPantryBtn.addEventListener('click', () => {
+    state.pantry = [];
+    state.visibleCount = PAGE_SIZE;
+    renderPantry();
+    renderRecipes();
+  });
+  els.feastTabs.querySelectorAll('[data-feast-tab]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      els.feastTabs.querySelectorAll('[data-feast-tab]').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      state.feastTab = btn.dataset.feastTab;
+      renderFeasts();
+    });
+  });
 
   els.openShoppingBtn.addEventListener('click', openShoppingDrawer);
   els.openSavedBtn.addEventListener('click', openSavedDrawer);
@@ -649,7 +840,33 @@
   els.recipeModal.addEventListener('click', e => {
     if (e.target === els.recipeModal) closeRecipeModal();
   });
+
+  els.cookExitBtn.addEventListener('click', closeCookMode);
+  els.cookPrevBtn.addEventListener('click', () => {
+    if (state.cookMode.stepIdx > 0) {
+      state.cookMode.stepIdx--;
+      renderCookStep();
+    }
+  });
+  els.cookNextBtn.addEventListener('click', () => {
+    const dish = DISHES.find(d => d.id === state.cookMode.dishId);
+    if (!dish) return;
+    if (state.cookMode.stepIdx < dish.steps.length - 1) {
+      state.cookMode.stepIdx++;
+      renderCookStep();
+    } else {
+      showToast(`🎉 Chúc mừng bạn đã nấu xong ${dish.name}!`);
+      closeCookMode();
+    }
+  });
+
   document.addEventListener('keydown', e => {
+    if (state.cookMode.active) {
+      if (e.key === 'ArrowRight') els.cookNextBtn.click();
+      else if (e.key === 'ArrowLeft') els.cookPrevBtn.click();
+      else if (e.key === 'Escape') closeCookMode();
+      return;
+    }
     if (e.key === 'Escape') {
       closeRecipeModal();
       closeDrawer();
@@ -670,7 +887,15 @@
     els.floatingTimer.classList.add('hidden');
   });
 
+  // Boot
   updateCounts();
+  renderPantry();
   renderRecipes();
   renderFeasts();
+
+  // Deep-link support (#mon=<id>)
+  const match = window.location.hash.match(/^#mon=([a-z0-9-]+)$/i);
+  if (match && DISHES.some(d => d.id === match[1])) {
+    openRecipeModal(match[1], false);
+  }
 })();

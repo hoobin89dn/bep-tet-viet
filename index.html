@@ -5,7 +5,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Bếp Việt — Hướng dẫn nấu ăn Việt Nam chuẩn vị ba miền</title>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%23A6261E'/%3E%3Ctext x='32' y='41' text-anchor='middle' font-size='30' fill='%23FAF6EE'%3E%E2%9D%96%3C/text%3E%3C/svg%3E" />
-  <meta name="description" content="Khám phá 59 công thức nấu ăn Việt Nam từ bữa cơm hàng ngày, món ngon cuối tuần đến mâm cỗ Tết ba miền Bắc – Trung – Nam. Quy đổi khẩu phần tự động, bấm giờ từng bước và danh sách đi chợ tiện lợi." />
+  <meta name="description" content="Khám phá 59 công thức nấu ăn Việt Nam từ bữa cơm hàng ngày, món ngon cuối tuần đến mâm cỗ Tết ba miền Bắc – Trung – Nam. Quy đổi khẩu phần tự động, chế độ nấu toàn màn hình, tìm món theo tủ lạnh và danh sách đi chợ tiện lợi." />
+  <meta property="og:title" content="Bếp Việt — 59 công thức nấu ăn Việt Nam chuẩn vị ba miền" />
+  <meta property="og:description" content="Từ cơm nhà hàng ngày đến mâm cỗ Tết 3 miền — có đủ ảnh editorial 1-1, đồng hồ bấm giờ và danh sách đi chợ." />
+  <meta property="og:image" content="https://bep-tet-viet.vercel.app/public/images/hero-tet-feast.jpg" />
+  <meta property="og:type" content="website" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Cormorant+Garamond:ital,wght@0,600;0,700;1,500&display=swap" rel="stylesheet" />
@@ -114,6 +118,15 @@
           </div>
         </div>
 
+        <!-- Pantry Match (Trong tủ lạnh có gì?) -->
+        <div class="pantry-box" id="pantryBox">
+          <div class="pantry-head">
+            <span class="pantry-title">🧊 <strong>Trong tủ lạnh có gì?</strong> <small>Chọn nguyên liệu để gợi ý món nấu ngay</small></span>
+            <button type="button" class="pantry-clear hidden" id="clearPantryBtn">Xóa chọn</button>
+          </div>
+          <div class="pantry-chips" id="pantryChips"></div>
+        </div>
+
         <p class="results-meta" id="resultsMeta">Đang hiển thị công thức</p>
 
         <!-- Recipe Grid -->
@@ -126,15 +139,19 @@
       </div>
     </section>
 
-    <!-- Curated 3-Region Feast Planner -->
+    <!-- Curated Daily Combos & 3-Region Tet Feasts -->
     <section class="section feast-section" id="mam-co">
       <div class="container">
         <div class="section-head center">
           <p class="section-kicker">Lên thực đơn nhanh</p>
-          <h2 class="section-title">Gợi ý Mâm Cỗ Tết Ba Miền</h2>
+          <h2 class="section-title">Gợi ý Mâm Cơm &amp; Mâm Cỗ</h2>
           <p class="section-desc">
-            Chọn một mâm cỗ truyền thống để xem lịch chuẩn bị trước Tết và gom toàn bộ nguyên liệu vào danh sách đi chợ chỉ với 1 lần bấm.
+            Chọn nhanh thực đơn cơm nhà hàng ngày hoặc mâm cỗ Tết truyền thống để gom toàn bộ nguyên liệu vào danh sách đi chợ chỉ với 1 lần bấm.
           </p>
+          <div class="feast-tabs" id="feastTabs" role="tablist" aria-label="Chọn nhóm thực đơn">
+            <button class="pill active" data-feast-tab="daily" type="button">Mâm cơm hàng ngày</button>
+            <button class="pill" data-feast-tab="tet" type="button">Mâm cỗ Tết 3 miền</button>
+          </div>
         </div>
 
         <div class="feast-grid" id="feastGrid"></div>
@@ -185,6 +202,24 @@
       </div>
       <div class="drawer-body" id="drawerBody"></div>
     </aside>
+  </div>
+
+  <!-- Hands-Free Fullscreen Cooking Mode Overlay -->
+  <div class="cook-overlay hidden" id="cookOverlay" role="dialog" aria-modal="true" aria-label="Chế độ nấu từng bước toàn màn hình">
+    <div class="cook-top">
+      <div class="cook-top-left">
+        <span class="cook-dish-name" id="cookDishName"></span>
+        <span class="cook-wake-badge hidden" id="cookWakeBadge">Giữ sáng màn hình</span>
+      </div>
+      <button type="button" class="cook-exit-btn" id="cookExitBtn">Thoát ✕</button>
+    </div>
+    <div class="cook-progress-track"><div class="cook-progress-fill" id="cookProgressFill"></div></div>
+    <div class="cook-stage" id="cookStage"></div>
+    <div class="cook-nav">
+      <button type="button" class="btn btn-ghost cook-nav-btn" id="cookPrevBtn">← Bước trước</button>
+      <span class="cook-counter" id="cookCounter">1 / 5</span>
+      <button type="button" class="btn btn-primary cook-nav-btn" id="cookNextBtn">Bước tiếp →</button>
+    </div>
   </div>
 
   <!-- Toast Notification -->

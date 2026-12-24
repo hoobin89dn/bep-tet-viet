@@ -1,10 +1,10 @@
-# Bếp Tết Việt
+# Bếp Việt
 
-Website hướng dẫn nấu ăn ngày Tết Việt Nam ba miền **Bắc – Trung – Nam** với giao diện editorial ấm cúng, trực quan và tối ưu thao tác trên cả máy tính lẫn điện thoại.
+Website hướng dẫn nấu ăn Việt Nam từ bữa cơm hàng ngày, món ngon cuối tuần đến mâm cỗ Tết ba miền **Bắc – Trung – Nam** với giao diện editorial ấm cúng, trực quan và tối ưu thao tác trên cả máy tính lẫn điện thoại.
 
 ## Tính năng nổi bật
 
-- **9 món Tết truyền thống 3 miền:** Bánh Chưng, Thịt Đông, Canh Măng Móng Giò (Bắc) • Bánh Tét, Thịt Ngâm Mắm, Dưa Món (Trung) • Thịt Kho Tàu, Canh Khổ Qua Nhồi Thịt, Củ Kiệu Tôm Khô (Nam).
+- **59 công thức chuẩn vị Việt Nam:** Món nước (Phở, Bún chả, Bún bò Huế, Mì Quảng, Hủ tiếu...), Món chính cơm nhà (Cá kho tộ, Sườn xào chua ngọt, Gà kho gừng, Bò kho...), Canh & Rau/Gỏi, Bánh & Ăn vặt, Chè & Tráng miệng và **9 món Tết truyền thống**.
 - **10 hình ảnh ẩm thực AI chuẩn editorial:** Hero banner + 9 ảnh món ăn đồng bộ ánh sáng tự nhiên, gốm thủ công và hoa đào/hoa mai theo vùng miền.
 - **Chế độ vào bếp (Cooking Mode):**
   - Quy đổi khẩu phần động (`2 / 4 / 6 / 8 / 12` người) — tự động nhân định lượng nguyên liệu.

@@ -1,4 +1,4 @@
-/* Bếp Tết Việt — Main Interactive App */
+/* Bếp Việt — Main Interactive App */
 (function () {
   'use strict';
 
@@ -6,6 +6,23 @@
   const U = window.CookUtils;
   const DISHES = DATA.dishes || [];
   const FEASTS = DATA.feasts || [];
+  const PAGE_SIZE = 12;
+
+  const IMAGE_KEY_MAP = {
+    'mon-nuoc': './public/images/canh-mang-mong-gio.jpg',
+    'mon-kho': './public/images/thit-kho-tau.jpg',
+    'mon-nuong': './public/images/thit-ngam-mam.jpg',
+    'canh-chua': './public/images/cat-canh-chua.jpg',
+    'goi-rau': './public/images/dua-mon.jpg',
+    'banh-an-vat': './public/images/banh-tet.jpg',
+    'che-trang-mieng': './public/images/thit-dong.jpg'
+  };
+
+  function resolveImage(dish) {
+    if (dish.image) return dish.image;
+    if (dish.imageKey && IMAGE_KEY_MAP[dish.imageKey]) return IMAGE_KEY_MAP[dish.imageKey];
+    return './public/images/hero-tet-feast.jpg';
+  }
 
   const STORAGE_KEYS = {
     saved: 'btv_saved_dishes',
@@ -27,14 +44,16 @@
 
   const state = {
     region: 'all',
+    occasion: 'all',
     category: 'all',
     sort: 'default',
     query: '',
+    visibleCount: PAGE_SIZE,
     saved: readStore(STORAGE_KEYS.saved, []),
-    shopping: readStore(STORAGE_KEYS.shopping, []), // [{ key, item, amount, unit, group, note, checked }]
-    progress: readStore(STORAGE_KEYS.progress, {}), // { [dishId]: { ing: [], steps: [] } }
+    shopping: readStore(STORAGE_KEYS.shopping, []),
+    progress: readStore(STORAGE_KEYS.progress, {}),
     activeDishId: null,
-    targetServings: 6,
+    targetServings: 4,
     timer: {
       intervalId: null,
       remaining: 0,
@@ -44,11 +63,15 @@
   };
 
   const els = {
+    heroDishCount: document.getElementById('heroDishCount'),
     recipeGrid: document.getElementById('recipeGrid'),
     feastGrid: document.getElementById('feastGrid'),
     resultsMeta: document.getElementById('resultsMeta'),
+    loadMoreWrap: document.getElementById('loadMoreWrap'),
+    loadMoreBtn: document.getElementById('loadMoreBtn'),
     searchInput: document.getElementById('searchInput'),
     regionFilters: document.getElementById('regionFilters'),
+    occasionFilter: document.getElementById('occasionFilter'),
     categoryFilter: document.getElementById('categoryFilter'),
     sortFilter: document.getElementById('sortFilter'),
     savedCount: document.getElementById('savedCount'),
@@ -99,10 +122,11 @@
     const q = state.query.trim().toLowerCase();
     let list = DISHES.filter(d => {
       if (state.region !== 'all' && d.region !== state.region) return false;
+      if (state.occasion !== 'all' && (d.occasion || 'Món Tết') !== state.occasion) return false;
       if (state.category !== 'all' && d.category !== state.category) return false;
       if (q) {
         const hay = [
-          d.name, d.shortDesc, d.region, d.category,
+          d.name, d.shortDesc, d.region, d.category, d.occasion || 'Món Tết',
           ...(d.ingredients || []).map(i => i.item)
         ].join(' ').toLowerCase();
         if (!hay.includes(q)) return false;
@@ -119,6 +143,7 @@
   }
 
   function updateCounts() {
+    if (els.heroDishCount) els.heroDishCount.textContent = String(DISHES.length);
     els.savedCount.textContent = String(state.saved.length);
     const unchecked = state.shopping.filter(i => !i.checked).length;
     els.shoppingCount.textContent = String(unchecked);
@@ -140,29 +165,33 @@
   }
 
   function renderRecipes() {
-    const list = getFilteredDishes();
-    els.resultsMeta.textContent = `Đang hiển thị ${list.length} / ${DISHES.length} món ăn`;
+    const fullList = getFilteredDishes();
+    const visible = fullList.slice(0, state.visibleCount);
+    els.resultsMeta.textContent = `Đang hiển thị ${visible.length} / ${fullList.length} món (tổng ${DISHES.length} công thức)`;
 
-    if (!list.length) {
+    if (!fullList.length) {
       els.recipeGrid.innerHTML = `
         <div class="empty-state">
           <p><strong>Không tìm thấy món ăn phù hợp.</strong></p>
           <p>Hãy thử xóa từ khóa hoặc chuyển bộ lọc về "Tất cả miền".</p>
         </div>
       `;
+      els.loadMoreWrap.classList.add('hidden');
       return;
     }
 
-    els.recipeGrid.innerHTML = list.map(d => {
+    els.recipeGrid.innerHTML = visible.map(d => {
       const saved = state.saved.includes(d.id);
       const totalMin = (d.prepMinutes || 0) + (d.cookMinutes || 0);
+      const occ = d.occasion || 'Món Tết';
       return `
         <article class="recipe-card" data-dish-id="${escapeHtml(d.id)}">
           <div class="card-media">
-            <img src="${escapeHtml(d.image)}" alt="${escapeHtml(d.name)}" loading="lazy" />
+            <img src="${escapeHtml(resolveImage(d))}" alt="${escapeHtml(d.name)}" loading="lazy" />
             <div class="card-badges">
               <span class="tag tag-region">${escapeHtml(d.region)}</span>
               <span class="tag tag-cat">${escapeHtml(d.category)}</span>
+              ${occ === 'Món Tết' ? `<span class="tag tag-occ">Tết</span>` : ''}
             </div>
             <button class="save-icon-btn ${saved ? 'saved' : ''}" data-save-id="${escapeHtml(d.id)}" type="button" aria-label="${saved ? 'Bỏ lưu' : 'Lưu món'} ${escapeHtml(d.name)}">
               ${saved ? '♥' : '♡'}
@@ -181,6 +210,14 @@
       `;
     }).join('');
 
+    const remaining = fullList.length - visible.length;
+    if (remaining > 0) {
+      els.loadMoreBtn.textContent = `Xem thêm ${Math.min(remaining, PAGE_SIZE)} món (còn ${remaining})`;
+      els.loadMoreWrap.classList.remove('hidden');
+    } else {
+      els.loadMoreWrap.classList.add('hidden');
+    }
+
     els.recipeGrid.querySelectorAll('.recipe-card').forEach(card => {
       card.addEventListener('click', () => openRecipeModal(card.dataset.dishId));
     });
@@ -196,7 +233,7 @@
         if (!d) return '';
         return `
           <div class="feast-dish-item" data-open-dish="${escapeHtml(d.id)}">
-            <img src="${escapeHtml(d.image)}" alt="${escapeHtml(d.name)}" loading="lazy" />
+            <img src="${escapeHtml(resolveImage(d))}" alt="${escapeHtml(d.name)}" loading="lazy" />
             <span>${escapeHtml(d.name)}</span>
           </div>
         `;
@@ -269,7 +306,7 @@
     const dish = DISHES.find(d => d.id === dishId);
     if (!dish) return;
     state.activeDishId = dishId;
-    state.targetServings = dish.baseServings || 6;
+    state.targetServings = dish.baseServings || 4;
     renderModalContent(dish);
     els.recipeModal.classList.remove('hidden');
     document.body.style.overflow = 'hidden';
@@ -286,8 +323,8 @@
     const totalSteps = (dish.steps || []).length;
     const doneSteps = prog.steps.length;
     const pct = totalSteps ? Math.round((doneSteps / totalSteps) * 100) : 0;
+    const occ = dish.occasion || 'Món Tết';
 
-    // Group ingredients
     const groups = new Map();
     (dish.ingredients || []).forEach((ing, idx) => {
       const g = ing.group || 'Nguyên liệu';
@@ -347,12 +384,13 @@
 
     els.modalBody.innerHTML = `
       <div class="modal-hero">
-        <img src="${escapeHtml(dish.image)}" alt="${escapeHtml(dish.name)}" />
+        <img src="${escapeHtml(resolveImage(dish))}" alt="${escapeHtml(dish.name)}" />
         <div class="modal-hero-scrim"></div>
         <div class="modal-hero-text">
           <div class="card-badges" style="position:static;margin-bottom:8px;">
             <span class="tag tag-region">${escapeHtml(dish.region)}</span>
             <span class="tag tag-cat">${escapeHtml(dish.category)}</span>
+            <span class="tag tag-occ">${escapeHtml(occ)}</span>
           </div>
           <h2 id="modalTitle">${escapeHtml(dish.name)}</h2>
           <p>${escapeHtml(dish.shortDesc)}</p>
@@ -367,7 +405,7 @@
           <div class="stat-box"><span>Năng lượng</span><strong>${escapeHtml(dish.calories || '—')}</strong></div>
         </div>
 
-        <div class="story-box"><strong>Ý nghĩa ngày Tết:</strong> ${escapeHtml(dish.story)}</div>
+        <div class="story-box"><strong>Câu chuyện món ăn:</strong> ${escapeHtml(dish.story)}</div>
 
         <div class="modal-grid">
           <div class="panel-box">
@@ -409,7 +447,6 @@
       </div>
     `;
 
-    // Wire events inside modal
     els.modalBody.querySelectorAll('[data-srv]').forEach(btn => {
       btn.addEventListener('click', () => {
         state.targetServings = Number(btn.dataset.srv);
@@ -455,7 +492,6 @@
     }
   }
 
-  // Floating Countdown Timer
   function startTimer(seconds, label) {
     stopTimerInterval();
     state.timer.remaining = seconds;
@@ -489,7 +525,6 @@
     els.ftToggleBtn.textContent = state.timer.running ? 'Tạm dừng' : (state.timer.remaining > 0 ? 'Tiếp tục' : 'Xong');
   }
 
-  // Drawer (Shopping List / Saved)
   function openShoppingDrawer() {
     els.drawerTitle.textContent = 'Danh sách đi chợ';
     if (!state.shopping.length) {
@@ -549,7 +584,7 @@
     } else {
       els.drawerBody.innerHTML = items.map(d => `
         <div class="drawer-saved-card" data-open-saved="${escapeHtml(d.id)}">
-          <img src="${escapeHtml(d.image)}" alt="${escapeHtml(d.name)}" />
+          <img src="${escapeHtml(resolveImage(d))}" alt="${escapeHtml(d.name)}" />
           <div>
             <strong>${escapeHtml(d.name)}</strong>
             <div style="font-size:12px;color:var(--ink-soft);">${escapeHtml(d.region)} • ${U.formatDuration(d.prepMinutes + d.cookMinutes)}</div>
@@ -570,9 +605,9 @@
     els.drawerBackdrop.classList.add('hidden');
   }
 
-  // Bind global controls
   els.searchInput.addEventListener('input', e => {
     state.query = e.target.value;
+    state.visibleCount = PAGE_SIZE;
     renderRecipes();
   });
   els.regionFilters.querySelectorAll('.pill').forEach(btn => {
@@ -580,15 +615,26 @@
       els.regionFilters.querySelectorAll('.pill').forEach(b => b.classList.remove('active'));
       btn.classList.add('active');
       state.region = btn.dataset.region;
+      state.visibleCount = PAGE_SIZE;
       renderRecipes();
     });
   });
+  els.occasionFilter.addEventListener('change', e => {
+    state.occasion = e.target.value;
+    state.visibleCount = PAGE_SIZE;
+    renderRecipes();
+  });
   els.categoryFilter.addEventListener('change', e => {
     state.category = e.target.value;
+    state.visibleCount = PAGE_SIZE;
     renderRecipes();
   });
   els.sortFilter.addEventListener('change', e => {
     state.sort = e.target.value;
+    renderRecipes();
+  });
+  els.loadMoreBtn.addEventListener('click', () => {
+    state.visibleCount += PAGE_SIZE;
     renderRecipes();
   });
 
@@ -624,7 +670,6 @@
     els.floatingTimer.classList.add('hidden');
   });
 
-  // Boot
   updateCounts();
   renderRecipes();
   renderFeasts();

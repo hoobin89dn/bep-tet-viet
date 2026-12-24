@@ -3,9 +3,9 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Bếp Tết Việt — Hướng dẫn nấu ăn ngày Tết ba miền</title>
+  <title>Bếp Việt — Hướng dẫn nấu ăn Việt Nam chuẩn vị ba miền</title>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%23A6261E'/%3E%3Ctext x='32' y='41' text-anchor='middle' font-size='30' fill='%23FAF6EE'%3E%E2%9D%96%3C/text%3E%3C/svg%3E" />
-  <meta name="description" content="Khám phá công thức nấu ăn ngày Tết chuẩn vị ba miền Bắc – Trung – Nam. Hướng dẫn từng bước trực quan, quy đổi khẩu phần tự động, đồng hồ đếm ngược và danh sách đi chợ tiện lợi." />
+  <meta name="description" content="Khám phá 59 công thức nấu ăn Việt Nam từ bữa cơm hàng ngày, món ngon cuối tuần đến mâm cỗ Tết ba miền Bắc – Trung – Nam. Quy đổi khẩu phần tự động, bấm giờ từng bước và danh sách đi chợ tiện lợi." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Cormorant+Garamond:ital,wght@0,600;0,700;1,500&display=swap" rel="stylesheet" />
@@ -15,16 +15,16 @@
   <!-- Top Navigation -->
   <header class="site-header" id="siteHeader">
     <div class="container header-inner">
-      <a href="#top" class="brand" aria-label="Bếp Tết Việt - Trang chủ">
+      <a href="#top" class="brand" aria-label="Bếp Việt - Trang chủ">
         <span class="brand-mark" aria-hidden="true">❖</span>
         <span class="brand-text">
-          <strong>Bếp Tết Việt</strong>
-          <small>Ẩm thực sum vầy</small>
+          <strong>Bếp Việt</strong>
+          <small>Cẩm nang ẩm thực nhà làm</small>
         </span>
       </a>
 
       <nav class="main-nav" aria-label="Điều hướng chính">
-        <a href="#mon-tet">Món Tết</a>
+        <a href="#mon-ngon">Kho món ngon</a>
         <a href="#mam-co">Mâm Cỗ 3 Miền</a>
         <button class="nav-btn" id="openSavedBtn" type="button">
           Đã lưu <span class="badge-count" id="savedCount">0</span>
@@ -43,56 +43,67 @@
     <!-- Hero Editorial Section -->
     <section class="hero">
       <div class="hero-media">
-        <img src="./public/images/hero-tet-feast.jpg" alt="Mâm cỗ ngày Tết Việt Nam với bánh chưng xanh, thịt kho tàu trứng vịt và dưa hành" />
+        <img src="./public/images/hero-tet-feast.jpg" alt="Mâm cơm truyền thống Việt Nam với bánh chưng, thịt kho tàu và các món ăn gia đình" />
         <div class="hero-scrim"></div>
       </div>
       <div class="container hero-content">
-        <p class="eyebrow">Cẩm nang bếp xuân • Bắc – Trung – Nam</p>
-        <h1 class="hero-title">Tinh hoa mâm cỗ<br /><em>ngày Tết Việt</em></h1>
+        <p class="eyebrow">Cẩm nang bếp Việt • Bắc – Trung – Nam</p>
+        <h1 class="hero-title">Tinh hoa ẩm thực<br /><em>nhà làm Việt Nam</em></h1>
         <p class="hero-subtitle">
-          Hướng dẫn từng bước trực quan, tự động quy đổi khẩu phần, tích hợp đồng hồ đếm ngược và danh sách đi chợ cho 9 món Tết truyền thống.
+          Từ bữa cơm hàng ngày, món nước buổi sáng, ăn vặt đường phố đến mâm cỗ Tết trọn vị. Quy đổi khẩu phần động, đồng hồ đếm ngược và danh sách đi chợ chỉ trong 1 chạm.
         </p>
         <div class="hero-actions">
-          <a href="#mon-tet" class="btn btn-primary">Khám phá công thức</a>
+          <a href="#mon-ngon" class="btn btn-primary">Khám phá 59 món ngon</a>
           <a href="#mam-co" class="btn btn-ghost">Gợi ý mâm cỗ</a>
         </div>
         <div class="hero-stats" aria-label="Thống kê nội dung">
-          <div><strong>9</strong><span>Món Tết chọn lọc</span></div>
-          <div><strong>3</strong><span>Miền Bắc • Trung • Nam</span></div>
+          <div><strong id="heroDishCount">59</strong><span>Công thức chuẩn vị</span></div>
+          <div><strong>3 Miền</strong><span>Bắc • Trung • Nam & Toàn quốc</span></div>
           <div><strong>Timer</strong><span>Bấm giờ từng bước</span></div>
         </div>
       </div>
     </section>
 
     <!-- Recipes Explorer -->
-    <section class="section" id="mon-tet">
+    <section class="section" id="mon-ngon">
       <div class="container">
         <div class="section-head">
           <div>
-            <p class="section-kicker">Bộ sưu tập Tết</p>
-            <h2 class="section-title">Chọn món cho gian bếp nhà bạn</h2>
+            <p class="section-kicker">Kho công thức Bếp Việt</p>
+            <h2 class="section-title">Hôm nay nấu món gì ngon?</h2>
           </div>
           <div class="search-wrap">
             <span class="search-icon" aria-hidden="true">⌕</span>
-            <input type="search" id="searchInput" placeholder="Tìm món, nguyên liệu (vd: thịt ba chỉ, măng...)" aria-label="Tìm kiếm món ăn hoặc nguyên liệu" />
+            <input type="search" id="searchInput" placeholder="Tìm món, nguyên liệu (vd: phở, cá, măng...)" aria-label="Tìm kiếm món ăn hoặc nguyên liệu" />
           </div>
         </div>
 
-        <!-- Region & Category Filters -->
+        <!-- Region, Occasion & Category Filters -->
         <div class="filter-bar">
           <div class="pill-group" id="regionFilters" role="tablist" aria-label="Lọc theo vùng miền">
             <button class="pill active" data-region="all" type="button">Tất cả miền</button>
             <button class="pill" data-region="Miền Bắc" type="button">Miền Bắc</button>
             <button class="pill" data-region="Miền Trung" type="button">Miền Trung</button>
             <button class="pill" data-region="Miền Nam" type="button">Miền Nam</button>
+            <button class="pill" data-region="Toàn quốc" type="button">Toàn quốc</button>
           </div>
 
           <div class="filter-right">
+            <select id="occasionFilter" class="select-clean" aria-label="Lọc theo dịp nấu">
+              <option value="all">Mọi dịp</option>
+              <option value="Hàng ngày">Cơm hàng ngày</option>
+              <option value="Cuối tuần">Cuối tuần</option>
+              <option value="Món Tết">Món Tết</option>
+            </select>
             <select id="categoryFilter" class="select-clean" aria-label="Lọc theo loại món">
               <option value="all">Tất cả loại món</option>
-              <option value="Bánh Tết">Bánh Tết</option>
+              <option value="Món nước">Món nước</option>
               <option value="Món chính">Món chính</option>
               <option value="Canh">Canh</option>
+              <option value="Rau & Gỏi">Rau & Gỏi</option>
+              <option value="Bánh & Ăn vặt">Bánh & Ăn vặt</option>
+              <option value="Chè & Tráng miệng">Chè & Tráng miệng</option>
+              <option value="Bánh Tết">Bánh Tết</option>
               <option value="Món ăn kèm">Món ăn kèm</option>
             </select>
             <select id="sortFilter" class="select-clean" aria-label="Sắp xếp món ăn">
@@ -103,10 +114,15 @@
           </div>
         </div>
 
-        <p class="results-meta" id="resultsMeta">Đang hiển thị 9 món ăn</p>
+        <p class="results-meta" id="resultsMeta">Đang hiển thị công thức</p>
 
         <!-- Recipe Grid -->
         <div class="recipe-grid" id="recipeGrid" aria-live="polite"></div>
+
+        <!-- Load More -->
+        <div class="load-more-wrap hidden" id="loadMoreWrap">
+          <button type="button" class="btn btn-outline" id="loadMoreBtn">Xem thêm món ăn</button>
+        </div>
       </div>
     </section>
 
@@ -114,7 +130,7 @@
     <section class="section feast-section" id="mam-co">
       <div class="container">
         <div class="section-head center">
-          <p class="section-kicker">Lên kế hoạch nhanh</p>
+          <p class="section-kicker">Lên thực đơn nhanh</p>
           <h2 class="section-title">Gợi ý Mâm Cỗ Tết Ba Miền</h2>
           <p class="section-desc">
             Chọn một mâm cỗ truyền thống để xem lịch chuẩn bị trước Tết và gom toàn bộ nguyên liệu vào danh sách đi chợ chỉ với 1 lần bấm.
@@ -129,11 +145,11 @@
   <footer class="site-footer">
     <div class="container footer-inner">
       <div>
-        <strong class="footer-brand">Bếp Tết Việt</strong>
-        <p>Dự án ẩm thực số — Dữ liệu công thức được chuẩn hóa bởi <strong>Muse</strong>, hình ảnh minh họa bởi <strong>AI</strong>.</p>
+        <strong class="footer-brand">Bếp Việt</strong>
+        <p>Dự án ẩm thực số — Bộ dữ liệu 59 món ăn chuẩn hóa cùng <strong>Muse</strong>, hình ảnh minh họa editorial bởi <strong>AI</strong>.</p>
       </div>
       <div class="footer-links">
-        <a href="#mon-tet">9 Món Tết</a>
+        <a href="#mon-ngon">59 Món ngon</a>
         <a href="#mam-co">Mâm Cỗ 3 Miền</a>
         <a href="#top">Lên đầu trang ↑</a>
       </div>

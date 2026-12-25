@@ -8234,7 +8234,7 @@ window.TET_RECIPES_DATA = {
         "Muối ớt xanh",
         "Rau răm"
       ],
-      "image": "./public/images/hero-tet-feast.jpg"
+      "image": "./public/images/ngheu-hap-sa.jpg"
     },
     {
       "id": "oc-huong-xao-bo-toi",
@@ -8351,7 +8351,7 @@ window.TET_RECIPES_DATA = {
         "Bánh mì giòn",
         "Rau răm"
       ],
-      "image": "./public/images/hero-tet-feast.jpg"
+      "image": "./public/images/oc-huong-xao-bo-toi.jpg"
     },
     {
       "id": "muc-nuong-sa-te",
@@ -8474,7 +8474,7 @@ window.TET_RECIPES_DATA = {
         "Muối ớt xanh",
         "Dưa chuột và rau răm"
       ],
-      "image": "./public/images/hero-tet-feast.jpg"
+      "image": "./public/images/muc-nuong-sa-te.jpg"
     },
     {
       "id": "tom-nuong-muoi-ot",
@@ -8597,7 +8597,7 @@ window.TET_RECIPES_DATA = {
         "Muối tiêu chanh",
         "Rau răm"
       ],
-      "image": "./public/images/hero-tet-feast.jpg"
+      "image": "./public/images/tom-nuong-muoi-ot.jpg"
     },
     {
       "id": "hao-nuong-mo-hanh",
@@ -8714,7 +8714,7 @@ window.TET_RECIPES_DATA = {
         "Muối ớt xanh",
         "Rau răm"
       ],
-      "image": "./public/images/hero-tet-feast.jpg"
+      "image": "./public/images/hao-nuong-mo-hanh.jpg"
     },
     {
       "id": "so-diep-nuong-mo-hanh",
@@ -8831,7 +8831,7 @@ window.TET_RECIPES_DATA = {
         "Rượu vang trắng",
         "Muối ớt xanh"
       ],
-      "image": "./public/images/hero-tet-feast.jpg"
+      "image": "./public/images/so-diep-nuong-mo-hanh.jpg"
     },
     {
       "id": "ghe-hap-bia",
@@ -8948,7 +8948,7 @@ window.TET_RECIPES_DATA = {
         "Muối tiêu chanh",
         "Rau răm"
       ],
-      "image": "./public/images/hero-tet-feast.jpg"
+      "image": "./public/images/ghe-hap-bia.jpg"
     },
     {
       "id": "cua-rang-me",
@@ -9076,7 +9076,7 @@ window.TET_RECIPES_DATA = {
         "Bánh mì giòn",
         "Rau răm"
       ],
-      "image": "./public/images/hero-tet-feast.jpg"
+      "image": "./public/images/cua-rang-me.jpg"
     },
     {
       "id": "muc-chien-nuoc-mam",
@@ -9199,7 +9199,7 @@ window.TET_RECIPES_DATA = {
         "Rau răm",
         "Dưa chuột"
       ],
-      "image": "./public/images/hero-tet-feast.jpg"
+      "image": "./public/images/muc-chien-nuoc-mam.jpg"
     },
     {
       "id": "so-huyet-rang-me",
@@ -9322,7 +9322,7 @@ window.TET_RECIPES_DATA = {
         "Bánh mì giòn",
         "Rau răm"
       ],
-      "image": "./public/images/hero-tet-feast.jpg"
+      "image": "./public/images/so-huyet-rang-me.jpg"
     },
     {
       "id": "chan-ga-sa-tac",
@@ -9445,7 +9445,7 @@ window.TET_RECIPES_DATA = {
         "Muối ớt xanh",
         "Rau răm"
       ],
-      "image": "./public/images/hero-tet-feast.jpg"
+      "image": "./public/images/chan-ga-sa-tac.jpg"
     },
     {
       "id": "chan-ga-nuong-mat-ong",
@@ -9568,7 +9568,7 @@ window.TET_RECIPES_DATA = {
         "Muối ớt xanh",
         "Dưa chuột"
       ],
-      "image": "./public/images/hero-tet-feast.jpg"
+      "image": "./public/images/chan-ga-nuong-mat-ong.jpg"
     },
     {
       "id": "bo-nuong-la-lot",
@@ -9714,7 +9714,7 @@ window.TET_RECIPES_DATA = {
         "Mắm nêm pha",
         "Bún tươi và rau sống"
       ],
-      "image": "./public/images/hero-tet-feast.jpg"
+      "image": "./public/images/bo-nuong-la-lot.jpg"
     },
     {
       "id": "nam-bo-nuong",
@@ -9843,7 +9843,7 @@ window.TET_RECIPES_DATA = {
         "Muối ớt xanh",
         "Đậu bắp nướng"
       ],
-      "image": "./public/images/hero-tet-feast.jpg"
+      "image": "./public/images/nam-bo-nuong.jpg"
     },
     {
       "id": "suon-nuong-muoi-ot",
@@ -9972,7 +9972,7 @@ window.TET_RECIPES_DATA = {
         "Muối tiêu chanh",
         "Rau sống dưa chuột"
       ],
-      "image": "./public/images/hero-tet-feast.jpg"
+      "image": "./public/images/suon-nuong-muoi-ot.jpg"
     },
     {
       "id": "long-non-xao-dua",
@@ -10101,7 +10101,7 @@ window.TET_RECIPES_DATA = {
         "Nước mắm tỏi ớt",
         "Rau răm"
       ],
-      "image": "./public/images/hero-tet-feast.jpg"
+      "image": "./public/images/long-non-xao-dua.jpg"
     },
     {
       "id": "doi-truong-chien-gion",
@@ -10230,7 +10230,7 @@ window.TET_RECIPES_DATA = {
         "Tương ớt",
         "Rau răm và dưa chuột"
       ],
-      "image": "./public/images/hero-tet-feast.jpg"
+      "image": "./public/images/doi-truong-chien-gion.jpg"
     },
     {
       "id": "thit-heo-quay-gion-bi",
@@ -10365,7 +10365,7 @@ window.TET_RECIPES_DATA = {
         "Bánh mì giòn",
         "Dưa chua"
       ],
-      "image": "./public/images/hero-tet-feast.jpg"
+      "image": "./public/images/thit-heo-quay-gion-bi.jpg"
     },
     {
       "id": "ba-roi-chien-sa-ot",
@@ -10488,7 +10488,7 @@ window.TET_RECIPES_DATA = {
         "Dưa chuột",
         "Rau sống"
       ],
-      "image": "./public/images/hero-tet-feast.jpg"
+      "image": "./public/images/ba-roi-chien-sa-ot.jpg"
     },
     {
       "id": "kho-bo-xao-chua-ngot",
@@ -10617,7 +10617,7 @@ window.TET_RECIPES_DATA = {
         "Rau răm",
         "Đậu phộng rang"
       ],
-      "image": "./public/images/hero-tet-feast.jpg"
+      "image": "./public/images/kho-bo-xao-chua-ngot.jpg"
     },
     {
       "id": "ech-xao-sa-ot",
@@ -10746,7 +10746,7 @@ window.TET_RECIPES_DATA = {
         "Rau răm",
         "Dưa chuột"
       ],
-      "image": "./public/images/hero-tet-feast.jpg"
+      "image": "./public/images/ech-xao-sa-ot.jpg"
     },
     {
       "id": "ech-chien-bo-toi",
@@ -10869,7 +10869,7 @@ window.TET_RECIPES_DATA = {
         "Muối tiêu chanh",
         "Rau răm"
       ],
-      "image": "./public/images/hero-tet-feast.jpg"
+      "image": "./public/images/ech-chien-bo-toi.jpg"
     },
     {
       "id": "chim-cut-quay",
@@ -10998,7 +10998,7 @@ window.TET_RECIPES_DATA = {
         "Muối tiêu chanh",
         "Rau răm"
       ],
-      "image": "./public/images/hero-tet-feast.jpg"
+      "image": "./public/images/chim-cut-quay.jpg"
     },
     {
       "id": "dau-hu-chien-sa-ot",
@@ -11121,7 +11121,7 @@ window.TET_RECIPES_DATA = {
         "Rau răm",
         "Dưa chuột"
       ],
-      "image": "./public/images/hero-tet-feast.jpg"
+      "image": "./public/images/dau-hu-chien-sa-ot.jpg"
     },
     {
       "id": "tai-heo-ngam-giam",
@@ -11244,7 +11244,7 @@ window.TET_RECIPES_DATA = {
         "Nước mắm chua ngọt",
         "Rau răm"
       ],
-      "image": "./public/images/hero-tet-feast.jpg"
+      "image": "./public/images/tai-heo-ngam-giam.jpg"
     },
     {
       "id": "gan-bo-ngam-sa-tac",
@@ -11367,7 +11367,7 @@ window.TET_RECIPES_DATA = {
         "Muối ớt xanh",
         "Rau răm"
       ],
-      "image": "./public/images/hero-tet-feast.jpg"
+      "image": "./public/images/gan-bo-ngam-sa-tac.jpg"
     },
     {
       "id": "kho-muc-nuong",
@@ -11478,7 +11478,7 @@ window.TET_RECIPES_DATA = {
         "Tương ớt",
         "Đậu phộng rang"
       ],
-      "image": "./public/images/hero-tet-feast.jpg"
+      "image": "./public/images/kho-muc-nuong.jpg"
     },
     {
       "id": "lac-rang-hung-liu",
@@ -11589,7 +11589,7 @@ window.TET_RECIPES_DATA = {
         "Khô mực nướng",
         "Nem chua rán"
       ],
-      "image": "./public/images/hero-tet-feast.jpg"
+      "image": "./public/images/lac-rang-hung-liu.jpg"
     },
     {
       "id": "phong-tom-xuc-hen",
@@ -11724,7 +11724,7 @@ window.TET_RECIPES_DATA = {
         "Rau răm",
         "Đậu phộng rang"
       ],
-      "image": "./public/images/hero-tet-feast.jpg"
+      "image": "./public/images/phong-tom-xuc-hen.jpg"
     },
     {
       "id": "nem-chua-ran",
@@ -11841,7 +11841,7 @@ window.TET_RECIPES_DATA = {
         "Tương ớt",
         "Dưa chuột và rau sống"
       ],
-      "image": "./public/images/hero-tet-feast.jpg"
+      "image": "./public/images/nem-chua-ran.jpg"
     },
     {
       "id": "goi-sua",
@@ -11982,7 +11982,7 @@ window.TET_RECIPES_DATA = {
         "Bánh phồng tôm",
         "Rau răm"
       ],
-      "image": "./public/images/hero-tet-feast.jpg"
+      "image": "./public/images/goi-sua.jpg"
     },
     {
       "id": "goi-bo-tai-chanh",
@@ -12117,7 +12117,7 @@ window.TET_RECIPES_DATA = {
         "Bánh phồng tôm",
         "Rau răm"
       ],
-      "image": "./public/images/hero-tet-feast.jpg"
+      "image": "./public/images/goi-bo-tai-chanh.jpg"
     },
     {
       "id": "goi-xoai-kho-ca-sac",
@@ -12246,7 +12246,7 @@ window.TET_RECIPES_DATA = {
         "Rau răm",
         "Đậu phộng rang"
       ],
-      "image": "./public/images/hero-tet-feast.jpg"
+      "image": "./public/images/goi-xoai-kho-ca-sac.jpg"
     },
     {
       "id": "goi-ca-trich",
@@ -12381,7 +12381,7 @@ window.TET_RECIPES_DATA = {
         "Bánh tráng rau sống",
         "Nước mắm đậu phộng"
       ],
-      "image": "./public/images/hero-tet-feast.jpg"
+      "image": "./public/images/goi-ca-trich.jpg"
     },
     {
       "id": "nom-bo-kho",
@@ -12510,7 +12510,7 @@ window.TET_RECIPES_DATA = {
         "Lạc rang",
         "Rau thơm"
       ],
-      "image": "./public/images/hero-tet-feast.jpg"
+      "image": "./public/images/nom-bo-kho.jpg"
     },
     {
       "id": "lau-thai-hai-san",
@@ -12657,7 +12657,7 @@ window.TET_RECIPES_DATA = {
         "Muối ớt xanh",
         "Bún tươi"
       ],
-      "image": "./public/images/hero-tet-feast.jpg"
+      "image": "./public/images/lau-thai-hai-san.jpg"
     },
     {
       "id": "lau-ga-la-e",
@@ -12792,7 +12792,7 @@ window.TET_RECIPES_DATA = {
         "Bún tươi",
         "Muối ớt lá é"
       ],
-      "image": "./public/images/hero-tet-feast.jpg"
+      "image": "./public/images/lau-ga-la-e.jpg"
     },
     {
       "id": "lau-bo-nhung-giam",
@@ -12927,7 +12927,7 @@ window.TET_RECIPES_DATA = {
         "Mắm nêm pha",
         "Bánh tráng rau sống"
       ],
-      "image": "./public/images/hero-tet-feast.jpg"
+      "image": "./public/images/lau-bo-nhung-giam.jpg"
     },
     {
       "id": "lau-mam-mien-tay",
@@ -13056,7 +13056,7 @@ window.TET_RECIPES_DATA = {
         "Bún tươi",
         "Rau đồng quê"
       ],
-      "image": "./public/images/hero-tet-feast.jpg"
+      "image": "./public/images/lau-mam-mien-tay.jpg"
     },
     {
       "id": "lau-cua-dong",
@@ -13185,7 +13185,7 @@ window.TET_RECIPES_DATA = {
         "Bún tươi",
         "Rau mồng tơi hoa chuối"
       ],
-      "image": "./public/images/hero-tet-feast.jpg"
+      "image": "./public/images/lau-cua-dong.jpg"
     },
     {
       "id": "ca-nuc-kho-ca",
@@ -13317,7 +13317,7 @@ window.TET_RECIPES_DATA = {
         "Rau muống luộc",
         "Canh rau ngót"
       ],
-      "image": "./public/images/hero-tet-feast.jpg"
+      "image": "./public/images/ca-nuc-kho-ca.jpg"
     },
     {
       "id": "ca-bong-kho-tieu",
@@ -13443,7 +13443,7 @@ window.TET_RECIPES_DATA = {
         "Rau luộc",
         "Canh chua"
       ],
-      "image": "./public/images/hero-tet-feast.jpg"
+      "image": "./public/images/ca-bong-kho-tieu.jpg"
     },
     {
       "id": "thit-bam-xao-ca-chua",
@@ -13569,7 +13569,7 @@ window.TET_RECIPES_DATA = {
         "Rau muống luộc",
         "Canh rau ngót"
       ],
-      "image": "./public/images/hero-tet-feast.jpg"
+      "image": "./public/images/thit-bam-xao-ca-chua.jpg"
     },
     {
       "id": "suon-kho-dua",
@@ -13695,7 +13695,7 @@ window.TET_RECIPES_DATA = {
         "Rau cải luộc",
         "Canh bí đỏ"
       ],
-      "image": "./public/images/hero-tet-feast.jpg"
+      "image": "./public/images/suon-kho-dua.jpg"
     },
     {
       "id": "trung-cut-kho-thit",
@@ -13821,7 +13821,7 @@ window.TET_RECIPES_DATA = {
         "Dưa chua",
         "Canh rau cải"
       ],
-      "image": "./public/images/hero-tet-feast.jpg"
+      "image": "./public/images/trung-cut-kho-thit.jpg"
     },
     {
       "id": "tep-rang-khe",
@@ -13947,7 +13947,7 @@ window.TET_RECIPES_DATA = {
         "Canh rau muống",
         "Dưa cà muối"
       ],
-      "image": "./public/images/hero-tet-feast.jpg"
+      "image": "./public/images/tep-rang-khe.jpg"
     },
     {
       "id": "muc-nhoi-thit-sot-ca",
@@ -14084,7 +14084,7 @@ window.TET_RECIPES_DATA = {
         "Rau cải luộc",
         "Canh bí xanh"
       ],
-      "image": "./public/images/hero-tet-feast.jpg"
+      "image": "./public/images/muc-nhoi-thit-sot-ca.jpg"
     },
     {
       "id": "ca-hu-kho-to",
@@ -14210,7 +14210,7 @@ window.TET_RECIPES_DATA = {
         "Rau muống luộc",
         "Canh chua cá"
       ],
-      "image": "./public/images/hero-tet-feast.jpg"
+      "image": "./public/images/ca-hu-kho-to.jpg"
     },
     {
       "id": "ga-kho-sa-ot",
@@ -14336,7 +14336,7 @@ window.TET_RECIPES_DATA = {
         "Rau cải luộc",
         "Canh bí xanh"
       ],
-      "image": "./public/images/hero-tet-feast.jpg"
+      "image": "./public/images/ga-kho-sa-ot.jpg"
     },
     {
       "id": "dau-hu-kho-nam-rom",
@@ -14462,7 +14462,7 @@ window.TET_RECIPES_DATA = {
         "Rau cải luộc",
         "Canh nấm"
       ],
-      "image": "./public/images/hero-tet-feast.jpg"
+      "image": "./public/images/dau-hu-kho-nam-rom.jpg"
     },
     {
       "id": "bo-xao-thien-ly",
@@ -14588,7 +14588,7 @@ window.TET_RECIPES_DATA = {
         "Canh rau ngót",
         "Dưa cà muối"
       ],
-      "image": "./public/images/hero-tet-feast.jpg"
+      "image": "./public/images/bo-xao-thien-ly.jpg"
     },
     {
       "id": "muc-xao-can-toi",
@@ -14714,7 +14714,7 @@ window.TET_RECIPES_DATA = {
         "Canh chua cá",
         "Rau luộc"
       ],
-      "image": "./public/images/hero-tet-feast.jpg"
+      "image": "./public/images/muc-xao-can-toi.jpg"
     },
     {
       "id": "long-ga-xao-muop",
@@ -14840,7 +14840,7 @@ window.TET_RECIPES_DATA = {
         "Canh rau ngót",
         "Dưa cà muối"
       ],
-      "image": "./public/images/hero-tet-feast.jpg"
+      "image": "./public/images/long-ga-xao-muop.jpg"
     },
     {
       "id": "bap-cai-xao-thit-bam",
@@ -14966,7 +14966,7 @@ window.TET_RECIPES_DATA = {
         "Canh trứng cà chua",
         "Thịt kho"
       ],
-      "image": "./public/images/hero-tet-feast.jpg"
+      "image": "./public/images/bap-cai-xao-thit-bam.jpg"
     },
     {
       "id": "su-su-xao-toi",
@@ -15086,7 +15086,7 @@ window.TET_RECIPES_DATA = {
         "Thịt kho tàu",
         "Cá kho tộ"
       ],
-      "image": "./public/images/hero-tet-feast.jpg"
+      "image": "./public/images/su-su-xao-toi.jpg"
     },
     {
       "id": "dau-que-xao-thit-bo",
@@ -15212,7 +15212,7 @@ window.TET_RECIPES_DATA = {
         "Canh bí đỏ",
         "Dưa cà muối"
       ],
-      "image": "./public/images/hero-tet-feast.jpg"
+      "image": "./public/images/dau-que-xao-thit-bo.jpg"
     },
     {
       "id": "bau-luoc-cham-kho-quet",
@@ -15338,7 +15338,7 @@ window.TET_RECIPES_DATA = {
         "Cá kho tộ",
         "Canh rau ngót"
       ],
-      "image": "./public/images/hero-tet-feast.jpg"
+      "image": "./public/images/bau-luoc-cham-kho-quet.jpg"
     },
     {
       "id": "kho-quet-cham-rau-cu",
@@ -15464,7 +15464,7 @@ window.TET_RECIPES_DATA = {
         "Rau củ luộc",
         "Canh chua cá"
       ],
-      "image": "./public/images/hero-tet-feast.jpg"
+      "image": "./public/images/kho-quet-cham-rau-cu.jpg"
     },
     {
       "id": "mang-tay-xao-bo",
@@ -15590,7 +15590,7 @@ window.TET_RECIPES_DATA = {
         "Canh nấm",
         "Salad trộn"
       ],
-      "image": "./public/images/hero-tet-feast.jpg"
+      "image": "./public/images/mang-tay-xao-bo.jpg"
     },
     {
       "id": "nam-rom-xao-sa-ot",
@@ -15716,7 +15716,7 @@ window.TET_RECIPES_DATA = {
         "Đậu hũ kho nấm",
         "Canh rau cải"
       ],
-      "image": "./public/images/hero-tet-feast.jpg"
+      "image": "./public/images/nam-rom-xao-sa-ot.jpg"
     },
     {
       "id": "canh-ngao-nau-chua",
@@ -15848,7 +15848,7 @@ window.TET_RECIPES_DATA = {
         "Cá kho tộ",
         "Thịt rang cháy cạnh"
       ],
-      "image": "./public/images/hero-tet-feast.jpg"
+      "image": "./public/images/canh-ngao-nau-chua.jpg"
     },
     {
       "id": "canh-bi-xanh-nau-tom",
@@ -15974,7 +15974,7 @@ window.TET_RECIPES_DATA = {
         "Thịt kho tàu",
         "Cá rán sốt cà"
       ],
-      "image": "./public/images/hero-tet-feast.jpg"
+      "image": "./public/images/canh-bi-xanh-nau-tom.jpg"
     },
     {
       "id": "canh-rau-ngot-thit-bam",
@@ -16100,7 +16100,7 @@ window.TET_RECIPES_DATA = {
         "Thịt rang cháy cạnh",
         "Cá kho tộ"
       ],
-      "image": "./public/images/hero-tet-feast.jpg"
+      "image": "./public/images/canh-rau-ngot-thit-bam.jpg"
     },
     {
       "id": "canh-cai-thao-thit-vien",
@@ -16226,7 +16226,7 @@ window.TET_RECIPES_DATA = {
         "Thịt kho tàu",
         "Cá rán"
       ],
-      "image": "./public/images/hero-tet-feast.jpg"
+      "image": "./public/images/canh-cai-thao-thit-vien.jpg"
     },
     {
       "id": "canh-mong-toi-nau-muop",
@@ -16352,7 +16352,7 @@ window.TET_RECIPES_DATA = {
         "Cà pháo muối",
         "Thịt rang cháy cạnh"
       ],
-      "image": "./public/images/hero-tet-feast.jpg"
+      "image": "./public/images/canh-mong-toi-nau-muop.jpg"
     },
     {
       "id": "canh-chua-tom",
@@ -16484,7 +16484,7 @@ window.TET_RECIPES_DATA = {
         "Cá kho tộ",
         "Thịt kho tàu"
       ],
-      "image": "./public/images/hero-tet-feast.jpg"
+      "image": "./public/images/canh-chua-tom.jpg"
     },
     {
       "id": "canh-khoai-mo-thit-bam",
@@ -16610,7 +16610,7 @@ window.TET_RECIPES_DATA = {
         "Cá kho tộ",
         "Thịt kho tàu"
       ],
-      "image": "./public/images/hero-tet-feast.jpg"
+      "image": "./public/images/canh-khoai-mo-thit-bam.jpg"
     },
     {
       "id": "canh-ca-nau-dua",
@@ -16736,7 +16736,7 @@ window.TET_RECIPES_DATA = {
         "Rau sống",
         "Thịt rang cháy cạnh"
       ],
-      "image": "./public/images/hero-tet-feast.jpg"
+      "image": "./public/images/canh-ca-nau-dua.jpg"
     },
     {
       "id": "canh-doc-mung-nau-suon",
@@ -16862,7 +16862,7 @@ window.TET_RECIPES_DATA = {
         "Cá kho tộ",
         "Thịt rang"
       ],
-      "image": "./public/images/hero-tet-feast.jpg"
+      "image": "./public/images/canh-doc-mung-nau-suon.jpg"
     },
     {
       "id": "canh-bau-nau-tom",
@@ -16988,7 +16988,7 @@ window.TET_RECIPES_DATA = {
         "Cá kho tộ",
         "Thịt kho tàu"
       ],
-      "image": "./public/images/hero-tet-feast.jpg"
+      "image": "./public/images/canh-bau-nau-tom.jpg"
     },
     {
       "id": "bun-thang",
@@ -17120,7 +17120,7 @@ window.TET_RECIPES_DATA = {
         "Quẩy giòn",
         "Trà đá"
       ],
-      "image": "./public/images/hero-tet-feast.jpg"
+      "image": "./public/images/bun-thang.jpg"
     },
     {
       "id": "bun-ca-hai-phong",
@@ -17252,7 +17252,7 @@ window.TET_RECIPES_DATA = {
         "Mắm ớt tươi",
         "Chanh tươi"
       ],
-      "image": "./public/images/hero-tet-feast.jpg"
+      "image": "./public/images/bun-ca-hai-phong.jpg"
     },
     {
       "id": "bun-mam-mien-tay",
@@ -17384,7 +17384,7 @@ window.TET_RECIPES_DATA = {
         "Chanh ớt tươi",
         "Trà đá"
       ],
-      "image": "./public/images/hero-tet-feast.jpg"
+      "image": "./public/images/bun-mam-mien-tay.jpg"
     },
     {
       "id": "bun-thit-nuong",
@@ -17516,7 +17516,7 @@ window.TET_RECIPES_DATA = {
         "Nước mắm chua ngọt",
         "Trà đá"
       ],
-      "image": "./public/images/hero-tet-feast.jpg"
+      "image": "./public/images/bun-thit-nuong.jpg"
     },
     {
       "id": "bun-bo-nam-bo",
@@ -17654,7 +17654,7 @@ window.TET_RECIPES_DATA = {
         "Ớt tươi",
         "Trà đá"
       ],
-      "image": "./public/images/hero-tet-feast.jpg"
+      "image": "./public/images/bun-bo-nam-bo.jpg"
     },
     {
       "id": "com-tam-suon-bi-cha",
@@ -17791,7 +17791,7 @@ window.TET_RECIPES_DATA = {
         "Nước mắm chua ngọt",
         "Trà đá"
       ],
-      "image": "./public/images/hero-tet-feast.jpg"
+      "image": "./public/images/com-tam-suon-bi-cha.jpg"
     },
     {
       "id": "cao-lau-hoi-an",
@@ -17923,7 +17923,7 @@ window.TET_RECIPES_DATA = {
         "Rau sống Trà Quế",
         "Trà đá"
       ],
-      "image": "./public/images/hero-tet-feast.jpg"
+      "image": "./public/images/cao-lau-hoi-an.jpg"
     },
     {
       "id": "mien-ga",
@@ -18049,7 +18049,7 @@ window.TET_RECIPES_DATA = {
         "Quẩy giòn",
         "Trà đá"
       ],
-      "image": "./public/images/hero-tet-feast.jpg"
+      "image": "./public/images/mien-ga.jpg"
     },
     {
       "id": "chao-ga",
@@ -18175,7 +18175,7 @@ window.TET_RECIPES_DATA = {
         "Hành mùi tươi",
         "Trà gừng"
       ],
-      "image": "./public/images/hero-tet-feast.jpg"
+      "image": "./public/images/chao-ga.jpg"
     },
     {
       "id": "chao-suon-quay",
@@ -18301,7 +18301,7 @@ window.TET_RECIPES_DATA = {
         "Ruốc thịt bông",
         "Trà đá"
       ],
-      "image": "./public/images/hero-tet-feast.jpg"
+      "image": "./public/images/chao-suon-quay.jpg"
     },
     {
       "id": "dau-hu-sot-ca-chay",
@@ -18427,7 +18427,7 @@ window.TET_RECIPES_DATA = {
         "Canh rau củ chay",
         "Rau luộc"
       ],
-      "image": "./public/images/hero-tet-feast.jpg"
+      "image": "./public/images/dau-hu-sot-ca-chay.jpg"
     },
     {
       "id": "nam-kho-tieu-chay",
@@ -18553,7 +18553,7 @@ window.TET_RECIPES_DATA = {
         "Rau luộc",
         "Canh chua chay"
       ],
-      "image": "./public/images/hero-tet-feast.jpg"
+      "image": "./public/images/nam-kho-tieu-chay.jpg"
     },
     {
       "id": "canh-chua-chay",
@@ -18691,7 +18691,7 @@ window.TET_RECIPES_DATA = {
         "Nấm kho tiêu chay",
         "Đậu hũ sốt cà chay"
       ],
-      "image": "./public/images/hero-tet-feast.jpg"
+      "image": "./public/images/canh-chua-chay.jpg"
     },
     {
       "id": "goi-cuon-chay",
@@ -18823,7 +18823,7 @@ window.TET_RECIPES_DATA = {
         "Trà đá",
         "Canh chua chay"
       ],
-      "image": "./public/images/hero-tet-feast.jpg"
+      "image": "./public/images/goi-cuon-chay.jpg"
     },
     {
       "id": "com-chien-duong-chau-chay",
@@ -18955,7 +18955,7 @@ window.TET_RECIPES_DATA = {
         "Canh rau củ chay",
         "Dưa chuột"
       ],
-      "image": "./public/images/hero-tet-feast.jpg"
+      "image": "./public/images/com-chien-duong-chau-chay.jpg"
     },
     {
       "id": "mien-xao-thap-cam-chay",
@@ -19087,7 +19087,7 @@ window.TET_RECIPES_DATA = {
         "Canh chua chay",
         "Trà đá"
       ],
-      "image": "./public/images/hero-tet-feast.jpg"
+      "image": "./public/images/mien-xao-thap-cam-chay.jpg"
     },
     {
       "id": "bun-hue-chay",
@@ -19219,7 +19219,7 @@ window.TET_RECIPES_DATA = {
         "Chanh ớt tươi",
         "Trà đá"
       ],
-      "image": "./public/images/hero-tet-feast.jpg"
+      "image": "./public/images/bun-hue-chay.jpg"
     },
     {
       "id": "ca-ri-rau-cu-chay",
@@ -19357,7 +19357,7 @@ window.TET_RECIPES_DATA = {
         "Cơm trắng",
         "Rau thơm"
       ],
-      "image": "./public/images/hero-tet-feast.jpg"
+      "image": "./public/images/ca-ri-rau-cu-chay.jpg"
     },
     {
       "id": "rau-cu-luoc-kho-quet-chay",
@@ -19483,7 +19483,7 @@ window.TET_RECIPES_DATA = {
         "Canh chua chay",
         "Đậu hũ sốt cà chay"
       ],
-      "image": "./public/images/hero-tet-feast.jpg"
+      "image": "./public/images/rau-cu-luoc-kho-quet-chay.jpg"
     },
     {
       "id": "cha-gio-chay",
@@ -19621,7 +19621,7 @@ window.TET_RECIPES_DATA = {
         "Nước mắm chay chua ngọt",
         "Bún tươi"
       ],
-      "image": "./public/images/hero-tet-feast.jpg"
+      "image": "./public/images/cha-gio-chay.jpg"
     },
     {
       "id": "banh-bot-loc-hue",
@@ -19753,7 +19753,7 @@ window.TET_RECIPES_DATA = {
         "Ớt tươi",
         "Trà đá"
       ],
-      "image": "./public/images/hero-tet-feast.jpg"
+      "image": "./public/images/banh-bot-loc-hue.jpg"
     },
     {
       "id": "banh-duc-nong",
@@ -19885,7 +19885,7 @@ window.TET_RECIPES_DATA = {
         "Hành phi giòn",
         "Trà nóng"
       ],
-      "image": "./public/images/hero-tet-feast.jpg"
+      "image": "./public/images/banh-duc-nong.jpg"
     },
     {
       "id": "banh-gio",
@@ -20011,7 +20011,7 @@ window.TET_RECIPES_DATA = {
         "Dưa chuột",
         "Chả lụa"
       ],
-      "image": "./public/images/hero-tet-feast.jpg"
+      "image": "./public/images/banh-gio.jpg"
     },
     {
       "id": "banh-trang-tron",
@@ -20143,7 +20143,7 @@ window.TET_RECIPES_DATA = {
         "Nước ngọt",
         "Trứng cút thêm"
       ],
-      "image": "./public/images/hero-tet-feast.jpg"
+      "image": "./public/images/banh-trang-tron.jpg"
     },
     {
       "id": "xoi-xeo",
@@ -20263,7 +20263,7 @@ window.TET_RECIPES_DATA = {
         "Ruốc thịt bông",
         "Trà đá"
       ],
-      "image": "./public/images/hero-tet-feast.jpg"
+      "image": "./public/images/xoi-xeo.jpg"
     },
     {
       "id": "xoi-dau-xanh",
@@ -20383,7 +20383,7 @@ window.TET_RECIPES_DATA = {
         "Chả lụa",
         "Trà đá"
       ],
-      "image": "./public/images/hero-tet-feast.jpg"
+      "image": "./public/images/xoi-dau-xanh.jpg"
     },
     {
       "id": "che-dau-do-nuoc-cot-dua",
@@ -20503,7 +20503,7 @@ window.TET_RECIPES_DATA = {
         "Dừa nạo sợi",
         "Đậu phộng rang"
       ],
-      "image": "./public/images/hero-tet-feast.jpg"
+      "image": "./public/images/che-dau-do-nuoc-cot-dua.jpg"
     },
     {
       "id": "che-khoai-mon",
@@ -20623,7 +20623,7 @@ window.TET_RECIPES_DATA = {
         "Mè rang",
         "Trà đá"
       ],
-      "image": "./public/images/hero-tet-feast.jpg"
+      "image": "./public/images/che-khoai-mon.jpg"
     },
     {
       "id": "tra-tac-mat-ong",
@@ -20737,7 +20737,7 @@ window.TET_RECIPES_DATA = {
         "Hạt hướng dương",
         "Trái cây tươi"
       ],
-      "image": "./public/images/hero-tet-feast.jpg"
+      "image": "./public/images/tra-tac-mat-ong.jpg"
     },
     {
       "id": "nuoc-sau-ngam-duong",
@@ -20845,7 +20845,7 @@ window.TET_RECIPES_DATA = {
         "Hạt hướng dương",
         "Bánh đậu xanh"
       ],
-      "image": "./public/images/hero-tet-feast.jpg"
+      "image": "./public/images/nuoc-sau-ngam-duong.jpg"
     }
   ],
   "feasts": [

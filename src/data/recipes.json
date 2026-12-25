@@ -18,86 +18,135 @@
           "group": "Vỏ bánh",
           "item": "Gạo nếp cái hoa vàng",
           "amount": 1000,
-          "unit": "g"
+          "unit": "g",
+          "note": "Nếp hạt tròn, mới thu hoạch"
         },
         {
           "group": "Vỏ bánh",
-          "item": "Lá dong",
+          "item": "Lá dong bánh tẻ",
           "amount": 24,
-          "unit": "lá"
+          "unit": "lá",
+          "note": "Lá to bản, không rách"
         },
         {
           "group": "Vỏ bánh",
-          "item": "Lạt giang",
+          "item": "Lạt giang mềm",
           "amount": 12,
-          "unit": "sợi"
+          "unit": "sợi",
+          "note": "Ngâm nước 2 giờ trước khi gói"
         },
         {
-          "group": "Nhân",
+          "group": "Nhân bánh",
           "item": "Đậu xanh cà vỏ",
           "amount": 400,
           "unit": "g"
         },
         {
-          "group": "Nhân",
+          "group": "Nhân bánh",
           "item": "Thịt ba chỉ",
           "amount": 500,
-          "unit": "g"
+          "unit": "g",
+          "note": "Tỷ lệ nạc 60% – mỡ 40%"
         },
         {
           "group": "Gia vị",
-          "item": "Muối",
+          "item": "Muối hạt tinh",
           "amount": 2,
           "unit": "thìa cà phê"
         },
         {
           "group": "Gia vị",
-          "item": "Hạt tiêu xay",
-          "amount": 1,
+          "item": "Hạt tiêu đen xay",
+          "amount": 1.5,
           "unit": "thìa cà phê"
         },
         {
           "group": "Gia vị",
-          "item": "Hành khô băm",
-          "amount": 2,
+          "item": "Hành khô băm nhỏ",
+          "amount": 3,
           "unit": "củ"
+        },
+        {
+          "group": "Gia vị",
+          "item": "Nước mắm ngon",
+          "amount": 1,
+          "unit": "thìa canh"
+        },
+        {
+          "group": "Tạo màu (tùy chọn)",
+          "item": "Nước cốt lá riềng",
+          "amount": 60,
+          "unit": "ml",
+          "note": "Giúp gạo xanh ngọc tự nhiên"
         }
       ],
       "steps": [
         {
-          "title": "Ngâm gạo và đậu",
-          "detail": "Vo gạo nếp, ngâm 6-8 giờ rồi để ráo, trộn với 1 thìa cà phê muối. Đậu xanh ngâm 3 giờ, hấp chín và giã nhuyễn.",
-          "timerSeconds": 21600
+          "title": "Ngâm và vo sạch gạo nếp",
+          "detail": "Đãi bỏ hạt lép và sạn, vo nhẹ gạo nếp cái hoa vàng 2–3 lần nước lạnh cho sạch cám nhưng không làm gãy hạt. Ngâm gạo ngập nước sạch trong 6–8 giờ (hoặc qua đêm), sau đó đổ ra rổ cho thật ráo nước để khi luộc bánh không bị nhão.",
+          "timerSeconds": 21600,
+          "tip": "Có thể thêm 60 ml nước cốt lá riềng hoặc lá dứa khi trộn gạo để vỏ bánh xanh thơm tự nhiên."
         },
         {
-          "title": "Ướp thịt",
-          "detail": "Thịt ba chỉ thái miếng dày khoảng 1,5 cm, ướp muối, tiêu và hành khô trong 1 giờ.",
-          "timerSeconds": 3600
+          "title": "Trộn gia vị cho gạo nếp",
+          "detail": "Khi gạo đã ráo, trộn đều với 1 thìa cà phê muối hạt tinh (và nước cốt lá riềng nếu dùng). Xóc nhẹ tay để từng hạt gạo áo đều vị mặn thanh mà không bị nát, để gạo nghỉ khoảng 15 phút cho ráo hẳn mặt ngoài.",
+          "timerSeconds": 900
         },
         {
-          "title": "Chuẩn bị lá dong",
-          "detail": "Rửa sạch lá dong, lau khô, cắt bỏ cuống và sống lá dày để lá mềm, dễ gấp."
+          "title": "Ngâm và đồ chín đậu xanh",
+          "detail": "Vo sạch đậu xanh cà vỏ, ngâm nước ấm khoảng 3 giờ đến khi hạt nở mềm, bóp nhẹ thấy vỡ đôi. Đãi bỏ nước chua, để ráo, trộn thêm 1/2 thìa cà phê muối rồi cho vào xửng hấp lửa vừa 20–25 phút đến khi đậu chín bở tơi.",
+          "timerSeconds": 10800
         },
         {
-          "title": "Gói bánh",
-          "detail": "Xếp 4 lá dong thành hình vuông, cho một lớp gạo, một lớp đậu, thịt ở giữa, thêm đậu và gạo phủ kín rồi gói chặt bằng lạt."
+          "title": "Giã nhuyễn và nắm đậu xanh",
+          "detail": "Trút đậu xanh khi còn nóng ra bát lớn, tán nhuyễn bằng chày hoặc muỗng gỗ cho đến khi mịn dẻo, không còn hạt lợn cợn. Chia đậu thành từng nắm bằng nhau rồi ép dẹt thành hình chữ nhật vừa với kích thước khuôn bánh.",
+          "timerSeconds": 600,
+          "tip": "Tán đậu lúc còn nóng giúp đậu mịn dễ dàng hơn và không bị vón cục khi nguội."
         },
         {
-          "title": "Luộc bánh",
-          "detail": "Xếp bánh vào nồi, đổ nước ngập bánh, luộc sôi rồi hạ lửa liu riu 9-10 giờ, châm nước sôi khi nước cạn.",
+          "title": "Sơ chế và ướp thịt ba chỉ",
+          "detail": "Rửa sạch thịt ba chỉ với nước muối loãng, thấm khô, thái miếng dài bản rộng khoảng 3 cm và dày 1,5–2 cm. Ướp thịt với hành khô băm, 1 thìa canh nước mắm, 1/2 thìa cà phê muối và 1,5 thìa cà phê hạt tiêu đen trong ít nhất 1 giờ cho thấm sâu.",
+          "timerSeconds": 3600,
+          "tip": "Rắc nhiều tiêu đen hơn bình thường vì khi luộc lâu mùi thơm của tiêu sẽ thấm vào cả đậu và gạo."
+        },
+        {
+          "title": "Rửa và xử lý lá dong",
+          "detail": "Ngâm lá dong trong nước sạch 15 phút rồi rửa kỹ cả hai mặt từng lá bằng khăn mềm, dựng đứng để ráo và lau khô hoàn toàn. Dùng dao sắc tước bớt phần sống lá dày ở mặt sau (nhưng không làm thủng lá) để khi gấp góc lá mềm và vuông vức.",
+          "timerSeconds": 900
+        },
+        {
+          "title": "Xếp lá dong vào khuôn gỗ",
+          "detail": "Đặt khuôn vuông lên mặt phẳng, xếp 4 lá dong gấp vuông góc vào 4 góc khuôn (mặt xanh đậm úp ra ngoài để bánh có màu xanh đẹp, mặt nhạt áp vào gạo). Nếu gói tay không khuôn, xếp chữ thập 2 lá ngoài và 2 lá trong rồi gấp nếp chuẩn vuông.",
+          "timerSeconds": 300
+        },
+        {
+          "title": "Đổ gạo, xếp nhân và gói kín",
+          "detail": "Rải lớp gạo nếp đầu tiên dày khoảng 1,5–2 cm, dàn phẳng và ấn nhẹ 4 góc khuôn. Đặt nửa nắm đậu xanh ở giữa, xếp 2 miếng thịt ba chỉ lên trên, phủ nửa nắm đậu còn lại rồi rải lớp gạo nếp trên cùng lấp kín nhân; gấp mép lá dong chặt tay thành khối vuông phẳng.",
+          "timerSeconds": 900,
+          "tip": "Nhớ nén đều 4 góc khuôn để bánh sau khi luộc sắc cạnh, không bị rỗng góc."
+        },
+        {
+          "title": "Buộc lạt giang giữ dáng bánh",
+          "detail": "Dùng 4 sợi lạt giang đã ngâm mềm buộc chữ thập (2 sợi ngang, 2 sợi dọc) quanh chiếc bánh chưng, xoắn chặt vừa phải và giấu mối lạt xuống dưới lá. Không buộc quá lỏng khiến nước tràn vào làm nhão, cũng không siết quá chặt làm bánh không đủ chỗ nở gạo.",
+          "timerSeconds": 300
+        },
+        {
+          "title": "Xếp nồi và luộc bánh 9–10 giờ",
+          "detail": "Lót cuống lá dong và lá thừa dưới đáy nồi dày để bánh không bị cháy khét, xếp bánh dựng khít nhau rồi đổ nước lạnh ngập quá mặt bánh ít nhất 5 cm. Đun lửa lớn cho sôi bùng rồi hạ lửa liu riu đều trong 9–10 giờ; cứ 2 giờ kiểm tra và châm thêm nước sôi để luôn ngập bánh.",
           "timerSeconds": 34200,
-          "tip": "Luôn giữ nước ngập bánh để bánh chín đều và không bị sống gạo."
+          "tip": "Tuyệt đối châm nước ĐANG SÔI, không đổ nước lạnh giữa chừng kẻo bánh bị lại gạo."
         },
         {
-          "title": "Ép và để nguội",
-          "detail": "Vớt bánh, rửa nhanh qua nước sạch, ép nhẹ 2-3 giờ cho ráo và vuông vức.",
-          "timerSeconds": 9000
+          "title": "Vớt rửa, ép bánh và cắt lạt",
+          "detail": "Tắt bếp, vớt bánh ra chậu nước lạnh rửa nhanh lớp nhựa lá bên ngoài cho sạch và xanh bóng. Xếp bánh thành từng lớp trên mặt phẳng rồi đặt vật nặng (khoảng 3–5 kg/bánh) ép trong 3–4 giờ cho ráo hẳn nước và chắc thịt. Khi ăn, bóc lá và dùng chính sợi lạt giang tước mỏng cắt bánh thành 8 miếng đều đẹp.",
+          "timerSeconds": 10800
         }
       ],
       "tips": [
-        "Chọn gạo nếp cái hoa vàng hạt tròn, thơm để bánh dẻo và xanh đẹp.",
-        "Thịt ba chỉ nên có cả nạc và mỡ để nhân béo ngậy nhưng không khô.",
-        "Luộc đủ lâu và ép bánh sau khi vớt giúp bánh chắc, để được lâu hơn."
+        "Chọn gạo nếp cái hoa vàng hạt mẩy đều, mùi thơm nhẹ để bánh dẻo rền và giữ độ mềm nhiều ngày.",
+        "Thịt ba chỉ có cả mỡ và nạc giúp nhân béo ngậy, khi luộc 10 giờ mỡ tan thấm vào đậu xanh cực thơm.",
+        "Luộc ở lửa liu riu ổn định và châm nước sôi định kỳ giúp bánh chín đều tận lõi mà không nứt lá.",
+        "Ép bánh khi còn nóng ấm sẽ giúp bánh ra hết nước thừa, sắc cạnh và để được lâu không bị mốc."
       ],
       "storage": "Để nơi thoáng mát 2-3 ngày, sau đó bảo quản ngăn mát tủ lạnh và hấp hoặc rán lại trước khi ăn.",
       "pairings": [
@@ -125,20 +174,22 @@
           "group": "Nguyên liệu chính",
           "item": "Thịt chân giò rút xương",
           "amount": 700,
-          "unit": "g"
+          "unit": "g",
+          "note": "Cả phần nạc lẫn mỡ giòn"
         },
         {
           "group": "Nguyên liệu chính",
-          "item": "Bì heo",
+          "item": "Bì heo tươi",
           "amount": 200,
-          "unit": "g"
+          "unit": "g",
+          "note": "Tạo đông tự nhiên"
         },
         {
           "group": "Nguyên liệu chính",
           "item": "Tai heo",
           "amount": 1,
           "unit": "cái",
-          "note": "Không bắt buộc"
+          "note": "Tạo độ giòn sần sật"
         },
         {
           "group": "Nguyên liệu phụ",
@@ -149,13 +200,19 @@
         {
           "group": "Nguyên liệu phụ",
           "item": "Nấm hương khô",
-          "amount": 20,
+          "amount": 25,
+          "unit": "g"
+        },
+        {
+          "group": "Trang trí",
+          "item": "Cà rốt tỉa hoa",
+          "amount": 50,
           "unit": "g"
         },
         {
           "group": "Gia vị",
-          "item": "Nước mắm",
-          "amount": 2,
+          "item": "Nước mắm ngon",
+          "amount": 2.5,
           "unit": "thìa canh"
         },
         {
@@ -166,48 +223,77 @@
         },
         {
           "group": "Gia vị",
-          "item": "Hạt tiêu",
-          "amount": 1,
+          "item": "Hạt tiêu đen nguyên hạt & xay",
+          "amount": 1.5,
           "unit": "thìa cà phê"
         },
         {
           "group": "Gia vị",
-          "item": "Hành khô",
-          "amount": 2,
+          "item": "Hành khô băm",
+          "amount": 3,
           "unit": "củ"
+        },
+        {
+          "group": "Gia vị",
+          "item": "Gừng tươi",
+          "amount": 20,
+          "unit": "g"
         }
       ],
       "steps": [
         {
-          "title": "Sơ chế thịt",
-          "detail": "Thịt chân giò, bì và tai heo cạo sạch, chần nước sôi, rửa lại rồi thái miếng vừa ăn."
+          "title": "Làm sạch và khử mùi thịt, bì, tai heo",
+          "detail": "Cạo sạch lông trên bì và tai heo, xát kỹ muối hạt và gừng đập dập rồi rửa lại dưới vòi nước lạnh. Đun sôi một nồi nước với chút muối và vài lát gừng, chần toàn bộ thịt, bì và tai heo trong 3–4 phút cho ra hết chất bẩn, vớt ra rửa lại thật sạch.",
+          "timerSeconds": 240,
+          "tip": "Chần sạch ngay từ đầu là bí quyết quan trọng nhất để bát thịt đông trong veo như thạch."
         },
         {
-          "title": "Ướp thịt",
-          "detail": "Ướp thịt với nước mắm, muối, tiêu và hành khô băm trong 30 phút.",
-          "timerSeconds": 1800
-        },
-        {
-          "title": "Nấu thịt",
-          "detail": "Cho thịt vào nồi, đổ nước vừa ngập, đun sôi, hớt bọt rồi ninh lửa nhỏ 60-75 phút đến khi thịt mềm.",
-          "timerSeconds": 4200
-        },
-        {
-          "title": "Thêm nấm",
-          "detail": "Mộc nhĩ và nấm hương ngâm nở, thái sợi, cho vào nồi nấu thêm 10 phút rồi nêm lại vừa miệng.",
+          "title": "Thái miếng vừa ăn",
+          "detail": "Để thịt ráo nước rồi thái thịt chân giò thành khối vuông đều khoảng 2–2,5 cm để khi nấu mềm nhưng không nát. Bì heo thái sợi nhỏ hoặc miếng vuông mỏng để nhanh tiết collagen; tai heo thái lát dày khoảng 0,5 cm để giữ độ giòn sần sật.",
           "timerSeconds": 600
         },
         {
-          "title": "Làm đông",
-          "detail": "Múc thịt và nước vào bát, để nguội rồi cho vào ngăn mát 4-6 giờ đến khi đông chắc.",
-          "timerSeconds": 18000,
-          "tip": "Nước nấu chỉ vừa ngập thịt để thạch đông tự nhiên, không bị loãng."
+          "title": "Ướp thịt đậm đà",
+          "detail": "Cho thịt, bì và tai heo vào tô lớn, ướp với 2 thìa canh nước mắm, 1/2 thìa cà phê muối, 1 thìa cà phê hạt tiêu xay và 2 củ hành khô băm. Trộn đều rồi ướp ít nhất 30–40 phút cho thịt ngấm gia vị sâu từ bên trong.",
+          "timerSeconds": 1800
+        },
+        {
+          "title": "Ngâm nở và sơ chế nấm",
+          "detail": "Ngâm mộc nhĩ và nấm hương khô trong nước ấm khoảng 20 phút đến khi nở mềm hoàn toàn. Cắt bỏ chân nấm cứng, rửa sạch cát rồi thái sợi dày khoảng 0,5 cm; cà rốt gọt vỏ, tỉa hoa và thái lát mỏng khoảng 0,3 cm.",
+          "timerSeconds": 1200
+        },
+        {
+          "title": "Xào săn thịt trước khi ninh",
+          "detail": "Đặt nồi đáy dày lên bếp, phi thơm 1 củ hành khô băm với 1 thìa canh dầu ăn. Trút toàn bộ thịt đã ướp vào đảo đều ở lửa vừa 5–7 phút cho miếng thịt săn chắc, se bề mặt và dậy mùi thơm đặc trưng của nước mắm và tiêu.",
+          "timerSeconds": 420
+        },
+        {
+          "title": "Đổ nước và ninh lửa liu riu",
+          "detail": "Đổ nước sôi vào nồi sao cho vừa ngập mặt thịt khoảng 1,5–2 cm (không đổ quá nhiều nước kẻo thịt bị loãng, khó đông). Đun sôi lại, hớt sạch bọt nổi liên tục trong 10 phút đầu rồi hạ lửa thật nhỏ, mở hé vung ninh 60–75 phút đến khi thịt và bì mềm nhừ.",
+          "timerSeconds": 4200,
+          "tip": "Không đậy kín nắp và tuyệt đối không để sôi bùng vì mỡ nổi bùng sẽ làm nước đông bị đục."
+        },
+        {
+          "title": "Cho nấm và nêm lại gia vị",
+          "detail": "Khi thịt đã mềm, cho mộc nhĩ, nấm hương và hoa cà rốt vào nồi nấu thêm khoảng 10 phút ở lửa nhỏ cho nấm chín giòn và tỏa hương thơm. Nếm lại, nêm thêm 1/2 thìa canh nước mắm, 1/2 thìa cà phê muối và hạt tiêu nguyên hạt cho vừa vị (hơi thanh nhẹ để khi ăn lạnh không mặn gắt).",
+          "timerSeconds": 600
+        },
+        {
+          "title": "Xếp khuôn và trang trí",
+          "detail": "Chuẩn bị bát sứ hoặc khuôn sạch, xếp lát cà rốt tỉa hoa và vài nhánh rau mùi xuống đáy bát cho đẹp mắt. Nhẹ nhàng múc thịt, nấm, tai heo vào khuôn rồi chan nước dùng ngập xâm xấp mặt thịt, để nguội hẳn ở nhiệt độ phòng.",
+          "timerSeconds": 900
+        },
+        {
+          "title": "Làm đông và thưởng thức",
+          "detail": "Bọc kín miệng bát bằng màng bọc thực phẩm rồi đặt vào ngăn mát tủ lạnh 5–6 giờ (hoặc qua đêm) cho nước thịt đông tự nhiên thành lớp thạch trong veo. Khi ăn, lấy ra úp ngược lên đĩa phẳng, rắc thêm chút tiêu xay và ăn kèm dưa hành muối cùng cơm nóng hoặc bánh chưng.",
+          "timerSeconds": 18000
         }
       ],
       "tips": [
-        "Bì heo giúp nước thịt đông tự nhiên mà không cần gelatin.",
-        "Hớt bọt kỹ để nước đông trong, không bị đục.",
-        "Ăn kèm dưa hành và nước mắm tiêu sẽ cân bằng vị béo."
+        "Bì heo tươi chứa nhiều collagen tự nhiên giúp nước đông chắc mịn mà không cần dùng gelatin.",
+        "Hớt bọt liên tục ở lửa nhỏ liu riu và mở hé nắp nồi giúp lớp thạch trong vắt, màu hổ phách đẹp.",
+        "Không nên cho quá nhiều nước mắm ngay từ đầu; nêm thanh vừa vì khi ăn lạnh vị mặn sẽ rõ hơn.",
+        "Khi ăn, tránh xới tung cả bát lớn mà nên cắt riêng phần đủ dùng để phần còn lại giữ nguyên độ đông đẹp."
       ],
       "storage": "Bảo quản ngăn mát tủ lạnh 3-4 ngày, đậy kín để tránh ám mùi.",
       "pairings": [
@@ -233,83 +319,115 @@
       "ingredients": [
         {
           "group": "Nguyên liệu chính",
-          "item": "Móng giò heo",
+          "item": "Móng giò heo (giò trước)",
           "amount": 800,
-          "unit": "g"
+          "unit": "g",
+          "note": "Nhiều gân giòn, ít mỡ"
         },
         {
           "group": "Nguyên liệu chính",
-          "item": "Măng khô",
+          "item": "Măng khô (măng lưỡi lợn)",
           "amount": 150,
-          "unit": "g"
+          "unit": "g",
+          "note": "Dày mình, màu vàng hổ phách"
         },
         {
-          "group": "Nguyên liệu phụ",
+          "group": "Rau thơm",
           "item": "Hành lá",
-          "amount": 3,
+          "amount": 4,
           "unit": "nhánh"
         },
         {
-          "group": "Nguyên liệu phụ",
-          "item": "Rau mùi",
+          "group": "Rau thơm",
+          "item": "Rau mùi (ngò rí)",
           "amount": 1,
           "unit": "bó nhỏ"
         },
         {
           "group": "Gia vị",
-          "item": "Nước mắm",
-          "amount": 2,
+          "item": "Nước mắm ngon",
+          "amount": 2.5,
           "unit": "thìa canh"
         },
         {
           "group": "Gia vị",
           "item": "Muối",
-          "amount": 1,
+          "amount": 1.5,
           "unit": "thìa cà phê"
         },
         {
           "group": "Gia vị",
-          "item": "Hạt tiêu",
+          "item": "Hạt tiêu xay",
           "amount": 0.5,
           "unit": "thìa cà phê"
         },
         {
           "group": "Gia vị",
-          "item": "Hành khô",
-          "amount": 2,
+          "item": "Hành khô băm",
+          "amount": 3,
           "unit": "củ"
+        },
+        {
+          "group": "Gia vị",
+          "item": "Gừng tươi",
+          "amount": 15,
+          "unit": "g"
         }
       ],
       "steps": [
         {
-          "title": "Ngâm và luộc măng",
-          "detail": "Măng khô ngâm nước ấm 8 giờ, thay nước vài lần, luộc 2-3 lần rồi xé sợi vừa ăn.",
-          "timerSeconds": 28800,
-          "tip": "Luộc măng nhiều lần giúp măng hết đắng và mùi hăng."
+          "title": "Ngâm măng khô qua đêm",
+          "detail": "Rửa sơ măng khô dưới vòi nước cho sạch bụi rồi ngâm trong nước ấm (hoặc nước vo gạo) ít nhất 8–10 giờ, thay nước 2–3 lần đến khi măng nở mềm gấp đôi. Nước vo gạo giúp khử mùi hăng và làm măng giữ được độ giòn vàng đẹp mắt.",
+          "timerSeconds": 28800
         },
         {
-          "title": "Sơ chế móng giò",
-          "detail": "Móng giò cạo sạch lông, chặt miếng, chần nước sôi với chút muối rồi rửa sạch."
+          "title": "Luộc xả măng 2–3 lần",
+          "detail": "Cho măng vào nồi ngập nước, đun sôi 20 phút ở lửa vừa rồi đổ bỏ nước vàng đắng, rửa sạch lại bằng nước lạnh. Lặp lại quy trình luộc xả này 2–3 lần đến khi nước luộc trong và nếm thử miếng măng không còn vị đắng gắt.",
+          "timerSeconds": 3600,
+          "tip": "Măng được luộc xả kỹ sẽ giòn ngọt, không gây cồn cào bụng khi ăn ngày Tết."
         },
         {
-          "title": "Xào măng",
-          "detail": "Phi hành khô, xào măng với nước mắm khoảng 10 phút cho thấm gia vị.",
+          "title": "Tước và xé sợi măng",
+          "detail": "Để măng ráo nước, cắt bỏ phần gốc già xơ cứng rồi dùng tay xé dọc thành sợi dày khoảng 0,5–1 cm, dài khoảng 4–5 cm (hoặc thái lát vát mỏng đối với măng lưỡi lợn). Xé sợi giúp măng ngấm gia vị nhanh và ăn giòn hơn cắt dao.",
           "timerSeconds": 600
         },
         {
-          "title": "Ninh canh",
-          "detail": "Cho móng giò vào nồi với 1,8 lít nước, ninh 60 phút, sau đó cho măng vào ninh thêm 40 phút.",
-          "timerSeconds": 6000
+          "title": "Làm sạch và chần móng giò",
+          "detail": "Cạo sạch lông tơ trên móng giò, xát muối hạt và rửa kỹ rồi chặt khoanh vừa ăn. Chần móng giò trong nồi nước sôi có vài lát gừng và 1/2 thìa cà phê muối khoảng 4–5 phút để ra hết bọt bẩn, vớt ra xả sạch dưới vòi nước lạnh.",
+          "timerSeconds": 300
         },
         {
-          "title": "Hoàn thiện",
-          "detail": "Nêm muối và nước mắm vừa miệng, rắc hành lá, rau mùi và hạt tiêu trước khi múc ra bát."
+          "title": "Ướp móng giò trước khi ninh",
+          "detail": "Trộn móng giò với 1 củ hành khô băm, 1/2 thìa cà phê muối và 1 thìa canh nước mắm, để nghỉ 15–20 phút cho thịt ngấm vị đậm đà từ trong xương.",
+          "timerSeconds": 900
+        },
+        {
+          "title": "Xào săn măng với hành khô",
+          "detail": "Phi thơm 2 củ hành khô băm với 1,5 thìa canh dầu ăn, cho măng đã xé vào đảo đều ở lửa vừa 8–10 phút. Nêm 1,5 thìa canh nước mắm cho măng bóng mềm, thấm sâu vị mặn thơm, trút riêng ra bát.",
+          "timerSeconds": 600,
+          "tip": "Xào măng kỹ trước khi thả vào nồi giúp sợi măng dậy mùi thơm và giữ được độ giòn béo."
+        },
+        {
+          "title": "Ninh móng giò lấy nước dùng ngọt",
+          "detail": "Cho móng giò vào nồi với 1,8–2 lít nước lạnh, đun sôi rồi hạ lửa liu riu ninh khoảng 55–60 phút. Hớt bọt thường xuyên trong suốt quá trình ninh để nước canh trong veo, màu vàng nhẹ và móng giò bắt đầu mềm da nhưng chưa nhừ nát.",
+          "timerSeconds": 3600
+        },
+        {
+          "title": "Ninh măng chung với móng giò",
+          "detail": "Trút toàn bộ măng đã xào vào nồi nước dùng móng giò, tiếp tục ninh ở lửa nhỏ thêm 35–40 phút cho vị béo ngọt của móng giò hòa quyện vào từng sợi măng. Nếm lại gia vị, nêm muối và chút nước mắm cho thanh ngọt vừa miệng.",
+          "timerSeconds": 2400
+        },
+        {
+          "title": "Hoàn thiện và múc ra bát",
+          "detail": "Tắt bếp, múc canh ra bát Bát Tràng nóng, rắc hành lá cắt khúc, rau mùi thái nhỏ và 1/2 thìa cà phê hạt tiêu xay lên trên. Dùng nóng ngay trong mâm cỗ Tết bên cạnh bánh chưng, thịt đông và dưa hành.",
+          "timerSeconds": 120
         }
       ],
       "tips": [
-        "Chọn măng lưỡi lợn hoặc măng nứa khô dày mình để măng giòn ngọt.",
-        "Ninh móng giò trước rồi mới cho măng để măng không bị nát.",
-        "Không nêm quá mặn vì măng đã xào thấm gia vị."
+        "Móng giò trước nhiều gân, ít mỡ nên ninh canh ngon và đỡ ngấy hơn móng giò sau.",
+        "Ninh móng giò trước rồi mới thả măng đã xào vào sau giúp măng giòn ngon mà móng không bị sượng.",
+        "Nên nêm canh thanh nhẹ vì măng xào trước đã ngấm đậm nước mắm.",
+        "Mỗi lần ăn ngày Tết, chỉ múc phần vừa đủ ra nồi nhỏ hâm sôi lại để giữ trọn độ giòn của măng."
       ],
       "storage": "Để nguội, bảo quản ngăn mát 2-3 ngày; khi ăn đun sôi lại và thêm hành mùi tươi.",
       "pairings": [
@@ -335,87 +453,122 @@
       "ingredients": [
         {
           "group": "Vỏ bánh",
-          "item": "Gạo nếp",
+          "item": "Gạo nếp ngon",
           "amount": 1000,
-          "unit": "g"
+          "unit": "g",
+          "note": "Gạo nếp sáp hoặc nếp ngỗng"
         },
         {
           "group": "Vỏ bánh",
-          "item": "Lá chuối",
+          "item": "Lá chuối tươi",
           "amount": 16,
-          "unit": "lá"
+          "unit": "lá",
+          "note": "Chọn lá không rách, xé khổ 30 cm"
         },
         {
           "group": "Vỏ bánh",
           "item": "Dây lạt hoặc dây chuối",
           "amount": 16,
-          "unit": "sợi"
+          "unit": "sợi",
+          "note": "Dẻo dai, ngâm nước trước"
         },
         {
-          "group": "Nhân",
+          "group": "Nhân bánh",
           "item": "Đậu xanh cà vỏ",
           "amount": 400,
           "unit": "g"
         },
         {
-          "group": "Nhân",
+          "group": "Nhân bánh",
           "item": "Thịt ba chỉ",
           "amount": 500,
-          "unit": "g"
+          "unit": "g",
+          "note": "Thái thanh dài"
         },
         {
           "group": "Gia vị",
-          "item": "Muối",
+          "item": "Muối hạt",
           "amount": 2,
           "unit": "thìa cà phê"
         },
         {
           "group": "Gia vị",
-          "item": "Hạt tiêu",
-          "amount": 1,
+          "item": "Hạt tiêu xay",
+          "amount": 1.5,
           "unit": "thìa cà phê"
         },
         {
           "group": "Gia vị",
           "item": "Hành tím băm",
-          "amount": 2,
+          "amount": 3,
           "unit": "củ"
+        },
+        {
+          "group": "Gia vị",
+          "item": "Nước mắm ngon",
+          "amount": 1,
+          "unit": "thìa canh"
         }
       ],
       "steps": [
         {
-          "title": "Ngâm gạo và đậu",
-          "detail": "Gạo nếp ngâm 6 giờ, để ráo và trộn muối. Đậu xanh ngâm 3 giờ, hấp chín, giã nhuyễn.",
+          "title": "Ngâm gạo nếp và trộn muối",
+          "detail": "Vo sạch gạo nếp 2–3 lần nước cho trong rồi ngâm ngập nước khoảng 6–8 giờ cho hạt gạo nở đều. Vớt ra rổ để thật ráo nước trong 30 phút, sau đó trộn nhẹ tay với 1 thìa cà phê muối để vỏ bánh đậm đà, dẻo thơm.",
           "timerSeconds": 21600
         },
         {
-          "title": "Ướp thịt",
-          "detail": "Thịt ba chỉ thái thanh dài, ướp muối, tiêu, hành tím trong 1 giờ.",
+          "title": "Ngâm, hấp và tán nhuyễn đậu xanh",
+          "detail": "Vo sạch đậu xanh cà vỏ, ngâm nước ấm 3 giờ rồi vớt ra để ráo, trộn 1/2 thìa cà phê muối. Hấp lửa vừa 20–25 phút đến khi đậu chín bở, tán nhuyễn mịn khi còn nóng để đậu dẻo kết dính tốt.",
+          "timerSeconds": 10800
+        },
+        {
+          "title": "Thái và ướp thịt ba chỉ thanh dài",
+          "detail": "Rửa sạch thịt ba chỉ với nước muối, thấm khô và thái thành từng thanh dài khoảng 12–15 cm, dày khoảng 2 cm. Ướp thịt với hành tím băm, 1 thìa canh nước mắm, 1/2 thìa cà phê muối và 1,5 thìa cà phê tiêu đen trong 1 giờ cho thấm đều.",
           "timerSeconds": 3600
         },
         {
-          "title": "Chuẩn bị lá chuối",
-          "detail": "Lá chuối rửa sạch, phơi hoặc hơ lửa cho mềm, lau khô trước khi gói."
+          "title": "Nắm nhân đậu xanh bọc thịt",
+          "detail": "Trải màng bọc hoặc mặt lá chuối nhỏ, dàn phần đậu xanh đã tán thành lớp dày đều khoảng 1 cm, đặt thanh thịt ba chỉ vào chính giữa rồi cuộn tròn chặt tay thành đòn nhân hình trụ dài đều.",
+          "timerSeconds": 600,
+          "tip": "Nắm nhân sẵn thành trụ tròn giúp khi cắt bánh tét lát nào cũng có vòng đậu ôm trọn thịt đẹp mắt."
         },
         {
-          "title": "Gói bánh",
-          "detail": "Trải lá chuối, dàn gạo nếp, đặt đậu xanh và thịt ở giữa, cuộn chặt thành đòn trụ và buộc dây đều tay."
+          "title": "Rửa, lau khô và hơ mềm lá chuối",
+          "detail": "Rửa sạch lá chuối, cắt thành khổ vuông khoảng 30–35 cm rồi lau khô hoàn toàn cả hai mặt. Hơ nhẹ lá chuối qua lửa (hoặc phơi nắng dịu 30 phút) cho lá mềm dẻo, bóng dầu để khi cuộn chặt không bị nứt rách.",
+          "timerSeconds": 1800
         },
         {
-          "title": "Luộc bánh",
-          "detail": "Luộc bánh ngập nước với lửa liu riu 7-8 giờ, thường xuyên châm nước sôi.",
-          "timerSeconds": 27000,
-          "tip": "Buộc bánh đủ chặt để đòn bánh tròn, không bị bung khi luộc."
+          "title": "Trải lá và dàn gạo nếp",
+          "detail": "Xếp chồng 3 lớp lá chuối (mặt xanh bóng ở ngoài cùng, lớp lá dọc và lớp lá ngang đan xen để không hở). Dàn gạo nếp thành hình chữ nhật dày đều khoảng 1,5–2 cm ở giữa mặt lá, để chừa hai mép bên mỗi bên khoảng 4 cm.",
+          "timerSeconds": 300
         },
         {
-          "title": "Để ráo",
-          "detail": "Vớt bánh, treo hoặc dựng đứng cho ráo nước và nguội hẳn trước khi cắt."
+          "title": "Đặt nhân và cuộn đòn trụ",
+          "detail": "Đặt đòn nhân đậu xanh thịt ba chỉ dọc chính giữa lớp gạo nếp. Dùng hai tay nâng hai mép lá chuối áp sát vào nhau để gạo bọc kín hoàn toàn nhân, cuộn tròn chặt tay nhiều vòng và lăn nhẹ cho đòn bánh tròn đều.",
+          "timerSeconds": 600
+        },
+        {
+          "title": "Bịt kín hai đầu và buộc dây lạt",
+          "detail": "Dựng đứng đòn bánh, vỗ nhẹ cho gạo xuống chặt rồi gấp mép lá ở đầu trên kín như gói quà, chụp thêm miếng lá vuông tròn bịt đầu; làm tương tự với đầu còn lại. Buộc dây dọc giữ 2 đầu trước, sau đó quấn dây vòng ngang cách nhau 3–4 cm thật chắc tay.",
+          "timerSeconds": 600,
+          "tip": "Buộc đều tay và vừa chặt giúp đòn bánh khi chín tròn lẳn, không bị phù hay bung dây."
+        },
+        {
+          "title": "Luộc bánh tét 7–8 giờ",
+          "detail": "Lót lá chuối thừa dưới đáy nồi, xếp đòn bánh gọn gàng và đổ ngập nước quá mặt bánh ít nhất 5 cm. Đun lửa lớn cho sôi rồi hạ lửa liu riu luộc 7–8 giờ; cứ 2 giờ châm thêm nước sôi và trở đầu bánh 1 lần để bánh chín đều từ đầu tới đuôi.",
+          "timerSeconds": 27000
+        },
+        {
+          "title": "Vớt bánh, để ráo và cắt bằng dây",
+          "detail": "Vớt bánh tét ra chậu nước lạnh rửa nhanh cho sạch nhựa, sau đó lăn nhẹ đòn bánh trên mặt bàn cho tròn đều và dựng đứng hoặc treo nơi thoáng mát cho ráo hẳn nước. Khi nguội, bóc lớp lá và dùng sợi lạt hoặc chỉ sạch siết quanh đòn để cắt khoanh đẹp, không dính dao.",
+          "timerSeconds": 1800
         }
       ],
       "tips": [
-        "Lá chuối hơ mềm sẽ không bị rách khi cuộn bánh.",
-        "Nhân thịt nên đặt dọc theo chiều dài đòn để lát cắt nào cũng có thịt.",
-        "Cắt bánh bằng dây lạt sẽ cho mặt cắt đẹp, không dính dao."
+        "Lá chuối hơ lửa vừa mềm là dẻo dai nhất; hơ quá nóng lá sẽ giòn và đổi màu nâu.",
+        "Trải gạo vừa đủ bao quanh nhân để tỷ lệ vỏ – đậu – thịt hài hòa trên mỗi lát cắt.",
+        "Trong lúc luộc 7–8 giờ, luôn giữ mực nước cao hơn mặt bánh để phần đầu bánh không bị sượng gạo.",
+        "Cắt bánh tét bằng dây lạt/chỉ sạch giúp khoanh bánh sắc nét và không làm vỡ nhân đậu xanh."
       ],
       "storage": "Để nơi thoáng mát 2-3 ngày hoặc ngăn mát tủ lạnh 5-7 ngày, hấp lại trước khi ăn.",
       "pairings": [
@@ -441,83 +594,115 @@
       "ingredients": [
         {
           "group": "Nguyên liệu chính",
-          "item": "Thịt ba chỉ",
+          "item": "Thịt ba chỉ liền khối",
           "amount": 1000,
-          "unit": "g"
+          "unit": "g",
+          "note": "Cắt khúc dài vừa miệng hũ"
         },
         {
-          "group": "Nước ngâm",
-          "item": "Nước mắm ngon",
+          "group": "Nước mắm ngâm",
+          "item": "Nước mắm ngon (35–40° đạm)",
           "amount": 400,
           "unit": "ml"
         },
         {
-          "group": "Nước ngâm",
-          "item": "Đường",
-          "amount": 300,
+          "group": "Nước mắm ngâm",
+          "item": "Đường cát trắng (hoặc đường phèn)",
+          "amount": 350,
           "unit": "g"
         },
         {
-          "group": "Nước ngâm",
+          "group": "Nước mắm ngâm",
           "item": "Nước lọc",
           "amount": 200,
           "unit": "ml"
         },
         {
-          "group": "Gia vị",
-          "item": "Tỏi",
+          "group": "Gia vị ngâm",
+          "item": "Tỏi ta bóc vỏ",
           "amount": 1,
           "unit": "củ"
         },
         {
-          "group": "Gia vị",
-          "item": "Ớt hiểm",
-          "amount": 3,
+          "group": "Gia vị ngâm",
+          "item": "Ớt hiểm đỏ nguyên quả",
+          "amount": 4,
           "unit": "quả"
         },
         {
-          "group": "Gia vị",
-          "item": "Hạt tiêu nguyên hạt",
-          "amount": 1,
+          "group": "Gia vị ngâm",
+          "item": "Hạt tiêu đen nguyên hạt",
+          "amount": 1.5,
           "unit": "thìa cà phê"
         },
         {
-          "group": "Gia vị",
-          "item": "Gừng",
-          "amount": 20,
+          "group": "Gia vị luộc thịt",
+          "item": "Gừng tươi thái lát",
+          "amount": 25,
           "unit": "g"
+        },
+        {
+          "group": "Gia vị luộc thịt",
+          "item": "Hành tím đập dập",
+          "amount": 2,
+          "unit": "củ"
+        },
+        {
+          "group": "Gia vị luộc thịt",
+          "item": "Muối",
+          "amount": 1,
+          "unit": "thìa cà phê"
         }
       ],
       "steps": [
         {
-          "title": "Luộc thịt",
-          "detail": "Thịt ba chỉ rửa sạch, luộc với gừng và chút muối khoảng 35-40 phút đến khi chín vừa, vớt ra ngâm nước lạnh.",
-          "timerSeconds": 2400
-        },
-        {
-          "title": "Nấu nước mắm ngâm",
-          "detail": "Đun nước mắm, đường và nước lọc đến khi đường tan, sôi nhẹ rồi để nguội hoàn toàn.",
+          "title": "Sơ chế và cuộn bó thịt ba chỉ",
+          "detail": "Cạo sạch lông trên da thịt ba chỉ, xát muối hạt và chanh rửa sạch rồi để ráo. Chia thịt thành 2 khổ dài vừa lọt miệng hũ; có thể cuộn tròn chắc tay và bó chỉ để khi thái lát thịt tròn đẹp và không bị tách lớp mỡ – nạc.",
           "timerSeconds": 600
         },
         {
-          "title": "Chuẩn bị hũ",
-          "detail": "Hũ thủy tinh rửa sạch, tráng nước sôi và để khô ráo; tỏi bóc vỏ, ớt rửa sạch để nguyên quả."
+          "title": "Luộc thịt chín vừa tới",
+          "detail": "Đun sôi nồi nước với gừng lát, hành tím đập dập và 1 thìa cà phê muối rồi thả thịt vào luộc ở lửa vừa 30–35 phút. Dùng đũa xiên qua phần dày nhất, không thấy nước đỏ chảy ra là thịt đã chín mềm vừa độ.",
+          "timerSeconds": 2100,
+          "tip": "Không luộc quá nhừ vì khi ngâm nước mắm đường thịt sẽ nhanh bở và mất độ giòn của bì."
         },
         {
-          "title": "Ngâm thịt",
-          "detail": "Cho thịt, tỏi, ớt, tiêu vào hũ, rót nước mắm ngập thịt, đậy kín và để nơi thoáng mát 2-3 ngày.",
-          "timerSeconds": 172800,
-          "tip": "Nước mắm phải nguội hẳn và ngập thịt để thịt không bị nhớt."
+          "title": "Ngâm nước đá và để ráo hoàn toàn",
+          "detail": "Vớt thịt ra thả ngay vào thau nước đá lạnh khoảng 10 phút giúp bì giòn trắng và thớ thịt săn chắc. Sau đó vớt ra đặt lên giá lưới nơi thoáng gió 1–2 giờ (hoặc thấm thật khô bằng khăn sạch) cho bề mặt thịt ráo hoàn toàn.",
+          "timerSeconds": 3600
         },
         {
-          "title": "Thưởng thức",
-          "detail": "Thái thịt lát mỏng, ăn kèm dưa món, củ kiệu hoặc cuốn bánh tráng rau sống."
+          "title": "Nấu nước mắm đường tỷ lệ vàng",
+          "detail": "Cho 400 ml nước mắm ngon, 350 g đường và 200 ml nước lọc vào nồi sạch, khuấy đều trên lửa vừa đến khi đường tan hết. Hạ lửa nhỏ đun sôi lăn tăn khoảng 5 phút, hớt sạch bọt rồi tắt bếp.",
+          "timerSeconds": 600
+        },
+        {
+          "title": "Để nguội hoàn toàn nước mắm ngâm",
+          "detail": "Để nồi nước mắm đường nguội hẳn ở nhiệt độ phòng (mất khoảng 1,5–2 giờ) trước khi đổ vào hũ ngâm. Nước mắm nguội hoàn toàn sẽ trong óng, hơi sánh và tuyệt đối không làm thịt bị nổi váng hay chua.",
+          "timerSeconds": 5400,
+          "tip": "Đây là bước sống còn: nước mắm còn âm ấm sẽ khiến hũ thịt bị chua và nhớt chỉ sau 2 ngày."
+        },
+        {
+          "title": "Tiệt trùng và làm khô hũ thủy tinh",
+          "detail": "Rửa sạch hũ thủy tinh và nắp, tráng kỹ bằng nước sôi 100°C rồi úp ráo và phơi khô hoàn toàn. Tỏi bóc vỏ để nguyên tép (thái lát nếu muốn dậy mùi nhanh), ớt rửa sạch để ráo nước, bỏ cuống cẩn thận không làm rách quả.",
+          "timerSeconds": 600
+        },
+        {
+          "title": "Xếp thịt và ngâm ngập nước mắm",
+          "detail": "Xếp thịt ba chỉ vào hũ thủy tinh, xen kẽ tỏi, ớt hiểm và hạt tiêu đen nguyên hạt quanh thành hũ. Rót từ từ nước mắm đường đã nguội hoàn toàn cho ngập hẳn mặt thịt, dùng vỉ nan tre hoặc đĩa nhỏ chèn bên trên để thịt không nổi lên mặt nước.",
+          "timerSeconds": 300
+        },
+        {
+          "title": "Ủ thấm vị và bảo quản ngày Tết",
+          "detail": "Đậy thật kín nắp hũ, để nơi khô thoáng tránh nắng trực tiếp 2–3 ngày là thịt thấm mặn ngọt vừa ăn, mỡ trong veo. Sau 3 ngày nên chuyển hũ vào ngăn mát tủ lạnh; khi ăn cắt lát mỏng ăn kèm bánh tét, dưa món hoặc cuốn bánh tráng rau sống.",
+          "timerSeconds": 172800
         }
       ],
       "tips": [
-        "Chọn thịt ba chỉ liền khối, ít mỡ rời để lát thịt đẹp và không bở.",
-        "Không ngâm thịt khi nước mắm còn nóng vì thịt dễ bị chua.",
-        "Sau 3 ngày nên chuyển hũ vào ngăn mát để giữ vị ổn định."
+        "Chọn nước mắm truyền thống độ đạm cao (35–40°N) để nước ngâm thơm nồng, trong hổ phách và bảo quản lâu.",
+        "Đường phèn sẽ cho vị ngọt thanh dịu và nước ngâm sáng bóng hơn đường cát thường.",
+        "Thịt, tỏi, ớt và hũ đều phải ráo nước lã 100% để đảm bảo không bị nổi váng suốt cả mùa Tết.",
+        "Dùng đũa khô sạch gắp thịt và không đổ ngược phần thịt dư lại vào hũ gốc."
       ],
       "storage": "Bảo quản trong hũ kín, ngăn mát tủ lạnh dùng tốt trong 2-3 tuần.",
       "pairings": [
@@ -545,87 +730,112 @@
           "group": "Rau củ",
           "item": "Củ cải trắng",
           "amount": 400,
-          "unit": "g"
+          "unit": "g",
+          "note": "Củ chắc nặng tay"
         },
         {
           "group": "Rau củ",
           "item": "Cà rốt",
-          "amount": 200,
+          "amount": 250,
           "unit": "g"
         },
         {
           "group": "Rau củ",
           "item": "Đu đủ xanh",
           "amount": 300,
-          "unit": "g"
+          "unit": "g",
+          "note": "Quả già còn cứng"
         },
         {
           "group": "Rau củ",
-          "item": "Kiệu hoặc hành tím",
+          "item": "Củ kiệu hoặc hành tím",
           "amount": 150,
           "unit": "g"
         },
         {
           "group": "Rau củ",
-          "item": "Ớt đỏ",
-          "amount": 3,
+          "item": "Ớt sừng đỏ",
+          "amount": 4,
           "unit": "quả"
         },
         {
-          "group": "Nước ngâm",
-          "item": "Nước mắm",
+          "group": "Nước mắm ngâm",
+          "item": "Nước mắm ngon",
           "amount": 300,
           "unit": "ml"
         },
         {
-          "group": "Nước ngâm",
-          "item": "Đường",
-          "amount": 300,
+          "group": "Nước mắm ngâm",
+          "item": "Đường cát trắng",
+          "amount": 320,
           "unit": "g"
         },
         {
-          "group": "Nước ngâm",
+          "group": "Nước mắm ngâm",
           "item": "Nước lọc",
           "amount": 200,
           "unit": "ml"
         },
         {
-          "group": "Gia vị",
-          "item": "Muối",
-          "amount": 1,
+          "group": "Sơ chế",
+          "item": "Muối hạt",
+          "amount": 1.5,
           "unit": "thìa canh"
         }
       ],
       "steps": [
         {
-          "title": "Sơ chế rau củ",
-          "detail": "Củ cải, cà rốt, đu đủ gọt vỏ, thái miếng vừa ăn; kiệu bóc vỏ, rửa sạch."
+          "title": "Gọt vỏ và sơ chế rau củ",
+          "detail": "Gọt vỏ củ cải trắng, cà rốt và đu đủ xanh (nạo bỏ sạch ruột và nhựa trắng). Củ kiệu hoặc hành tím cắt rễ, bóc bỏ lớp vỏ lụa ngoài cùng cẩn thận không cắt phạm vào phần gốc trắng.",
+          "timerSeconds": 900
         },
         {
-          "title": "Ướp muối và phơi héo",
-          "detail": "Trộn rau củ với muối 30 phút, rửa lại, để ráo rồi phơi nắng hoặc sấy nhẹ 3-4 giờ cho héo.",
-          "timerSeconds": 12600,
-          "tip": "Rau củ phơi héo sẽ giòn và hút nước mắm tốt hơn."
-        },
-        {
-          "title": "Nấu nước mắm đường",
-          "detail": "Đun nước mắm, đường và nước lọc đến khi tan hết, để nguội hoàn toàn.",
+          "title": "Tỉa hoa và cắt miếng vừa ăn",
+          "detail": "Khứa rãnh dọc thân cà rốt và củ cải rồi thái khoanh dày khoảng 0,5–0,7 cm hình hoa mai cho đẹp mắt. Đu đủ xanh cắt miếng răng cưa dày tương đương để tất cả rau củ khô đều cùng tốc độ khi phơi.",
           "timerSeconds": 600
         },
         {
-          "title": "Ngâm dưa món",
-          "detail": "Xếp rau củ vào hũ sạch, rót nước mắm ngập mặt, đậy kín và ngâm 2-3 ngày.",
-          "timerSeconds": 172800
+          "title": "Xóc muối khử nước hăng",
+          "detail": "Cho củ cải, cà rốt, đu đủ vào thau lớn, trộn đều với 1,5 thìa canh muối hạt và để nghỉ 30–40 phút. Muối giúp rút bớt nước hăng nồng của củ cải và làm rau củ dẻo giòn hơn khi ngâm.",
+          "timerSeconds": 1800
         },
         {
-          "title": "Thưởng thức",
-          "detail": "Gắp dưa món ra đĩa, ăn kèm bánh tét, thịt ngâm mắm hoặc cơm nóng."
+          "title": "Xả sạch và vắt ráo nước",
+          "detail": "Rửa sạch rau củ lại 2–3 lần nước lạnh cho hết vị mặn gắt rồi để vào rổ thưa, vắt nhẹ cho ráo hẳn nước. Củ kiệu cũng rửa sạch rồi để rổ riêng cho khô ráo.",
+          "timerSeconds": 300
+        },
+        {
+          "title": "Phơi nắng hoặc sấy héo chuẩn độ",
+          "detail": "Trải đều rau củ lên mẹt tre hoặc khay lưới, phơi dưới nắng nhẹ 3–4 giờ (hoặc sấy ở lò 50–60°C trong 1,5–2 giờ) cho đến khi miếng rau củ se mặt, hơi quắt dẻo lại nhưng chưa khô giòn cứng.",
+          "timerSeconds": 12600,
+          "tip": "Rau củ héo vừa tới sẽ hút đẫm nước mắm đường, ăn giòn sần sật suốt cả tháng."
+        },
+        {
+          "title": "Nấu nước mắm đường sánh nhẹ",
+          "detail": "Cho 300 ml nước mắm ngon, 320 g đường và 200 ml nước lọc vào nồi, đun lửa vừa khuấy tan đường rồi hạ lửa nhỏ sôi lăn tăn 5 phút. Hớt sạch bọt và tắt bếp.",
+          "timerSeconds": 600
+        },
+        {
+          "title": "Để nguội hoàn toàn nước ngâm",
+          "detail": "Để nồi nước mắm đường nguội hẳn hoàn toàn ở nhiệt độ phòng trước khi rót vào hũ. Rót nước mắm lúc còn nóng sẽ làm rau củ chín mềm, mất độ giòn và dễ bị nổi váng.",
+          "timerSeconds": 5400
+        },
+        {
+          "title": "Tiệt trùng hũ và xếp dưa món",
+          "detail": "Tráng sạch hũ thủy tinh bằng nước sôi và lau khô kiệt. Xếp rau củ đã phơi héo xen kẽ ớt đỏ và kiệu vào hũ, đổ nước mắm đường ngập hoàn toàn mặt rau củ rồi dùng vỉ chèn nhẹ bên trên.",
+          "timerSeconds": 300
+        },
+        {
+          "title": "Ủ thấm và bảo quản ngày Tết",
+          "detail": "Đậy kín nắp, để nơi thoáng mát 2–3 ngày là rau củ nở lại giòn tan, thấm đều vị mặn ngọt cay dịu. Sau khi đạt vị, chuyển hũ vào ngăn mát tủ lạnh dùng ngon trong 3–4 tuần cùng bánh tét và thịt ngâm mắm.",
+          "timerSeconds": 172800
         }
       ],
       "tips": [
-        "Không ngâm rau củ khi còn ướt nước lã vì dưa dễ bị nổi váng.",
-        "Nước mắm đường phải nguội hẳn mới rót vào hũ.",
-        "Dùng hũ thủy tinh sạch và khô để dưa món để được lâu."
+        "Nếu không có nắng to, có thể dùng lò nướng hoặc nồi chiên không dầu sấy ở nhiệt độ thấp 55°C.",
+        "Đừng phơi quá khô quắt kẻo dưa món bị dai cứng và khó thấm nước mắm.",
+        "Hũ thủy tinh sạch khô hoàn toàn kết hợp nước mắm nguội sẽ giúp dưa món trong vắt, không váng.",
+        "Tỷ lệ nước mắm : đường xấp xỉ 1 : 1 cho vị mặn ngọt đậm đà đúng chất Tết miền Trung."
       ],
       "storage": "Để nơi thoáng mát 5-7 ngày, sau đó bảo quản ngăn mát tủ lạnh khoảng 1 tháng.",
       "pairings": [
@@ -651,92 +861,129 @@
       "ingredients": [
         {
           "group": "Nguyên liệu chính",
-          "item": "Thịt ba chỉ",
+          "item": "Thịt ba chỉ (loại ngon)",
           "amount": 1000,
-          "unit": "g"
+          "unit": "g",
+          "note": "Thái khổ vuông lớn 4–5 cm"
         },
         {
           "group": "Nguyên liệu chính",
-          "item": "Trứng vịt",
+          "item": "Trứng vịt tươi",
           "amount": 6,
-          "unit": "quả"
+          "unit": "quả",
+          "note": "Trứng vịt lòng đỏ béo"
         },
         {
           "group": "Nước kho",
-          "item": "Nước dừa tươi",
+          "item": "Nước dừa tươi (dừa xiêm)",
           "amount": 1000,
           "unit": "ml"
         },
         {
-          "group": "Gia vị",
-          "item": "Nước mắm",
+          "group": "Gia vị ướp",
+          "item": "Nước mắm ngon",
           "amount": 4,
           "unit": "thìa canh"
         },
         {
-          "group": "Gia vị",
-          "item": "Đường",
+          "group": "Gia vị ướp",
+          "item": "Đường cát trắng",
           "amount": 2,
           "unit": "thìa canh"
         },
         {
-          "group": "Gia vị",
-          "item": "Tỏi băm",
+          "group": "Gia vị ướp",
+          "item": "Tỏi băm nhuyễn",
           "amount": 1,
           "unit": "thìa canh"
         },
         {
-          "group": "Gia vị",
-          "item": "Hành tím băm",
-          "amount": 1,
+          "group": "Gia vị ướp",
+          "item": "Hành tím băm nhuyễn",
+          "amount": 1.5,
           "unit": "thìa canh"
         },
         {
-          "group": "Gia vị",
-          "item": "Hạt tiêu",
+          "group": "Gia vị ướp",
+          "item": "Hạt tiêu xay",
           "amount": 1,
           "unit": "thìa cà phê"
         },
         {
+          "group": "Gia vị ướp",
+          "item": "Nước cốt chanh (tùy chọn)",
+          "amount": 1,
+          "unit": "thìa cà phê",
+          "note": "Giúp mỡ trong veo"
+        },
+        {
           "group": "Gia vị",
-          "item": "Ớt hiểm",
+          "item": "Ớt hiểm đỏ",
           "amount": 2,
-          "unit": "quả",
-          "note": "Không bắt buộc"
+          "unit": "quả"
+        },
+        {
+          "group": "Rau thơm",
+          "item": "Hành lá",
+          "amount": 2,
+          "unit": "nhánh"
         }
       ],
       "steps": [
         {
-          "title": "Sơ chế và ướp thịt",
-          "detail": "Thịt ba chỉ rửa sạch, thái miếng vuông lớn, ướp nước mắm, đường, tỏi, hành, tiêu trong 45 phút.",
-          "timerSeconds": 2700
-        },
-        {
-          "title": "Luộc trứng",
-          "detail": "Trứng vịt luộc chín, bóc vỏ và để ráo.",
+          "title": "Sơ chế và thái thịt ba chỉ khổ lớn",
+          "detail": "Cạo sạch lông trên da thịt ba chỉ, xát muối hạt và chanh rửa sạch rồi để ráo. Thái thịt thành những khối vuông lớn khoảng 4–5 cm (giữ nguyên bì liền thịt) để khi kho lửa nhỏ nhiều giờ thịt mềm rục mà vẫn vuông vức đẹp mắt.",
           "timerSeconds": 600
         },
         {
-          "title": "Kho thịt",
-          "detail": "Cho thịt và nước dừa vào nồi, đun sôi, hớt bọt rồi hạ lửa kho liu riu 60 phút.",
-          "timerSeconds": 3600
+          "title": "Chần sơ nước sôi giúp nước kho trong",
+          "detail": "Đun sôi nồi nước với chút muối, thả thịt ba chỉ vào chần nhanh 2–3 phút rồi vớt ra xả sạch dưới vòi nước lạnh. Bước này loại bỏ máu thừa và tạp chất để nồi thịt kho Tết có nước màu hổ phách trong veo, không bị đục.",
+          "timerSeconds": 180,
+          "tip": "Chần sơ 2 phút giúp giảm hẳn bọt và giữ hương nước dừa thanh sạch."
         },
         {
-          "title": "Cho trứng vào kho",
-          "detail": "Thêm trứng vịt và ớt, kho tiếp 45-60 phút đến khi thịt mềm, nước kho sánh nhẹ và lên màu nâu óng.",
-          "timerSeconds": 3300,
-          "tip": "Không đậy kín nắp hoàn toàn để nước kho trong và thịt lên màu đẹp."
+          "title": "Ướp thịt thấm gia vị",
+          "detail": "Cho thịt vào tô lớn, ướp cùng 4 thìa canh nước mắm ngon, 1 thìa canh đường, hành tím băm, tỏi băm, 1 thìa cà phê hạt tiêu xay và 1 thìa cà phê nước cốt chanh (giúp phần mỡ sau khi kho trong veo, không ngấy). Trộn đều rồi ướp tối thiểu 45–60 phút ở nơi thoáng mát hoặc phơi nắng dịu 30 phút.",
+          "timerSeconds": 2700
         },
         {
-          "title": "Hoàn thiện",
-          "detail": "Nêm lại vừa miệng, tắt bếp, để thịt nghỉ 15 phút rồi múc ra tô ăn với cơm và dưa giá.",
+          "title": "Luộc trứng vịt và ngâm lạnh bóc vỏ",
+          "detail": "Cho trứng vịt vào nồi ngập nước lạnh cùng 1/2 thìa cà phê muối, đun sôi rồi hạ lửa vừa luộc 9–10 phút để lòng đỏ chín dẻo béo mà không bị bở xanh viền. Vớt trứng ngâm ngay vào thau nước lạnh 5 phút rồi bóc vỏ thật nhẹ tay cho bề mặt trứng láng mịn.",
+          "timerSeconds": 600,
+          "tip": "Dùng tăm xăm 2–3 lỗ nhỏ trên lòng trắng (nếu thích) để trứng thấm màu nâu óng đều hơn khi kho."
+        },
+        {
+          "title": "Thắng nước màu cánh gián",
+          "detail": "Cho 1 thìa canh đường còn lại và 2 thìa canh nước lọc vào nồi đất (hoặc nồi đáy dày), đun lửa nhỏ đến khi đường chuyển màu nâu cánh gián sánh bóng thì tắt bếp ngay, thêm 50 ml nước ấm khuấy đều. Không thắng quá đậm kẻo nồi thịt bị đắng.",
+          "timerSeconds": 300
+        },
+        {
+          "title": "Xào săn thịt và đổ nước dừa tươi",
+          "detail": "Đổ thịt đã ướp vào nồi nước màu, đảo nhẹ ở lửa vừa 5 phút cho miếng thịt săn mặt và bắt màu nâu nhẹ. Đổ 1 lít nước dừa tươi ngập quá mặt thịt khoảng 2 cm, đun sôi lớn để hớt sạch lớp bọt đầu tiên.",
+          "timerSeconds": 600
+        },
+        {
+          "title": "Kho liu riu không đậy kín nắp",
+          "detail": "Hạ lửa thật nhỏ (riu riu), mở hờ vung hoặc dùng giấy nến khoét lỗ nhỏ phủ mặt để nước thoát hơi từ từ. Kho trong 60 phút, thỉnh thoảng hớt bọt và lớp mỡ nổi trên mặt cho nước kho trong và có vị ngọt thanh tự nhiên của nước dừa.",
+          "timerSeconds": 3600,
+          "tip": "Không đậy kín nắp hoàn toàn là bí quyết kinh điển để nước thịt kho tàu trong vắt và không bị đen."
+        },
+        {
+          "title": "Thả trứng vịt và kho lên màu nâu óng",
+          "detail": "Nhẹ nhàng thả 6 quả trứng vịt đã bóc vỏ và 2 quả ớt hiểm (để nguyên không cắt nát kẻo quá cay) vào nồi. Tiếp tục kho lửa liu riu thêm 45–50 phút đến khi miếng thịt xiên đũa qua mềm rục, mỡ trong veo, trứng nâu vàng óng và nước kho cạn sánh nhẹ.",
+          "timerSeconds": 3000
+        },
+        {
+          "title": "Nêm lại, để nghỉ và thưởng thức",
+          "detail": "Nếm lại vị mặn ngọt hài hòa đặc trưng miền Nam, tắt bếp và để thịt nghỉ 15 phút cho vị thấm sâu hơn. Khi ăn, múc ra tô đất trang trí hành lá, ớt lát, ăn cùng cơm trắng nóng, củ kiệu tôm khô hoặc dưa giá cực đưa cơm.",
           "timerSeconds": 900
         }
       ],
       "tips": [
-        "Thái thịt miếng lớn để kho lâu không bị nát.",
-        "Nước dừa tươi giúp thịt mềm và có vị ngọt thanh tự nhiên.",
-        "Kho lửa nhỏ lâu sẽ cho màu đẹp mà không cần nhiều nước màu."
+        "Thái thịt khổ vuông lớn 4–5 cm để sau 2 giờ kho thịt vẫn giữ dáng vuông vức, không bị nát vụn.",
+        "Dùng nước dừa tươi không quá già để có vị ngọt thanh dịu và màu hổ phách tự nhiên đẹp mắt.",
+        "Bí quyết cho màu đẹp: kết hợp nước dừa + kho lửa nhỏ mở hé nắp (đến ngày hôm sau hâm lại màu càng óng!).",
+        "Trứng vịt bóc láng và thả vào ở nửa sau giúp trứng thấm đậm mà lòng trắng không bị dai cứng như cao su."
       ],
       "storage": "Bảo quản ngăn mát 4-5 ngày, mỗi lần ăn múc riêng phần cần dùng và hâm sôi kỹ.",
       "pairings": [
@@ -762,39 +1009,40 @@
       "ingredients": [
         {
           "group": "Nguyên liệu chính",
-          "item": "Khổ qua",
+          "item": "Khổ qua (mướp đắng)",
           "amount": 6,
-          "unit": "quả"
+          "unit": "quả",
+          "note": "Quả thẳng, gai nở to"
         },
         {
-          "group": "Nhân",
-          "item": "Thịt heo xay",
+          "group": "Nhân thịt",
+          "item": "Thịt heo xay (nạc vai)",
           "amount": 400,
           "unit": "g"
         },
         {
-          "group": "Nhân",
-          "item": "Giò sống",
-          "amount": 100,
+          "group": "Nhân thịt",
+          "item": "Giò sống (mọc)",
+          "amount": 120,
           "unit": "g",
           "note": "Giúp nhân dai kết dính"
         },
         {
-          "group": "Nhân",
-          "item": "Nấm mèo khô",
+          "group": "Nhân thịt",
+          "item": "Nấm mèo (mộc nhĩ) khô",
           "amount": 20,
           "unit": "g"
         },
         {
-          "group": "Nhân",
+          "group": "Nhân thịt",
           "item": "Miến dong khô",
           "amount": 30,
           "unit": "g"
         },
         {
           "group": "Gia vị",
-          "item": "Nước mắm",
-          "amount": 2,
+          "item": "Nước mắm ngon",
+          "amount": 2.5,
           "unit": "thìa canh"
         },
         {
@@ -805,52 +1053,90 @@
         },
         {
           "group": "Gia vị",
-          "item": "Hạt tiêu",
-          "amount": 0.5,
+          "item": "Đường phèn (hoặc đường cát)",
+          "amount": 1,
           "unit": "thìa cà phê"
         },
         {
-          "group": "Nguyên liệu phụ",
+          "group": "Gia vị",
+          "item": "Hạt tiêu đen xay",
+          "amount": 1,
+          "unit": "thìa cà phê"
+        },
+        {
+          "group": "Gia vị",
+          "item": "Hành tím băm",
+          "amount": 2,
+          "unit": "củ"
+        },
+        {
+          "group": "Rau thơm",
           "item": "Hành lá",
-          "amount": 3,
+          "amount": 4,
           "unit": "nhánh"
         },
         {
-          "group": "Nguyên liệu phụ",
-          "item": "Ngò rí",
+          "group": "Rau thơm",
+          "item": "Ngò rí (rau mùi)",
           "amount": 1,
           "unit": "bó nhỏ"
         }
       ],
       "steps": [
         {
-          "title": "Sơ chế khổ qua",
-          "detail": "Khổ qua rửa sạch, cắt khúc hoặc bổ dọc, bỏ ruột và hạt, ngâm nước muối loãng 15 phút rồi rửa lại.",
+          "title": "Chọn và cắt khúc khổ qua",
+          "detail": "Chọn những quả khổ qua xanh tươi, gai nở đều, dáng thẳng để dễ nhồi nhân. Rửa sạch, cắt bỏ hai đầu, cắt mỗi quả thành 2 khúc vừa ăn dài khoảng 5–6 cm (hoặc bổ dọc nếu thích nhanh chín).",
+          "timerSeconds": 300
+        },
+        {
+          "title": "Moi ruột và khử bớt vị đắng",
+          "detail": "Dùng chuôi muỗng nhỏ cạo sạch toàn bộ hạt và phần màng xơ trắng bên trong ruột khổ qua (đây là phần gây đắng gắt nhất). Ngâm các khúc khổ qua vào thau nước muối loãng khoảng 15 phút rồi rửa lại bằng nước lạnh, để ráo.",
+          "timerSeconds": 900,
+          "tip": "Cạo sạch màng trắng kỹ sẽ giúp canh chỉ còn hậu vị đắng thanh dễ chịu."
+        },
+        {
+          "title": "Ngâm và băm nhỏ nấm mèo, miến dong",
+          "detail": "Ngâm nấm mèo khô và miến dong trong nước ấm 15 phút cho nở mềm. Rửa sạch cát ở nấm mèo, cắt bỏ chân cứng rồi băm thật nhỏ; miến dong cắt khúc ngắn khoảng 1 cm, vắt thật ráo nước trước khi trộn nhân.",
           "timerSeconds": 900
         },
         {
-          "title": "Trộn nhân",
-          "detail": "Nấm mèo, miến ngâm nở, băm nhỏ; trộn với thịt xay, giò sống, nước mắm, tiêu, hành lá và quết đều."
+          "title": "Trộn và quết dai nhân thịt",
+          "detail": "Cho thịt heo xay, giò sống, nấm mèo, miến dong, đầu hành lá băm, hành tím băm, 1 thìa canh nước mắm, 1/2 thìa cà phê đường và 1 thìa cà phê hạt tiêu xay vào tô. Dùng muỗng quết đều theo một chiều trong 3–4 phút cho nhân dẻo quánh, kết dính chặt.",
+          "timerSeconds": 300,
+          "tip": "Quết nhân với giò sống giúp nhân dai ngọt tự nhiên và không bị bung rời khi nấu canh."
         },
         {
-          "title": "Nhồi khổ qua",
-          "detail": "Nhồi nhân chặt vào từng khúc khổ qua, miết mặt nhân cho phẳng để không bị bung khi nấu."
+          "title": "Nhồi chặt nhân vào khổ qua",
+          "detail": "Dùng muỗng nhỏ xúc nhân nhồi vào từng khúc khổ qua, nén nhẹ cho nhân lấp đầy ruột nhưng không nhồi quá căng khiến khổ qua bị nứt khi nở. Miết phẳng và bóng hai mặt đầu nhân để khi nấu giữ được dáng đẹp.",
+          "timerSeconds": 600
         },
         {
-          "title": "Nấu canh",
-          "detail": "Đun sôi 1,6 lít nước, thả khổ qua vào, hạ lửa nấu 40-50 phút đến khi khổ qua mềm và nhân chín.",
-          "timerSeconds": 2700,
-          "tip": "Nấu lửa vừa và hớt bọt để nước canh trong, vị thanh."
+          "title": "Đun sôi nước dùng trong",
+          "detail": "Cho 1,6–1,8 lít nước lọc (hoặc nước hầm xương heo loãng để càng ngọt) vào nồi, đun sôi mạnh trên lửa lớn cùng 1/2 thìa cà phê muối.",
+          "timerSeconds": 480
         },
         {
-          "title": "Hoàn thiện",
-          "detail": "Nêm muối, nước mắm vừa miệng, rắc hành lá, ngò rí và tiêu trước khi dùng."
+          "title": "Thả khổ qua và hớt bọt kỹ",
+          "detail": "Thả nhẹ từng khúc khổ qua vào khi nước đang sôi bùng rồi hạ lửa vừa, không đậy kín nắp để khổ qua giữ được màu xanh ngọc. Liên tục hớt sạch lớp bọt nổi trên mặt trong 10 phút đầu để nước canh trong vắt.",
+          "timerSeconds": 600,
+          "tip": "Thả khổ qua lúc nước đang sôi mạnh giúp nhân se chặt ngay mặt ngoài, không làm đục nước canh."
+        },
+        {
+          "title": "Hầm lửa vừa đến khi mềm thanh",
+          "detail": "Tiếp tục hầm ở lửa nhỏ vừa khoảng 35–40 phút (mở hé nắp) cho đến khi dùng đũa xiên nhẹ qua vỏ khổ qua thấy mềm vừa ăn, nhân bên trong chín ngọt hoàn toàn. Tránh hầm quá lâu kẻo khổ qua rách nát và đổi màu xỉn.",
+          "timerSeconds": 2400
+        },
+        {
+          "title": "Nêm vị và hoàn thiện",
+          "detail": "Nêm 1,5 thìa canh nước mắm, 1/2 thìa cà phê muối và 1/2 thìa cà phê đường phèn cho nước canh ngọt thanh tròn vị. Múc ra tô gốm ấm, rắc hành lá cắt nhỏ, ngò rí và chút hạt tiêu đen xay; dùng nóng trong mâm cơm Tết Nam bộ cùng thịt kho tàu.",
+          "timerSeconds": 120
         }
       ],
       "tips": [
-        "Chọn khổ qua gai nở, màu xanh vừa để vị đắng dịu và thịt dày.",
-        "Quết nhân kỹ giúp nhân dai, không rời khỏi khổ qua.",
-        "Không nấu quá lâu sau khi khổ qua đã mềm để giữ màu xanh đẹp."
+        "Chọn khổ qua gai to nở, da bóng mỡ sẽ thịt dày và vị đắng dịu hơn loại gai nhỏ sậm màu.",
+        "Nhân trộn thêm 100–120 g giò sống giúp kết cấu dai giòn hài hòa, không bị bở rời.",
+        "Hớt bọt kỹ và mở hé nắp khi hầm là bí quyết giữ màu xanh ngọc và nước canh trong veo.",
+        "Canh khổ qua mang thông điệp đầu năm: mọi khó khăn năm cũ đều qua đi, đón năm mới an lành."
       ],
       "storage": "Bảo quản ngăn mát 2 ngày, hâm nóng nhẹ để khổ qua không bị nát.",
       "pairings": [
@@ -876,26 +1162,28 @@
       "ingredients": [
         {
           "group": "Nguyên liệu chính",
-          "item": "Củ kiệu tươi",
+          "item": "Củ kiệu tươi (kiệu quế)",
           "amount": 500,
-          "unit": "g"
+          "unit": "g",
+          "note": "Củ nhỏ đều, căng trắng"
         },
         {
           "group": "Nguyên liệu chính",
-          "item": "Tôm khô",
+          "item": "Tôm khô loại ngon",
           "amount": 100,
-          "unit": "g"
+          "unit": "g",
+          "note": "Màu đỏ cam tự nhiên"
         },
         {
           "group": "Nước ngâm",
-          "item": "Giấm gạo",
+          "item": "Giấm gạo ngon",
           "amount": 250,
           "unit": "ml"
         },
         {
           "group": "Nước ngâm",
-          "item": "Đường",
-          "amount": 200,
+          "item": "Đường cát trắng",
+          "amount": 220,
           "unit": "g"
         },
         {
@@ -905,56 +1193,84 @@
           "unit": "ml"
         },
         {
-          "group": "Gia vị",
-          "item": "Muối",
-          "amount": 1,
+          "group": "Sơ chế kiệu",
+          "item": "Muối hạt",
+          "amount": 1.5,
           "unit": "thìa canh"
         },
         {
-          "group": "Gia vị",
+          "group": "Sơ chế kiệu",
           "item": "Phèn chua",
           "amount": 5,
           "unit": "g",
-          "note": "Giúp kiệu trắng giòn, không bắt buộc"
+          "note": "Giúp kiệu trắng giòn (tùy chọn)"
         },
         {
           "group": "Gia vị",
-          "item": "Ớt đỏ",
-          "amount": 2,
+          "item": "Ớt sừng đỏ",
+          "amount": 3,
           "unit": "quả"
+        },
+        {
+          "group": "Sơ chế tôm",
+          "item": "Nước ấm",
+          "amount": 150,
+          "unit": "ml"
         }
       ],
       "steps": [
         {
-          "title": "Sơ chế kiệu",
-          "detail": "Kiệu cắt rễ, bóc vỏ lụa, ngâm nước muối và phèn chua 4 giờ, rửa sạch rồi phơi héo 2 giờ.",
-          "timerSeconds": 21600
+          "title": "Ngâm kiệu khử hăng và làm trắng",
+          "detail": "Hòa tan 1 thìa canh muối hạt (và 5 g phèn chua giã nhỏ nếu dùng) trong 1,5 lít nước lạnh. Ngâm nguyên cả bó củ kiệu tươi trong 4–5 giờ (hoặc qua đêm với nước vo gạo) để bụi bẩn và vị hăng nồng tự tan ra, giúp củ kiệu trắng giòn.",
+          "timerSeconds": 14400,
+          "tip": "Nếu không thích dùng phèn chua, có thể ngâm nước vo gạo đậm pha muối vẫn rất trắng giòn."
         },
         {
-          "title": "Nấu nước ngâm",
-          "detail": "Đun giấm, đường, nước lọc và muối đến khi tan, để nguội hoàn toàn.",
-          "timerSeconds": 600
-        },
-        {
-          "title": "Ngâm kiệu",
-          "detail": "Cho kiệu và ớt vào hũ sạch khô, rót nước ngâm ngập mặt, đậy kín 3-5 ngày đến khi kiệu trong và chua ngọt.",
-          "timerSeconds": 345600,
-          "tip": "Kiệu phải thật ráo trước khi ngâm để không bị nhớt."
-        },
-        {
-          "title": "Sơ chế tôm khô",
-          "detail": "Tôm khô ngâm nước ấm 20 phút, rửa sạch, để ráo; có thể rang sơ cho thơm.",
+          "title": "Cắt rễ và bóc vỏ lụa cẩn thận",
+          "detail": "Vớt kiệu ra rửa sạch rồi dùng dao nhỏ cắt phần rễ thừa ở đuôi và bóc lớp vỏ lụa ngoài cùng. Tuyệt đối KHÔNG cắt phạm sâu vào lõi củ trắng vì nước ngâm sẽ chui vào gây úng mềm và nhanh hỏng hũ kiệu.",
           "timerSeconds": 1200
         },
         {
-          "title": "Trộn và thưởng thức",
-          "detail": "Gắp củ kiệu ra đĩa, trộn tôm khô, rưới chút nước ngâm và ăn kèm thịt kho tàu hoặc bánh tét."
+          "title": "Rửa sạch và phơi nắng héo",
+          "detail": "Rửa kiệu sạch lại 2–3 lần nước lạnh, vớt ra rổ cho ráo rồi dàn mỏng trên mẹt tre phơi nắng nhẹ 2–3 giờ (hoặc hong quạt gió) cho lớp vỏ ngoài se ráo, hơi héo dẻo. Kiệu ráo kiệt nước lã sẽ giòn tan khi ngâm và không bị nổi váng.",
+          "timerSeconds": 9000
+        },
+        {
+          "title": "Nấu nước giấm đường muối",
+          "detail": "Cho 250 ml giấm gạo ngon, 220 g đường cát trắng, 250 ml nước lọc và 1/2 thìa canh muối vào nồi sạch. Đun lửa vừa, khuấy nhẹ cho đường tan hoàn toàn rồi đun sôi lăn tăn 2–3 phút, hớt bọt và tắt bếp.",
+          "timerSeconds": 480
+        },
+        {
+          "title": "Để nguội hoàn toàn nước ngâm",
+          "detail": "Chờ nồi nước giấm đường nguội hẳn ở nhiệt độ phòng trước khi dùng ngâm kiệu. Nước còn ấm sẽ làm củ kiệu chín mềm, mất độ giòn sần sật và dễ đục nước.",
+          "timerSeconds": 3600
+        },
+        {
+          "title": "Tiệt trùng và làm khô hũ thủy tinh",
+          "detail": "Rửa sạch hũ thủy tinh và nắp, tráng qua nước sôi 100°C rồi để úp ráo, lau khô hoàn toàn bên trong. Ớt sừng đỏ rửa sạch, để ráo và thái sợi dài vừa ăn.",
+          "timerSeconds": 600
+        },
+        {
+          "title": "Xếp kiệu và ngâm ngập nước",
+          "detail": "Xếp củ kiệu dựng hoặc xen kẽ lớp gọn gàng trong hũ, rải ớt sừng đỏ xung quanh cho đẹp mắt. Rót nước giấm đường đã nguội hoàn toàn ngập hẳn mặt kiệu, dùng vỉ nan hoặc đĩa nhỏ chèn bên trên để củ kiệu không nổi.",
+          "timerSeconds": 300
+        },
+        {
+          "title": "Ủ kiệu thấm vị 3–5 ngày",
+          "detail": "Đậy kín nắp hũ, để nơi khô thoáng tránh nắng trực tiếp trong 3–5 ngày đến khi củ kiệu chuyển màu trắng trong, ăn giòn ngọt chua dịu hài hòa. Khi đạt độ chua mong muốn, chuyển hũ vào ngăn mát tủ lạnh để giữ độ giòn suốt cả tháng.",
+          "timerSeconds": 345600
+        },
+        {
+          "title": "Sơ chế tôm khô và trộn đúng lúc ăn",
+          "detail": "Ngâm tôm khô trong nước ấm khoảng 20 phút cho nở mềm, rửa sạch rồi để ráo (có thể đảo sơ trên chảo nóng 2 phút cho dậy mùi thơm). Khi dọn mâm, gắp lượng củ kiệu vừa ăn ra đĩa sứ, xếp tôm khô lên trên và rưới thêm 1–2 thìa nước ngâm chua ngọt. Tuyệt đối không trộn tôm khô vào hũ ngâm sẵn để giữ trọn độ trong và giòn của kiệu.",
+          "timerSeconds": 1200
         }
       ],
       "tips": [
-        "Phơi kiệu héo giúp củ kiệu giòn và thấm vị chua ngọt hơn.",
-        "Không dùng hũ còn ướt nước lã vì kiệu dễ bị nổi váng.",
-        "Tôm khô ngon có màu đỏ tự nhiên, mùi thơm và không quá mặn."
+        "Chọn kiệu quế nhỏ củ, tròn đều sẽ giòn thơm và ít xơ hơn kiệu củ to.",
+        "Tuyệt đối không cắt phạm vào lõi gốc kiệu khi làm sạch để nước không thấm làm úng củ.",
+        "Chỉ trộn tôm khô với củ kiệu ngay khi dọn ra đĩa; trộn trước sẽ làm tôm bở và hũ kiệu nhanh hỏng.",
+        "Màu trắng ngọc của kiệu kết hợp màu đỏ cam của tôm khô là cặp đôi hài hòa nhất bên nồi thịt kho tàu."
       ],
       "storage": "Củ kiệu ngâm bảo quản ngăn mát khoảng 1 tháng; tôm khô để riêng, chỉ trộn khi ăn.",
       "pairings": [

@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://bep-tet-viet.vercel.app/sitemap.xml
+Sitemap: https://bepvietnam.vercel.app/sitemap.xml

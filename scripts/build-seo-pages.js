@@ -4,7 +4,7 @@ const path = require('path');
 const ROOT = path.resolve(__dirname, '..');
 const DATA_PATH = path.join(ROOT, 'src', 'data', 'recipes.json');
 const OUT_DIR = path.join(ROOT, 'mon');
-const SITE_URL = process.env.SITE_URL || 'https://bep-tet-viet.vercel.app';
+const SITE_URL = process.env.SITE_URL || 'https://bepvietnam.vercel.app';
 
 const data = JSON.parse(fs.readFileSync(DATA_PATH, 'utf8'));
 const dishes = data.dishes || [];

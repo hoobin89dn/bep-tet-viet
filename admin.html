@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Quản trị Bếp Việt — Đăng bài &amp; Quản lý món ăn</title>
+  <meta name="robots" content="noindex, nofollow" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Cormorant+Garamond:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./src/admin.css" />
+</head>
+<body>
+  <!-- Lock Screen -->
+  <div class="lock-screen" id="lockScreen">
+    <div class="lock-card">
+      <div class="lock-seal">B</div>
+      <h1>Quản trị Bếp Việt</h1>
+      <p class="lock-sub">Đăng món mới, chỉnh sửa công thức và xuất bản nội dung.</p>
+      <form class="lock-form" id="lockForm">
+        <div class="field">
+          <label for="passInput">Mật khẩu quản trị</label>
+          <input class="input" type="password" id="passInput" placeholder="Nhập mật khẩu..." autocomplete="current-password" required />
+        </div>
+        <p class="lock-error" id="lockError"></p>
+        <button type="submit" class="btn btn-primary">Mở khóa trang quản trị</button>
+      </form>
+      <p class="lock-note">
+        Khóa giao diện lưu cục bộ trong trình duyệt. Để xuất bản vĩnh viễn cho mọi người dùng và Google, dùng nút <strong>Xuất bản / GitHub</strong> bên trong.
+        <br /><a href="./" style="text-decoration:underline; display:inline-block; margin-top:8px;">← Quay lại trang chủ Bếp Việt</a>
+      </p>
+    </div>
+  </div>
+
+  <!-- Admin App -->
+  <div id="adminApp" class="hidden">
+    <header class="admin-header">
+      <div class="admin-header-inner">
+        <div class="admin-brand">
+          <span class="brand-seal">B</span>
+          <div>
+            <div class="brand-title">Bếp Việt</div>
+          </div>
+          <span class="brand-badge">Admin Studio</span>
+        </div>
+        <div class="admin-actions">
+          <a href="./" class="btn btn-outline">← Xem trang chủ</a>
+          <button type="button" class="btn btn-outline" id="openPublishBtn">Xuất bản / Sao lưu</button>
+          <button type="button" class="btn btn-primary" id="addDishBtn">+ Thêm món mới</button>
+          <button type="button" class="btn btn-outline btn-sm" id="lockBtn" title="Khóa trang quản trị">Khóa</button>
+        </div>
+      </div>
+    </header>
+
+    <main class="admin-main">
+      <div class="sync-banner hidden" id="syncBanner">
+        <span id="syncBannerText"></span>
+        <button type="button" class="btn btn-bamboo btn-sm" id="bannerPublishBtn">Xuất bản ngay →</button>
+      </div>
+
+      <section class="stats-grid">
+        <div class="stat-card accent">
+          <span>Tổng số món</span>
+          <strong id="statTotalDishes">0</strong>
+        </div>
+        <div class="stat-card">
+          <span>Tổng bước hướng dẫn</span>
+          <strong id="statTotalSteps">0</strong>
+        </div>
+        <div class="stat-card">
+          <span>Số danh mục</span>
+          <strong id="statTotalCats">0</strong>
+        </div>
+        <div class="stat-card bamboo">
+          <span>Thay đổi cục bộ</span>
+          <strong id="statLocalChanges">0</strong>
+        </div>
+      </section>
+
+      <section class="toolbar">
+        <input type="search" id="adminSearch" class="input search-box" placeholder="Tìm theo tên món, mã ID, nguyên liệu..." />
+        <select id="adminRegion" class="select" aria-label="Lọc theo miền">
+          <option value="all">Tất cả vùng miền</option>
+          <option value="Bắc">Miền Bắc</option>
+          <option value="Trung">Miền Trung</option>
+          <option value="Nam">Miền Nam</option>
+          <option value="Toàn quốc">Toàn quốc</option>
+        </select>
+        <select id="adminCategory" class="select" aria-label="Lọc theo danh mục">
+          <option value="all">Tất cả danh mục</option>
+        </select>
+        <select id="adminStatus" class="select" aria-label="Lọc theo trạng thái">
+          <option value="all">Mọi trạng thái</option>
+          <option value="new">Mới thêm</option>
+          <option value="edited">Đã chỉnh sửa</option>
+          <option value="base">Dữ liệu gốc</option>
+        </select>
+      </section>
+
+      <p class="results-count" id="adminResultsCount"></p>
+
+      <div class="table-wrap">
+        <table class="dish-table">
+          <thead>
+            <tr>
+              <th>Món ăn</th>
+              <th>Miền / Danh mục</th>
+              <th>Thời gian / Bước</th>
+              <th>Trạng thái</th>
+              <th>Thao tác</th>
+            </tr>
+          </thead>
+          <tbody id="dishTableBody"></tbody>
+        </table>
+      </div>
+    </main>
+  </div>
+
+  <!-- Editor Modal -->
+  <div class="modal-backdrop hidden" id="editorModal" role="dialog" aria-modal="true" aria-labelledby="editorTitle">
+    <div class="modal-panel">
+      <div class="modal-head">
+        <h2 id="editorTitle">Thêm món mới</h2>
+        <button type="button" class="icon-btn" id="closeEditorBtn" aria-label="Đóng">✕</button>
+      </div>
+      <div class="editor-tabs" id="editorTabs">
+        <button type="button" class="editor-tab active" data-tab="info">Thông tin cơ bản</button>
+        <button type="button" class="editor-tab" data-tab="ingredients">Nguyên liệu</button>
+        <button type="button" class="editor-tab" data-tab="steps">Các bước nấu</button>
+        <button type="button" class="editor-tab" data-tab="tips">Mẹo &amp; Ăn kèm</button>
+      </div>
+      <div class="modal-body" id="editorBody">
+        <!-- Tab Info -->
+        <div class="tab-pane" data-pane="info">
+          <div class="form-grid">
+            <div class="field">
+              <label for="fName">Tên món *</label>
+              <input class="input" id="fName" placeholder="VD: Bò Kho Bánh Mì" required />
+            </div>
+            <div class="field">
+              <label for="fId">Mã URL (ID) *</label>
+              <input class="input" id="fId" placeholder="VD: bo-kho-banh-mi" required />
+              <small>Chỉ chữ thường không dấu, số và dấu gạch ngang.</small>
+            </div>
+            <div class="field">
+              <label for="fRegion">Vùng miền</label>
+              <select class="select" id="fRegion">
+                <option value="Bắc">Bắc</option>
+                <option value="Trung">Trung</option>
+                <option value="Nam">Nam</option>
+                <option value="Toàn quốc">Toàn quốc</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="fCategory">Danh mục</label>
+              <select class="select" id="fCategory">
+                <option value="Món chính">Món chính</option>
+                <option value="Món nhậu">Món nhậu</option>
+                <option value="Lẩu">Lẩu</option>
+                <option value="Món nước">Món nước</option>
+                <option value="Bún &amp; Cơm">Bún &amp; Cơm</option>
+                <option value="Món chay">Món chay</option>
+                <option value="Canh">Canh</option>
+                <option value="Rau &amp; Gỏi">Rau &amp; Gỏi</option>
+                <option value="Bánh &amp; Ăn vặt">Bánh &amp; Ăn vặt</option>
+                <option value="Chè &amp; Tráng miệng">Chè &amp; Tráng miệng</option>
+                <option value="Đồ uống">Đồ uống</option>
+                <option value="Bánh Tết">Bánh Tết</option>
+                <option value="Món ăn kèm">Món ăn kèm</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="fOccasion">Dịp nấu</label>
+              <select class="select" id="fOccasion">
+                <option value="Hàng ngày">Hàng ngày</option>
+                <option value="Cuối tuần">Cuối tuần</option>
+                <option value="Món Tết">Món Tết</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="fDifficulty">Độ khó</label>
+              <select class="select" id="fDifficulty">
+                <option value="Dễ">Dễ</option>
+                <option value="Trung bình">Trung bình</option>
+                <option value="Khó">Khó</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="fTime">Thời gian nấu (phút)</label>
+              <input class="input" type="number" id="fTime" min="1" value="35" />
+            </div>
+            <div class="field">
+              <label for="fServings">Khẩu phần (người)</label>
+              <input class="input" type="number" id="fServings" min="1" value="4" />
+            </div>
+            <div class="field full">
+              <label for="fCalories">Năng lượng (Calories)</label>
+              <input class="input" id="fCalories" placeholder="VD: 420 kcal/phần" />
+            </div>
+            <div class="field full">
+              <label for="fDesc">Mô tả ngắn *</label>
+              <textarea class="textarea" id="fDesc" rows="3" placeholder="2 câu giới thiệu hương vị, điểm đặc sắc của món ăn..."></textarea>
+            </div>
+            <div class="field full">
+              <label for="fImage">Ảnh món ăn (đường dẫn hoặc tải lên)</label>
+              <div class="img-preview-box">
+                <img id="fImagePreview" src="./public/images/hero-tet-feast.jpg" alt="Xem trước ảnh món" />
+                <div>
+                  <input class="input" id="fImage" placeholder="./public/images/ten-mon.jpg hoặc https://..." />
+                  <div style="margin-top:8px; display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
+                    <label class="btn btn-outline btn-sm" style="margin:0; cursor:pointer;">
+                      Tải ảnh từ máy (nén tự động)
+                      <input type="file" id="fImageFile" accept="image/*" hidden />
+                    </label>
+                    <small style="margin:0;">Nên dùng đường dẫn <code>./public/images/&lt;id&gt;.jpg</code> hoặc URL ảnh HTTPS khi xuất bản GitHub.</small>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tab Ingredients -->
+        <div class="tab-pane hidden" data-pane="ingredients">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px; gap:10px; flex-wrap:wrap;">
+            <span style="font-size:13px; color:var(--ink-muted);">Tách rõ nhóm, tên nguyên liệu, định lượng và đơn vị để tự động quy đổi khẩu phần.</span>
+            <button type="button" class="btn btn-outline btn-sm" id="addIngBtn">+ Thêm nguyên liệu</button>
+          </div>
+          <div id="ingList"></div>
+        </div>
+
+        <!-- Tab Steps -->
+        <div class="tab-pane hidden" data-pane="steps">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px; gap:10px; flex-wrap:wrap;">
+            <span style="font-size:13px; color:var(--ink-muted);">Không giới hạn số bước — ghi rõ mức lửa, thời gian, dấu hiệu đạt và mẹo ở từng bước.</span>
+            <button type="button" class="btn btn-outline btn-sm" id="addStepBtn">+ Thêm bước nấu</button>
+          </div>
+          <div id="stepList"></div>
+        </div>
+
+        <!-- Tab Tips -->
+        <div class="tab-pane hidden" data-pane="tips">
+          <div class="field" style="margin-bottom:18px;">
+            <label for="fPairWith">Món ăn kèm (ngăn cách bằng dấu phẩy)</label>
+            <input class="input" id="fPairWith" placeholder="VD: Cơm trắng, Rau muống luộc, Canh chua" />
+          </div>
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+            <label style="font-size:12.5px; font-weight:600; color:var(--ink-muted);">Mẹo chọn nguyên liệu / nấu ngon / bảo quản</label>
+            <button type="button" class="btn btn-outline btn-sm" id="addTipBtn">+ Thêm mẹo</button>
+          </div>
+          <div id="tipList"></div>
+        </div>
+      </div>
+      <div class="modal-foot">
+        <span style="font-size:12.5px; color:var(--ink-soft);" id="editorHint">Thay đổi sẽ hiển thị ngay trên trang chủ trình duyệt này.</span>
+        <div style="display:flex; gap:8px;">
+          <button type="button" class="btn btn-outline" id="cancelEditorBtn">Hủy</button>
+          <button type="button" class="btn btn-primary" id="saveDishBtn">Lưu món ăn</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Publish & Settings Modal -->
+  <div class="modal-backdrop hidden" id="publishModal" role="dialog" aria-modal="true" aria-labelledby="publishTitle">
+    <div class="modal-panel narrow">
+      <div class="modal-head">
+        <h2 id="publishTitle">Xuất bản, Sao lưu &amp; Cài đặt</h2>
+        <button type="button" class="icon-btn" id="closePublishBtn" aria-label="Đóng">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="pub-section">
+          <h3>1. Tải dữ liệu về máy / Nhập bản sao lưu</h3>
+          <p>Dùng để sao lưu hoặc thay thế trực tiếp <code>src/data/recipes.json</code> &amp; <code>src/data/recipes.js</code>.</p>
+          <div class="pub-buttons">
+            <button type="button" class="btn btn-outline btn-sm" id="exportJsonBtn">Tải recipes.json</button>
+            <button type="button" class="btn btn-outline btn-sm" id="exportJsBtn">Tải recipes.js</button>
+            <label class="btn btn-outline btn-sm" style="margin:0; cursor:pointer;">
+              Nhập file JSON
+              <input type="file" id="importJsonInput" accept="application/json" hidden />
+            </label>
+          </div>
+        </div>
+
+        <div class="pub-section">
+          <h3>2. Xuất bản thẳng lên GitHub → Tự động Deploy Vercel</h3>
+          <p>Dán <strong>GitHub Fine-Grained Token</strong> (quyền <em>Contents: Read &amp; Write</em> cho repo <code>hoobin89dn/bep-tet-viet</code>). Token chỉ lưu trong trình duyệt của bạn, không bao giờ ghi vào code.</p>
+          <div class="form-grid">
+            <div class="field">
+              <label for="ghRepo">Repo GitHub</label>
+              <input class="input" id="ghRepo" value="hoobin89dn/bep-tet-viet" />
+            </div>
+            <div class="field">
+              <label for="ghBranch">Nhánh</label>
+              <input class="input" id="ghBranch" value="main" />
+            </div>
+            <div class="field full">
+              <label for="ghToken">GitHub Token (PAT)</label>
+              <input class="input" type="password" id="ghToken" placeholder="github_pat_..." autocomplete="off" />
+            </div>
+            <div class="field full">
+              <label for="ghCommitMsg">Nội dung commit</label>
+              <input class="input" id="ghCommitMsg" value="chore(admin): update dishes from Bếp Việt Admin Studio" />
+            </div>
+          </div>
+          <div class="pub-buttons" style="margin-top:12px;">
+            <button type="button" class="btn btn-bamboo btn-sm" id="publishGhBtn">Đăng lên GitHub &amp; Vercel</button>
+          </div>
+          <div class="status-msg" id="ghStatus"></div>
+        </div>
+
+        <div class="pub-section">
+          <h3>3. Đổi mật khẩu quản trị</h3>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <input class="input" type="password" id="newPassInput" placeholder="Mật khẩu mới (ít nhất 6 ký tự)" style="flex:1 1 200px;" />
+            <button type="button" class="btn btn-outline btn-sm" id="changePassBtn">Cập nhật mật khẩu</button>
+          </div>
+          <div class="status-msg" id="passStatus"></div>
+        </div>
+
+        <div class="pub-section" style="border-color:rgba(166,38,30,0.28); background:var(--danger-soft);">
+          <h3 style="color:var(--accent);">4. Hoàn tác toàn bộ thay đổi cục bộ</h3>
+          <p>Xóa mọi món mới/chỉnh sửa chưa xuất bản lưu trong trình duyệt và quay về đúng dữ liệu gốc của file <code>recipes.js</code>.</p>
+          <button type="button" class="btn btn-danger btn-sm" id="resetLocalBtn">Đặt lại về dữ liệu gốc</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast hidden" id="toast"></div>
+
+  <script src="./src/data/recipes.js"></script>
+  <script src="./src/cook-utils.js"></script>
+  <script src="./src/admin.js"></script>
+</body>
+</html>

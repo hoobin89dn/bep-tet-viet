@@ -4,7 +4,29 @@
 
   const DATA = window.TET_RECIPES_DATA || { dishes: [], feasts: [] };
   const U = window.CookUtils;
-  const DISHES = DATA.dishes || [];
+  function loadMergedDishes(baseList) {
+    try {
+      const raw = localStorage.getItem('btv_admin_overrides_v1');
+      if (!raw) return baseList;
+      const o = JSON.parse(raw);
+      if (!o || typeof o !== 'object') return baseList;
+      const delSet = new Set(Array.isArray(o.deleted) ? o.deleted : []);
+      const updated = o.updated && typeof o.updated === 'object' ? o.updated : {};
+      const added = Array.isArray(o.added) ? o.added : [];
+      const merged = [];
+      for (const d of baseList) {
+        if (delSet.has(d.id)) continue;
+        merged.push(updated[d.id] ? updated[d.id] : d);
+      }
+      for (const a of added) {
+        if (a && a.id && !delSet.has(a.id)) merged.unshift(a);
+      }
+      return merged;
+    } catch (e) {
+      return baseList;
+    }
+  }
+  const DISHES = loadMergedDishes(DATA.dishes || []);
   const TET_FEASTS = DATA.feasts || [];
   const PAGE_SIZE = 12;
 

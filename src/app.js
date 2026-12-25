@@ -157,23 +157,32 @@
     return 3;
   }
 
+  function normalizeVi(str) {
+    return String(str || '')
+      .toLowerCase()
+      .normalize('NFD')
+      .replace(/[\u0300-\u036f]/g, '')
+      .replace(/đ/g, 'd')
+      .replace(/Đ/g, 'd');
+  }
+
   function countPantryMatches(dish) {
     if (!state.pantry.length) return 0;
-    const ingText = (dish.ingredients || []).map(i => i.item).join(' ').toLowerCase();
-    return state.pantry.reduce((sum, p) => sum + (ingText.includes(p.toLowerCase()) ? 1 : 0), 0);
+    const ingText = normalizeVi((dish.ingredients || []).map(i => i.item).join(' '));
+    return state.pantry.reduce((sum, p) => sum + (ingText.includes(normalizeVi(p)) ? 1 : 0), 0);
   }
 
   function getFilteredDishes() {
-    const q = state.query.trim().toLowerCase();
+    const q = normalizeVi(state.query.trim());
     let list = DISHES.filter(d => {
       if (state.region !== 'all' && d.region !== state.region) return false;
       if (state.occasion !== 'all' && (d.occasion || 'Món Tết') !== state.occasion) return false;
       if (state.category !== 'all' && d.category !== state.category) return false;
       if (q) {
-        const hay = [
+        const hay = normalizeVi([
           d.name, d.shortDesc, d.region, d.category, d.occasion || 'Món Tết',
           ...(d.ingredients || []).map(i => i.item)
-        ].join(' ').toLowerCase();
+        ].join(' '));
         if (!hay.includes(q)) return false;
       }
       if (state.pantry.length && countPantryMatches(d) === 0) return false;
@@ -262,7 +271,7 @@
       return `
         <article class="recipe-card" data-dish-id="${escapeHtml(d.id)}">
           <div class="card-media">
-            <img src="${escapeHtml(resolveImage(d))}" alt="${escapeHtml(d.name)}" loading="lazy" />
+            <img src="${escapeHtml(resolveImage(d))}" alt="${escapeHtml(d.name)}" width="1200" height="900" loading="lazy" />
             <div class="card-badges">
               <span class="tag tag-region">${escapeHtml(d.region)}</span>
               <span class="tag tag-cat">${escapeHtml(d.category)}</span>
@@ -274,7 +283,7 @@
           </div>
           <div class="card-body">
             ${matchHtml}
-            <h3 class="card-title">${escapeHtml(d.name)}</h3>
+            <h3 class="card-title"><a href="./mon/${escapeHtml(d.id)}" data-seo-link="1">${escapeHtml(d.name)}</a></h3>
             <p class="card-desc">${escapeHtml(d.shortDesc)}</p>
             <div class="card-meta">
               <span>⏱ ${U.formatDuration(totalMin)}</span>
@@ -295,7 +304,12 @@
     }
 
     els.recipeGrid.querySelectorAll('.recipe-card').forEach(card => {
-      card.addEventListener('click', () => openRecipeModal(card.dataset.dishId));
+      card.addEventListener('click', e => {
+        if (e.metaKey || e.ctrlKey || e.shiftKey) return;
+        const link = e.target.closest('a[data-seo-link]');
+        if (link) e.preventDefault();
+        openRecipeModal(card.dataset.dishId);
+      });
     });
     els.recipeGrid.querySelectorAll('[data-save-id]').forEach(btn => {
       btn.addEventListener('click', e => toggleSave(btn.dataset.saveId, e));
@@ -310,7 +324,7 @@
         if (!d) return '';
         return `
           <div class="feast-dish-item" data-open-dish="${escapeHtml(d.id)}">
-            <img src="${escapeHtml(resolveImage(d))}" alt="${escapeHtml(d.name)}" loading="lazy" />
+            <img src="${escapeHtml(resolveImage(d))}" alt="${escapeHtml(d.name)}" width="1200" height="900" loading="lazy" />
             <span>${escapeHtml(d.name)}</span>
           </div>
         `;
@@ -625,6 +639,7 @@
     state.cookMode.stepIdx = 0;
     els.cookDishName.textContent = dish.name;
     els.cookOverlay.classList.remove('hidden');
+    els.recipeModal.setAttribute('aria-hidden', 'true');
     requestWakeLock();
     renderCookStep();
   }
@@ -632,6 +647,7 @@
   function closeCookMode() {
     state.cookMode.active = false;
     els.cookOverlay.classList.add('hidden');
+    els.recipeModal.removeAttribute('aria-hidden');
     releaseWakeLock();
   }
 
@@ -897,5 +913,12 @@
   const match = window.location.hash.match(/^#mon=([a-z0-9-]+)$/i);
   if (match && DISHES.some(d => d.id === match[1])) {
     openRecipeModal(match[1], false);
+  }
+
+  // Register Service Worker for offline PWA support
+  if ('serviceWorker' in navigator && window.location.protocol.startsWith('http')) {
+    window.addEventListener('load', () => {
+      navigator.serviceWorker.register('./service-worker.js').catch(() => {});
+    });
   }
 })();

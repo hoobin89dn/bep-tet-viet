@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Quản trị Bếp Việt — Đăng bài &amp; Quản lý món ăn</title>
+  <title>Quản trị Bếp Việt — Supabase Admin Studio</title>
   <meta name="robots" content="noindex, nofollow" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -11,22 +11,26 @@
   <link rel="stylesheet" href="./src/admin.css" />
 </head>
 <body>
-  <!-- Lock Screen -->
+  <!-- Supabase Auth Login Screen -->
   <div class="lock-screen" id="lockScreen">
     <div class="lock-card">
       <div class="lock-seal">B</div>
       <h1>Quản trị Bếp Việt</h1>
-      <p class="lock-sub">Đăng món mới, chỉnh sửa công thức và xuất bản nội dung.</p>
+      <p class="lock-sub">Đăng nhập tài khoản Admin (Supabase Auth) để đăng món, sửa công thức và tải ảnh lên Cloud.</p>
       <form class="lock-form" id="lockForm">
         <div class="field">
-          <label for="passInput">Mật khẩu quản trị</label>
+          <label for="emailInput">Email Admin</label>
+          <input class="input" type="email" id="emailInput" placeholder="admin@email.com" autocomplete="email" required />
+        </div>
+        <div class="field">
+          <label for="passInput">Mật khẩu</label>
           <input class="input" type="password" id="passInput" placeholder="Nhập mật khẩu..." autocomplete="current-password" required />
         </div>
         <p class="lock-error" id="lockError"></p>
-        <button type="submit" class="btn btn-primary">Mở khóa trang quản trị</button>
+        <button type="submit" class="btn btn-primary" id="loginSubmitBtn">Đăng nhập quản trị</button>
       </form>
       <p class="lock-note">
-        Khóa giao diện lưu cục bộ trong trình duyệt. Để xuất bản vĩnh viễn cho mọi người dùng và Google, dùng nút <strong>Xuất bản / GitHub</strong> bên trong.
+        Bảo mật bởi <strong>Supabase Auth + PostgreSQL RLS</strong> — chỉ tài khoản nằm trong bảng <code>admin_users</code> mới có quyền thêm/sửa/xóa.
         <br /><a href="./" style="text-decoration:underline; display:inline-block; margin-top:8px;">← Quay lại trang chủ Bếp Việt</a>
       </p>
     </div>
@@ -41,13 +45,13 @@
           <div>
             <div class="brand-title">Bếp Việt</div>
           </div>
-          <span class="brand-badge">Admin Studio</span>
+          <span class="brand-badge" id="cloudStatusBadge">☁️ Supabase Live</span>
         </div>
         <div class="admin-actions">
           <a href="./" class="btn btn-outline">← Xem trang chủ</a>
-          <button type="button" class="btn btn-outline" id="openPublishBtn">Xuất bản / Sao lưu</button>
+          <button type="button" class="btn btn-outline" id="openPublishBtn">Đồng bộ / Sao lưu</button>
           <button type="button" class="btn btn-primary" id="addDishBtn">+ Thêm món mới</button>
-          <button type="button" class="btn btn-outline btn-sm" id="lockBtn" title="Khóa trang quản trị">Khóa</button>
+          <button type="button" class="btn btn-outline btn-sm" id="logoutBtn">Đăng xuất</button>
         </div>
       </div>
     </header>
@@ -55,7 +59,7 @@
     <main class="admin-main">
       <div class="sync-banner hidden" id="syncBanner">
         <span id="syncBannerText"></span>
-        <button type="button" class="btn btn-bamboo btn-sm" id="bannerPublishBtn">Xuất bản ngay →</button>
+        <button type="button" class="btn btn-bamboo btn-sm" id="bannerSeedBtn">Đẩy 159 món gốc lên Supabase →</button>
       </div>
 
       <section class="stats-grid">
@@ -68,12 +72,12 @@
           <strong id="statTotalSteps">0</strong>
         </div>
         <div class="stat-card">
-          <span>Số danh mục</span>
-          <strong id="statTotalCats">0</strong>
+          <span>Tổng lượt xem</span>
+          <strong id="statTotalViews">0</strong>
         </div>
         <div class="stat-card bamboo">
-          <span>Thay đổi cục bộ</span>
-          <strong id="statLocalChanges">0</strong>
+          <span>Số danh mục</span>
+          <strong id="statTotalCats">0</strong>
         </div>
       </section>
 
@@ -89,11 +93,10 @@
         <select id="adminCategory" class="select" aria-label="Lọc theo danh mục">
           <option value="all">Tất cả danh mục</option>
         </select>
-        <select id="adminStatus" class="select" aria-label="Lọc theo trạng thái">
+        <select id="adminPubFilter" class="select" aria-label="Lọc theo trạng thái">
           <option value="all">Mọi trạng thái</option>
-          <option value="new">Mới thêm</option>
-          <option value="edited">Đã chỉnh sửa</option>
-          <option value="base">Dữ liệu gốc</option>
+          <option value="published">Đang hiển thị</option>
+          <option value="draft">Bản nháp / Ẩn</option>
         </select>
       </section>
 
@@ -106,6 +109,7 @@
               <th>Món ăn</th>
               <th>Miền / Danh mục</th>
               <th>Thời gian / Bước</th>
+              <th>Lượt xem</th>
               <th>Trạng thái</th>
               <th>Thao tác</th>
             </tr>
@@ -130,7 +134,6 @@
         <button type="button" class="editor-tab" data-tab="tips">Mẹo &amp; Ăn kèm</button>
       </div>
       <div class="modal-body" id="editorBody">
-        <!-- Tab Info -->
         <div class="tab-pane" data-pane="info">
           <div class="form-grid">
             <div class="field">
@@ -193,26 +196,33 @@
               <label for="fServings">Khẩu phần (người)</label>
               <input class="input" type="number" id="fServings" min="1" value="4" />
             </div>
-            <div class="field full">
+            <div class="field">
               <label for="fCalories">Năng lượng (Calories)</label>
               <input class="input" id="fCalories" placeholder="VD: 420 kcal/phần" />
+            </div>
+            <div class="field">
+              <label for="fPublished">Hiển thị công khai</label>
+              <select class="select" id="fPublished">
+                <option value="true">Công khai trên web</option>
+                <option value="false">Bản nháp (ẩn)</option>
+              </select>
             </div>
             <div class="field full">
               <label for="fDesc">Mô tả ngắn *</label>
               <textarea class="textarea" id="fDesc" rows="3" placeholder="2 câu giới thiệu hương vị, điểm đặc sắc của món ăn..."></textarea>
             </div>
             <div class="field full">
-              <label for="fImage">Ảnh món ăn (đường dẫn hoặc tải lên)</label>
+              <label for="fImage">Ảnh món ăn (URL hoặc tải thẳng lên Supabase Storage)</label>
               <div class="img-preview-box">
                 <img id="fImagePreview" src="./public/images/hero-tet-feast.jpg" alt="Xem trước ảnh món" />
                 <div>
-                  <input class="input" id="fImage" placeholder="./public/images/ten-mon.jpg hoặc https://..." />
+                  <input class="input" id="fImage" placeholder="./public/images/ten-mon.jpg hoặc URL Supabase..." />
                   <div style="margin-top:8px; display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
-                    <label class="btn btn-outline btn-sm" style="margin:0; cursor:pointer;">
-                      Tải ảnh từ máy (nén tự động)
+                    <label class="btn btn-bamboo btn-sm" style="margin:0; cursor:pointer;" id="uploadImgLabel">
+                      ☁️ Tải ảnh lên Cloud Storage
                       <input type="file" id="fImageFile" accept="image/*" hidden />
                     </label>
-                    <small style="margin:0;">Nên dùng đường dẫn <code>./public/images/&lt;id&gt;.jpg</code> hoặc URL ảnh HTTPS khi xuất bản GitHub.</small>
+                    <small style="margin:0;" id="uploadImgStatus">Ảnh tự động nén tối ưu (JPEG ≤ 1200px) và lưu tại bucket <code>dish-images</code>.</small>
                   </div>
                 </div>
               </div>
@@ -220,7 +230,6 @@
           </div>
         </div>
 
-        <!-- Tab Ingredients -->
         <div class="tab-pane hidden" data-pane="ingredients">
           <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px; gap:10px; flex-wrap:wrap;">
             <span style="font-size:13px; color:var(--ink-muted);">Tách rõ nhóm, tên nguyên liệu, định lượng và đơn vị để tự động quy đổi khẩu phần.</span>
@@ -229,7 +238,6 @@
           <div id="ingList"></div>
         </div>
 
-        <!-- Tab Steps -->
         <div class="tab-pane hidden" data-pane="steps">
           <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px; gap:10px; flex-wrap:wrap;">
             <span style="font-size:13px; color:var(--ink-muted);">Không giới hạn số bước — ghi rõ mức lửa, thời gian, dấu hiệu đạt và mẹo ở từng bước.</span>
@@ -238,7 +246,6 @@
           <div id="stepList"></div>
         </div>
 
-        <!-- Tab Tips -->
         <div class="tab-pane hidden" data-pane="tips">
           <div class="field" style="margin-bottom:18px;">
             <label for="fPairWith">Món ăn kèm (ngăn cách bằng dấu phẩy)</label>
@@ -252,76 +259,45 @@
         </div>
       </div>
       <div class="modal-foot">
-        <span style="font-size:12.5px; color:var(--ink-soft);" id="editorHint">Thay đổi sẽ hiển thị ngay trên trang chủ trình duyệt này.</span>
+        <span style="font-size:12.5px; color:var(--ink-soft);">Bấm <strong>Lưu lên Supabase</strong> là mọi khách truy cập thấy ngay!</span>
         <div style="display:flex; gap:8px;">
           <button type="button" class="btn btn-outline" id="cancelEditorBtn">Hủy</button>
-          <button type="button" class="btn btn-primary" id="saveDishBtn">Lưu món ăn</button>
+          <button type="button" class="btn btn-primary" id="saveDishBtn">☁️ Lưu lên Supabase</button>
         </div>
       </div>
     </div>
   </div>
 
-  <!-- Publish & Settings Modal -->
+  <!-- Sync & Backup Modal -->
   <div class="modal-backdrop hidden" id="publishModal" role="dialog" aria-modal="true" aria-labelledby="publishTitle">
     <div class="modal-panel narrow">
       <div class="modal-head">
-        <h2 id="publishTitle">Xuất bản, Sao lưu &amp; Cài đặt</h2>
+        <h2 id="publishTitle">Đồng bộ Cloud &amp; Sao lưu</h2>
         <button type="button" class="icon-btn" id="closePublishBtn" aria-label="Đóng">✕</button>
       </div>
       <div class="modal-body">
         <div class="pub-section">
-          <h3>1. Tải dữ liệu về máy / Nhập bản sao lưu</h3>
-          <p>Dùng để sao lưu hoặc thay thế trực tiếp <code>src/data/recipes.json</code> &amp; <code>src/data/recipes.js</code>.</p>
+          <h3>1. Đẩy 159 món gốc lên Supabase (Chạy 1 lần đầu)</h3>
+          <p>Đồng bộ toàn bộ dữ liệu gốc từ <code>recipes.js</code> lên bảng <code>public.dishes</code> (sử dụng <em>upsert</em>, an toàn chạy lại không tạo bản trùng).</p>
+          <div class="pub-buttons">
+            <button type="button" class="btn btn-bamboo btn-sm" id="seedSupabaseBtn">Đẩy 159 món gốc lên Supabase</button>
+            <button type="button" class="btn btn-outline btn-sm" id="refreshCloudBtn">Tải lại từ Supabase</button>
+          </div>
+          <div class="status-msg" id="seedStatus"></div>
+        </div>
+
+        <div class="pub-section">
+          <h3>2. Sao lưu JSON / JS về máy</h3>
+          <p>Xuất toàn bộ danh sách món ăn hiện tại từ Supabase thành file <code>recipes.json</code> hoặc <code>recipes.js</code> để lưu trữ an toàn.</p>
           <div class="pub-buttons">
             <button type="button" class="btn btn-outline btn-sm" id="exportJsonBtn">Tải recipes.json</button>
             <button type="button" class="btn btn-outline btn-sm" id="exportJsBtn">Tải recipes.js</button>
-            <label class="btn btn-outline btn-sm" style="margin:0; cursor:pointer;">
-              Nhập file JSON
-              <input type="file" id="importJsonInput" accept="application/json" hidden />
-            </label>
           </div>
         </div>
 
         <div class="pub-section">
-          <h3>2. Xuất bản thẳng lên GitHub → Tự động Deploy Vercel</h3>
-          <p>Dán <strong>GitHub Fine-Grained Token</strong> (quyền <em>Contents: Read &amp; Write</em> cho repo <code>hoobin89dn/bep-tet-viet</code>). Token chỉ lưu trong trình duyệt của bạn, không bao giờ ghi vào code.</p>
-          <div class="form-grid">
-            <div class="field">
-              <label for="ghRepo">Repo GitHub</label>
-              <input class="input" id="ghRepo" value="hoobin89dn/bep-tet-viet" />
-            </div>
-            <div class="field">
-              <label for="ghBranch">Nhánh</label>
-              <input class="input" id="ghBranch" value="main" />
-            </div>
-            <div class="field full">
-              <label for="ghToken">GitHub Token (PAT)</label>
-              <input class="input" type="password" id="ghToken" placeholder="github_pat_..." autocomplete="off" />
-            </div>
-            <div class="field full">
-              <label for="ghCommitMsg">Nội dung commit</label>
-              <input class="input" id="ghCommitMsg" value="chore(admin): update dishes from Bếp Việt Admin Studio" />
-            </div>
-          </div>
-          <div class="pub-buttons" style="margin-top:12px;">
-            <button type="button" class="btn btn-bamboo btn-sm" id="publishGhBtn">Đăng lên GitHub &amp; Vercel</button>
-          </div>
-          <div class="status-msg" id="ghStatus"></div>
-        </div>
-
-        <div class="pub-section">
-          <h3>3. Đổi mật khẩu quản trị</h3>
-          <div style="display:flex; gap:8px; flex-wrap:wrap;">
-            <input class="input" type="password" id="newPassInput" placeholder="Mật khẩu mới (ít nhất 6 ký tự)" style="flex:1 1 200px;" />
-            <button type="button" class="btn btn-outline btn-sm" id="changePassBtn">Cập nhật mật khẩu</button>
-          </div>
-          <div class="status-msg" id="passStatus"></div>
-        </div>
-
-        <div class="pub-section" style="border-color:rgba(166,38,30,0.28); background:var(--danger-soft);">
-          <h3 style="color:var(--accent);">4. Hoàn tác toàn bộ thay đổi cục bộ</h3>
-          <p>Xóa mọi món mới/chỉnh sửa chưa xuất bản lưu trong trình duyệt và quay về đúng dữ liệu gốc của file <code>recipes.js</code>.</p>
-          <button type="button" class="btn btn-danger btn-sm" id="resetLocalBtn">Đặt lại về dữ liệu gốc</button>
+          <h3>3. Tài khoản đang đăng nhập</h3>
+          <p id="currentAdminEmail" style="font-weight:600; color:var(--ink); margin-bottom:0;">—</p>
         </div>
       </div>
     </div>
@@ -329,6 +305,8 @@
 
   <div class="toast hidden" id="toast"></div>
 
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="./src/supabase-client.js"></script>
   <script src="./src/data/recipes.js"></script>
   <script src="./src/cook-utils.js"></script>
   <script src="./src/admin.js"></script>

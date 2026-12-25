@@ -26,7 +26,7 @@
       return baseList;
     }
   }
-  const DISHES = loadMergedDishes(DATA.dishes || []);
+  let DISHES = loadMergedDishes(DATA.dishes || []);
   const TET_FEASTS = DATA.feasts || [];
   const PAGE_SIZE = 12;
 
@@ -426,6 +426,11 @@
     renderModalContent(dish);
     els.recipeModal.classList.remove('hidden');
     document.body.style.overflow = 'hidden';
+    // Increment view counter in Supabase (fire-and-forget)
+    const sb = window.BepVietSupabase;
+    if (sb && sb.client) {
+      sb.client.rpc('increment_dish_views', { p_dish_id: dishId }).catch(() => {});
+    }
   }
 
   function closeRecipeModal() {
@@ -936,6 +941,25 @@
   if (match && DISHES.some(d => d.id === match[1])) {
     openRecipeModal(match[1], false);
   }
+
+  // Live sync from Supabase (non-blocking; keeps local recipes.js as instant fallback)
+  (async function syncFromSupabase() {
+    const sb = window.BepVietSupabase;
+    if (!sb || !sb.client) return;
+    try {
+      const { data, error } = await sb.client
+        .from('dishes')
+        .select('*')
+        .eq('is_published', true)
+        .order('sort_order', { ascending: true })
+        .order('created_at', { ascending: false });
+      if (error || !Array.isArray(data) || data.length === 0) return;
+      DISHES = data.map(sb.rowToDish);
+      if (els.heroDishCount) els.heroDishCount.textContent = String(DISHES.length);
+      renderRecipes();
+      renderFeasts();
+    } catch (e) {}
+  })();
 
   // Register Service Worker for offline PWA support
   if ('serviceWorker' in navigator && window.location.protocol.startsWith('http')) {

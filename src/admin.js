@@ -1,17 +1,19 @@
-/* Bếp Việt — Admin Studio Logic */
+/* Bếp Việt — Supabase Admin Studio Logic */
 (function () {
   'use strict';
 
-  const OVERRIDES_KEY = 'btv_admin_overrides_v1';
-  const PASS_KEY = 'btv_admin_pass_hash_v1';
-  const SESSION_KEY = 'btv_admin_unlocked_v1';
-  const GH_CFG_KEY = 'btv_admin_gh_cfg_v1';
-  // Default initial passcode: bepviet2026 (SHA-256 computed dynamically)
-  const DEFAULT_PASS = 'bepviet2026';
-
+  const SB = window.BepVietSupabase;
+  const client = SB && SB.client;
   const BASE_DATA = window.TET_RECIPES_DATA || { dishes: [], feasts: [] };
   const BASE_DISHES = BASE_DATA.dishes || [];
-  const BASE_MAP = new Map(BASE_DISHES.map(d => [d.id, d]));
+
+  let currentUser = null;
+  let dishes = [];
+  let editingOriginalId = null;
+  let draftIngredients = [];
+  let draftSteps = [];
+  let draftTips = [];
+  let idTouched = false;
 
   function normalizeVi(str) {
     if (window.CookUtils && typeof window.CookUtils.normalizeVi === 'function') {
@@ -30,167 +32,144 @@
       .replace(/^-|-$/g, '');
   }
 
-  async function sha256(text) {
-    const buf = new TextEncoder().encode(text);
-    const hash = await crypto.subtle.digest('SHA-256', buf);
-    return Array.from(new Uint8Array(hash)).map(b => b.toString(16).padStart(2, '0')).join('');
-  }
-
-  function readJson(key, fallback) {
-    try {
-      const raw = localStorage.getItem(key);
-      return raw ? JSON.parse(raw) : fallback;
-    } catch { return fallback; }
-  }
-  function writeJson(key, val) {
-    localStorage.setItem(key, JSON.stringify(val));
-  }
-
-  function readOverrides() {
-    const o = readJson(OVERRIDES_KEY, null);
-    if (!o || typeof o !== 'object') return { added: [], updated: {}, deleted: [] };
-    return {
-      added: Array.isArray(o.added) ? o.added : [],
-      updated: o.updated && typeof o.updated === 'object' ? o.updated : {},
-      deleted: Array.isArray(o.deleted) ? o.deleted : []
-    };
-  }
-
-  let overrides = readOverrides();
-  let editingOriginalId = null; // null = creating new
-  let draftIngredients = [];
-  let draftSteps = [];
-  let draftTips = [];
-  let idTouched = false;
-
-  function getMergedDishes() {
-    const delSet = new Set(overrides.deleted);
-    const list = [];
-    for (const d of BASE_DISHES) {
-      if (delSet.has(d.id)) continue;
-      if (overrides.updated[d.id]) {
-        list.push({ ...overrides.updated[d.id], _status: 'edited' });
-      } else {
-        list.push({ ...d, _status: 'base' });
-      }
-    }
-    for (const a of overrides.added) {
-      if (delSet.has(a.id)) continue;
-      list.push({ ...a, _status: 'new' });
-    }
-    return list;
-  }
-
-  function getCleanExportData() {
-    const dishes = getMergedDishes().map(({ _status, ...rest }) => rest);
-    return { dishes, feasts: BASE_DATA.feasts || [] };
-  }
-
-  function countLocalChanges() {
-    return overrides.added.length + Object.keys(overrides.updated).length + overrides.deleted.length;
-  }
-
-  // Toast
-  let toastTimer = null;
-  function toast(msg) {
-    const el = document.getElementById('toast');
-    el.textContent = msg;
-    el.classList.remove('hidden');
-    clearTimeout(toastTimer);
-    toastTimer = setTimeout(() => el.classList.add('hidden'), 2800);
-  }
-
-  // Escape HTML
   function esc(s) {
     return String(s ?? '').replace(/[&<>"']/g, m => ({
       '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
     }[m]));
   }
 
-  // Lock Screen
+  let toastTimer = null;
+  function toast(msg) {
+    const el = document.getElementById('toast');
+    el.textContent = msg;
+    el.classList.remove('hidden');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => el.classList.add('hidden'), 3200);
+  }
+
   const lockScreen = document.getElementById('lockScreen');
   const adminApp = document.getElementById('adminApp');
 
-  async function initAuth() {
-    let savedHash = localStorage.getItem(PASS_KEY);
-    if (!savedHash) {
-      savedHash = await sha256(DEFAULT_PASS);
-      localStorage.setItem(PASS_KEY, savedHash);
-    }
-    if (sessionStorage.getItem(SESSION_KEY) === '1') {
-      unlockUI();
-    }
+  async function checkIsAdmin(user) {
+    if (!client || !user) return false;
+    const { data, error } = await client
+      .from('admin_users')
+      .select('user_id')
+      .eq('user_id', user.id)
+      .maybeSingle();
+    return !error && Boolean(data);
   }
 
-  function unlockUI() {
+  async function enterApp(user) {
+    const ok = await checkIsAdmin(user);
+    if (!ok) {
+      await client.auth.signOut();
+      document.getElementById('lockError').textContent =
+        `Tài khoản ${user.email} chưa được cấp quyền Admin trong bảng admin_users.`;
+      return;
+    }
+    currentUser = user;
+    document.getElementById('currentAdminEmail').textContent = user.email || user.id;
+    document.getElementById('lockError').textContent = '';
     lockScreen.classList.add('hidden');
     adminApp.classList.remove('hidden');
-    populateCategoryFilter();
-    renderAll();
+    await loadCloudDishes();
+  }
+
+  async function initAuth() {
+    if (!client) {
+      document.getElementById('lockError').textContent = 'Không tải được thư viện Supabase JS. Kiểm tra kết nối mạng.';
+      return;
+    }
+    const { data } = await client.auth.getSession();
+    if (data && data.session && data.session.user) {
+      await enterApp(data.session.user);
+    }
   }
 
   document.getElementById('lockForm').addEventListener('submit', async e => {
     e.preventDefault();
-    const val = document.getElementById('passInput').value;
-    const h = await sha256(val);
-    const saved = localStorage.getItem(PASS_KEY);
-    if (h === saved) {
-      sessionStorage.setItem(SESSION_KEY, '1');
-      document.getElementById('lockError').textContent = '';
-      document.getElementById('passInput').value = '';
-      unlockUI();
-    } else {
-      document.getElementById('lockError').textContent = 'Mật khẩu chưa đúng. Mặc định lần đầu: bepviet2026';
+    if (!client) return;
+    const email = document.getElementById('emailInput').value.trim();
+    const password = document.getElementById('passInput').value;
+    const btn = document.getElementById('loginSubmitBtn');
+    const errEl = document.getElementById('lockError');
+    errEl.textContent = '';
+    btn.disabled = true;
+    btn.textContent = 'Đang xác thực...';
+    try {
+      const { data, error } = await client.auth.signInWithPassword({ email, password });
+      if (error) {
+        errEl.textContent = 'Đăng nhập thất bại: ' + error.message;
+        return;
+      }
+      await enterApp(data.user);
+    } finally {
+      btn.disabled = false;
+      btn.textContent = 'Đăng nhập quản trị';
     }
   });
 
-  document.getElementById('lockBtn').addEventListener('click', () => {
-    sessionStorage.removeItem(SESSION_KEY);
+  document.getElementById('logoutBtn').addEventListener('click', async () => {
+    if (client) await client.auth.signOut();
+    currentUser = null;
     adminApp.classList.add('hidden');
     lockScreen.classList.remove('hidden');
+    document.getElementById('passInput').value = '';
   });
 
-  // Categories
+  async function loadCloudDishes() {
+    const { data, error } = await client
+      .from('dishes')
+      .select('*')
+      .order('sort_order', { ascending: true })
+      .order('created_at', { ascending: false });
+    if (error) {
+      toast('Lỗi tải dữ liệu Supabase: ' + error.message);
+      return;
+    }
+    dishes = (data || []).map(SB.rowToDish);
+    const banner = document.getElementById('syncBanner');
+    if (dishes.length === 0) {
+      banner.classList.remove('hidden');
+      document.getElementById('syncBannerText').textContent =
+        `Bảng public.dishes hiện đang trống. Bấm nút bên cạnh để đẩy toàn bộ ${BASE_DISHES.length} món gốc lên Supabase!`;
+    } else {
+      banner.classList.add('hidden');
+    }
+    populateCategoryFilter();
+    renderAll();
+  }
+
   function populateCategoryFilter() {
     const sel = document.getElementById('adminCategory');
     const prev = sel.value;
-    const cats = [...new Set(getMergedDishes().map(d => d.category).filter(Boolean))].sort((a, b) => a.localeCompare(b, 'vi'));
+    const cats = [...new Set(dishes.map(d => d.category).filter(Boolean))].sort((a, b) => a.localeCompare(b, 'vi'));
     sel.innerHTML = '<option value="all">Tất cả danh mục</option>' +
       cats.map(c => `<option value="${esc(c)}">${esc(c)}</option>`).join('');
     if (cats.includes(prev)) sel.value = prev;
   }
 
-  // Render dashboard & table
   function renderAll() {
-    const dishes = getMergedDishes();
     const totalSteps = dishes.reduce((sum, d) => sum + ((d.steps || []).length), 0);
+    const totalViews = dishes.reduce((sum, d) => sum + (Number(d.views) || 0), 0);
     const cats = new Set(dishes.map(d => d.category));
-    const changes = countLocalChanges();
 
     document.getElementById('statTotalDishes').textContent = dishes.length;
     document.getElementById('statTotalSteps').textContent = totalSteps.toLocaleString('vi-VN');
+    document.getElementById('statTotalViews').textContent = totalViews.toLocaleString('vi-VN');
     document.getElementById('statTotalCats').textContent = cats.size;
-    document.getElementById('statLocalChanges').textContent = changes;
 
-    const banner = document.getElementById('syncBanner');
-    if (changes > 0) {
-      banner.classList.remove('hidden');
-      document.getElementById('syncBannerText').textContent =
-        `Bạn có ${changes} thay đổi cục bộ chưa xuất bản (${overrides.added.length} mới, ${Object.keys(overrides.updated).length} đã sửa, ${overrides.deleted.length} đã ẩn). Đã hiển thị ngay trên trang chủ trình duyệt này!`;
-    } else {
-      banner.classList.add('hidden');
-    }
-
-    // Filter
     const q = normalizeVi(document.getElementById('adminSearch').value);
     const reg = document.getElementById('adminRegion').value;
     const cat = document.getElementById('adminCategory').value;
-    const st = document.getElementById('adminStatus').value;
+    const pub = document.getElementById('adminPubFilter').value;
 
     const filtered = dishes.filter(d => {
       if (reg !== 'all' && d.region !== reg) return false;
       if (cat !== 'all' && d.category !== cat) return false;
-      if (st !== 'all' && d._status !== st) return false;
+      if (pub === 'published' && d.isPublished === false) return false;
+      if (pub === 'draft' && d.isPublished !== false) return false;
       if (q) {
         const hay = normalizeVi([
           d.name, d.id, d.category, d.region,
@@ -201,22 +180,19 @@
       return true;
     });
 
-    document.getElementById('adminResultsCount').textContent = `Hiển thị ${filtered.length} / ${dishes.length} món ăn`;
+    document.getElementById('adminResultsCount').textContent = `Hiển thị ${filtered.length} / ${dishes.length} món ăn (trực tiếp từ Supabase)`;
 
     const tbody = document.getElementById('dishTableBody');
     if (filtered.length === 0) {
-      tbody.innerHTML = '<tr><td colspan="5" style="text-align:center; padding:32px; color:var(--ink-soft);">Không tìm thấy món phù hợp.</td></tr>';
+      tbody.innerHTML = '<tr><td colspan="6" style="text-align:center; padding:32px; color:var(--ink-soft);">Không tìm thấy món phù hợp.</td></tr>';
       return;
     }
 
     tbody.innerHTML = filtered.map(d => {
-      const badge = d._status === 'new'
-        ? '<span class="tag tag-new">Mới thêm</span>'
-        : d._status === 'edited'
-          ? '<span class="tag tag-edited">Đã sửa</span>'
-          : '<span class="tag tag-base">Gốc</span>';
+      const badge = d.isPublished !== false
+        ? '<span class="tag tag-new">Công khai</span>'
+        : '<span class="tag tag-edited">Bản nháp</span>';
       const img = d.image || `./public/images/${d.id}.jpg`;
-      const stepsLen = (d.steps || []).length;
       return `
         <tr>
           <td>
@@ -229,7 +205,8 @@
             </div>
           </td>
           <td>${esc(d.region || '')} · <strong>${esc(d.category || '')}</strong><br /><span style="font-size:12px; color:var(--ink-soft);">${esc(d.occasion || '')}</span></td>
-          <td>${esc(d.timeMinutes || 0)} phút · <strong>${stepsLen} bước</strong><br /><span style="font-size:12px; color:var(--ink-soft);">${esc(d.calories || '')}</span></td>
+          <td>${esc(d.timeMinutes || 0)} phút · <strong>${(d.steps || []).length} bước</strong><br /><span style="font-size:12px; color:var(--ink-soft);">${esc(d.calories || '')}</span></td>
+          <td><strong>${(Number(d.views) || 0).toLocaleString('vi-VN')}</strong></td>
           <td>${badge}</td>
           <td>
             <div class="row-actions">
@@ -244,34 +221,33 @@
     }).join('');
   }
 
-  ['adminSearch', 'adminRegion', 'adminCategory', 'adminStatus'].forEach(id => {
+  ['adminSearch', 'adminRegion', 'adminCategory', 'adminPubFilter'].forEach(id => {
     document.getElementById(id).addEventListener('input', renderAll);
     document.getElementById(id).addEventListener('change', renderAll);
   });
 
-  document.getElementById('dishTableBody').addEventListener('click', e => {
+  document.getElementById('dishTableBody').addEventListener('click', async e => {
     const btn = e.target.closest('button[data-act]');
     if (!btn) return;
     const { act, id } = btn.dataset;
-    const dish = getMergedDishes().find(d => d.id === id);
+    const dish = dishes.find(d => d.id === id);
     if (!dish) return;
     if (act === 'edit') openEditor(dish);
     else if (act === 'dup') {
       const copy = JSON.parse(JSON.stringify(dish));
-      delete copy._status;
       copy.id = dish.id + '-copy';
       copy.name = dish.name + ' (Bản sao)';
+      copy.views = 0;
       openEditor(copy, true);
     } else if (act === 'del') {
-      if (!confirm(`Xóa món "${dish.name}" khỏi danh sách?`)) return;
-      const inAdded = overrides.added.findIndex(x => x.id === id);
-      if (inAdded >= 0) overrides.added.splice(inAdded, 1);
-      delete overrides.updated[id];
-      if (BASE_MAP.has(id) && !overrides.deleted.includes(id)) overrides.deleted.push(id);
-      writeJson(OVERRIDES_KEY, overrides);
-      populateCategoryFilter();
-      renderAll();
-      toast(`Đã xóa "${dish.name}".`);
+      if (!confirm(`Xóa vĩnh viễn món "${dish.name}" trên Supabase?`)) return;
+      const { error } = await client.from('dishes').delete().eq('id', id);
+      if (error) {
+        toast('Lỗi xóa: ' + error.message);
+        return;
+      }
+      toast(`Đã xóa "${dish.name}" trên Supabase.`);
+      await loadCloudDishes();
     }
   });
 
@@ -301,11 +277,13 @@
     document.getElementById('fTime').value = dish?.timeMinutes || 35;
     document.getElementById('fServings').value = dish?.servings || 4;
     document.getElementById('fCalories').value = dish?.calories || '400 kcal/phần';
+    document.getElementById('fPublished').value = dish?.isPublished === false ? 'false' : 'true';
     document.getElementById('fDesc').value = dish?.description || '';
     const imgVal = dish?.image || './public/images/hero-tet-feast.jpg';
     document.getElementById('fImage').value = imgVal;
     document.getElementById('fImagePreview').src = imgVal;
     document.getElementById('fPairWith').value = (dish?.pairWith || []).join(', ');
+    document.getElementById('uploadImgStatus').textContent = 'Ảnh tự động nén tối ưu (JPEG ≤ 1200px) và lưu tại bucket dish-images.';
 
     draftIngredients = JSON.parse(JSON.stringify(dish?.ingredients || [
       { group: 'Nguyên liệu chính', item: '', amount: 500, unit: 'g' }
@@ -340,35 +318,52 @@
     document.getElementById('fImagePreview').src = e.target.value.trim() || './public/images/hero-tet-feast.jpg';
   });
 
-  // Image compress to JPEG dataURL for quick preview/local storage
+  // Upload compressed JPEG directly to Supabase Storage bucket `dish-images`
   document.getElementById('fImageFile').addEventListener('change', e => {
     const file = e.target.files?.[0];
-    if (!file) return;
+    if (!file || !client) return;
+    const statusEl = document.getElementById('uploadImgStatus');
+    statusEl.textContent = 'Đang nén và tải ảnh lên Supabase Storage...';
     const reader = new FileReader();
     reader.onload = ev => {
       const img = new Image();
       img.onload = () => {
-        const maxW = 900;
+        const maxW = 1200;
         const scale = Math.min(1, maxW / img.width);
         const canvas = document.createElement('canvas');
         canvas.width = Math.round(img.width * scale);
         canvas.height = Math.round(img.height * scale);
-        const ctx = canvas.getContext('2d');
-        ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
-        const dataUrl = canvas.toDataURL('image/jpeg', 0.82);
-        document.getElementById('fImage').value = dataUrl;
-        document.getElementById('fImagePreview').src = dataUrl;
-        toast('Đã nén và gắn ảnh từ máy.');
+        canvas.getContext('2d').drawImage(img, 0, 0, canvas.width, canvas.height);
+        canvas.toBlob(async blob => {
+          if (!blob) {
+            statusEl.textContent = 'Không thể nén ảnh.';
+            return;
+          }
+          const slug = slugify(document.getElementById('fId').value || document.getElementById('fName').value || 'dish');
+          const filePath = `${slug}-${Date.now()}.jpg`;
+          const { error } = await client.storage
+            .from(SB.bucket)
+            .upload(filePath, blob, { contentType: 'image/jpeg', upsert: true });
+          if (error) {
+            statusEl.textContent = 'Lỗi tải ảnh: ' + error.message;
+            toast('Lỗi upload ảnh: ' + error.message);
+            return;
+          }
+          const { data: pub } = client.storage.from(SB.bucket).getPublicUrl(filePath);
+          document.getElementById('fImage').value = pub.publicUrl;
+          document.getElementById('fImagePreview').src = pub.publicUrl;
+          statusEl.textContent = '✓ Đã tải ảnh lên Supabase Storage CDN!';
+          toast('Upload ảnh thành công!');
+        }, 'image/jpeg', 0.86);
       };
       img.src = ev.target.result;
     };
     reader.readAsDataURL(file);
+    e.target.value = '';
   });
 
-  // Ingredients dynamic editor
   function renderIngList() {
-    const box = document.getElementById('ingList');
-    box.innerHTML = draftIngredients.map((ing, i) => `
+    document.getElementById('ingList').innerHTML = draftIngredients.map((ing, i) => `
       <div class="list-row ing-row" data-i="${i}">
         <input class="input" data-k="group" placeholder="Nhóm" value="${esc(ing.group || '')}" />
         <input class="input" data-k="item" placeholder="Tên nguyên liệu" value="${esc(ing.item || '')}" />
@@ -396,10 +391,8 @@
     renderIngList();
   });
 
-  // Steps dynamic editor (NO 4-step cap!)
   function renderStepList() {
-    const box = document.getElementById('stepList');
-    box.innerHTML = draftSteps.map((st, i) => `
+    document.getElementById('stepList').innerHTML = draftSteps.map((st, i) => `
       <div class="list-row" data-i="${i}">
         <div class="step-head">
           <span class="step-num">Bước ${i + 1}</span>
@@ -436,11 +429,7 @@
   });
   document.getElementById('stepList').addEventListener('click', e => {
     const rm = e.target.closest('[data-rm-step]');
-    if (rm) {
-      draftSteps.splice(Number(rm.dataset.rmStep), 1);
-      renderStepList();
-      return;
-    }
+    if (rm) { draftSteps.splice(Number(rm.dataset.rmStep), 1); renderStepList(); return; }
     const mv = e.target.closest('[data-mv-step]');
     if (mv) {
       const idx = Number(mv.dataset.mvStep);
@@ -452,10 +441,8 @@
     }
   });
 
-  // Tips dynamic editor
   function renderTipList() {
-    const box = document.getElementById('tipList');
-    box.innerHTML = draftTips.map((t, i) => `
+    document.getElementById('tipList').innerHTML = draftTips.map((t, i) => `
       <div class="list-row tip-row" data-i="${i}">
         <input class="input" data-k="tip" placeholder="Nhập mẹo nấu ăn..." value="${esc(t || '')}" />
         <button type="button" class="btn btn-danger btn-sm" data-rm-tip="${i}">✕</button>
@@ -472,30 +459,18 @@
   });
   document.getElementById('tipList').addEventListener('click', e => {
     const btn = e.target.closest('[data-rm-tip]');
-    if (btn) {
-      draftTips.splice(Number(btn.dataset.rmTip), 1);
-      renderTipList();
-    }
+    if (btn) { draftTips.splice(Number(btn.dataset.rmTip), 1); renderTipList(); }
   });
 
-  // Save dish
-  document.getElementById('saveDishBtn').addEventListener('click', () => {
+  // Save directly to Supabase
+  document.getElementById('saveDishBtn').addEventListener('click', async () => {
     const name = document.getElementById('fName').value.trim();
     const id = slugify(document.getElementById('fId').value.trim() || name);
     const description = document.getElementById('fDesc').value.trim();
-
     if (!name || !id) {
       switchTab('info');
       toast('Vui lòng nhập Tên món và Mã URL (ID).');
       return;
-    }
-    if (!editingOriginalId) {
-      const exists = getMergedDishes().some(d => d.id === id);
-      if (exists) {
-        switchTab('info');
-        toast(`Mã "${id}" đã tồn tại. Hãy đổi mã khác.`);
-        return;
-      }
     }
 
     const ingredients = draftIngredients
@@ -510,10 +485,7 @@
     const steps = draftSteps
       .filter(x => (x.title || '').trim() || (x.detail || '').trim())
       .map(x => {
-        const obj = {
-          title: (x.title || 'Bước thực hiện').trim(),
-          detail: (x.detail || '').trim()
-        };
+        const obj = { title: (x.title || 'Bước thực hiện').trim(), detail: (x.detail || '').trim() };
         if (Number(x.timerSeconds) > 0) obj.timerSeconds = Number(x.timerSeconds);
         if ((x.tip || '').trim()) obj.tip = x.tip.trim();
         return obj;
@@ -540,39 +512,74 @@
       ingredients,
       steps,
       tips: draftTips.map(t => (t || '').trim()).filter(Boolean),
-      pairWith: document.getElementById('fPairWith').value.split(',').map(s => s.trim()).filter(Boolean)
+      pairWith: document.getElementById('fPairWith').value.split(',').map(s => s.trim()).filter(Boolean),
+      isPublished: document.getElementById('fPublished').value === 'true'
     };
 
-    if (editingOriginalId) {
-      const idxAdded = overrides.added.findIndex(x => x.id === editingOriginalId);
-      if (idxAdded >= 0) overrides.added[idxAdded] = dishObj;
-      else overrides.updated[editingOriginalId] = dishObj;
-    } else {
-      overrides.deleted = overrides.deleted.filter(x => x !== id);
-      overrides.added.unshift(dishObj);
+    const btn = document.getElementById('saveDishBtn');
+    btn.disabled = true;
+    btn.textContent = 'Đang lưu...';
+    try {
+      const sortOrder = editingOriginalId ? undefined : 1;
+      const row = SB.dishToRow(dishObj, sortOrder);
+      const { error } = editingOriginalId
+        ? await client.from('dishes').update(row).eq('id', editingOriginalId)
+        : await client.from('dishes').upsert(row, { onConflict: 'id' });
+      if (error) {
+        toast('Lỗi lưu Supabase: ' + error.message);
+        return;
+      }
+      closeEditor();
+      await loadCloudDishes();
+      toast(`✓ Đã lưu live "${name}" (${steps.length} bước) lên Supabase!`);
+    } finally {
+      btn.disabled = false;
+      btn.textContent = '☁️ Lưu lên Supabase';
     }
-
-    writeJson(OVERRIDES_KEY, overrides);
-    populateCategoryFilter();
-    renderAll();
-    closeEditor();
-    toast(`Đã lưu "${name}" (${steps.length} bước).`);
   });
 
-  // Publish / Backup Modal
-  const publishModal = document.getElementById('publishModal');
-  function openPublish() {
-    const cfg = readJson(GH_CFG_KEY, {});
-    if (cfg.repo) document.getElementById('ghRepo').value = cfg.repo;
-    if (cfg.branch) document.getElementById('ghBranch').value = cfg.branch;
-    if (cfg.token) document.getElementById('ghToken').value = cfg.token;
-    document.getElementById('ghStatus').textContent = '';
-    document.getElementById('passStatus').textContent = '';
-    publishModal.classList.remove('hidden');
+  // Seed 159 original dishes to Supabase
+  async function seedBaseDishes(statusEl) {
+    if (!BASE_DISHES.length) return;
+    if (statusEl) {
+      statusEl.classList.remove('err');
+      statusEl.textContent = `Đang đẩy ${BASE_DISHES.length} món lên Supabase...`;
+    }
+    try {
+      const chunkSize = 40;
+      for (let i = 0; i < BASE_DISHES.length; i += chunkSize) {
+        const rows = BASE_DISHES.slice(i, i + chunkSize).map((d, idx) => SB.dishToRow(d, i + idx + 1));
+        const { error } = await client.from('dishes').upsert(rows, { onConflict: 'id' });
+        if (error) throw error;
+        if (statusEl) statusEl.textContent = `Đã đồng bộ ${Math.min(i + chunkSize, BASE_DISHES.length)} / ${BASE_DISHES.length} món...`;
+      }
+      if (statusEl) statusEl.textContent = `✓ Đã đồng bộ hoàn tất ${BASE_DISHES.length} món lên Supabase!`;
+      toast(`Đồng bộ xong ${BASE_DISHES.length} món!`);
+      await loadCloudDishes();
+    } catch (err) {
+      if (statusEl) {
+        statusEl.classList.add('err');
+        statusEl.textContent = 'Lỗi đồng bộ: ' + err.message;
+      }
+      toast('Lỗi đồng bộ: ' + err.message);
+    }
   }
-  document.getElementById('openPublishBtn').addEventListener('click', openPublish);
-  document.getElementById('bannerPublishBtn').addEventListener('click', openPublish);
+
+  const publishModal = document.getElementById('publishModal');
+  document.getElementById('openPublishBtn').addEventListener('click', () => {
+    document.getElementById('seedStatus').textContent = '';
+    publishModal.classList.remove('hidden');
+  });
   document.getElementById('closePublishBtn').addEventListener('click', () => publishModal.classList.add('hidden'));
+  document.getElementById('seedSupabaseBtn').addEventListener('click', () => seedBaseDishes(document.getElementById('seedStatus')));
+  document.getElementById('bannerSeedBtn').addEventListener('click', () => {
+    publishModal.classList.remove('hidden');
+    seedBaseDishes(document.getElementById('seedStatus'));
+  });
+  document.getElementById('refreshCloudBtn').addEventListener('click', async () => {
+    await loadCloudDishes();
+    toast('Đã tải lại dữ liệu mới nhất từ Supabase.');
+  });
 
   function downloadFile(filename, content, mime) {
     const blob = new Blob([content], { type: mime });
@@ -586,146 +593,19 @@
     URL.revokeObjectURL(url);
   }
 
+  function exportObj() {
+    const clean = dishes.map(({ isPublished, views, sortOrder, ...rest }) => rest);
+    return { dishes: clean, feasts: BASE_DATA.feasts || [] };
+  }
   document.getElementById('exportJsonBtn').addEventListener('click', () => {
-    const data = getCleanExportData();
+    const data = exportObj();
     downloadFile('recipes.json', JSON.stringify(data, null, 2) + '\n', 'application/json');
     toast(`Đã tải recipes.json (${data.dishes.length} món).`);
   });
   document.getElementById('exportJsBtn').addEventListener('click', () => {
-    const data = getCleanExportData();
+    const data = exportObj();
     downloadFile('recipes.js', 'window.TET_RECIPES_DATA = ' + JSON.stringify(data, null, 2) + ';\n', 'text/javascript');
     toast(`Đã tải recipes.js (${data.dishes.length} món).`);
-  });
-
-  document.getElementById('importJsonInput').addEventListener('change', e => {
-    const file = e.target.files?.[0];
-    if (!file) return;
-    const reader = new FileReader();
-    reader.onload = ev => {
-      try {
-        const parsed = JSON.parse(ev.target.result);
-        const list = Array.isArray(parsed) ? parsed : (parsed.dishes || []);
-        if (!Array.isArray(list) || list.length === 0) throw new Error('Không thấy mảng dishes.');
-        let imported = 0;
-        for (const item of list) {
-          if (!item.id || !item.name) continue;
-          if (BASE_MAP.has(item.id)) overrides.updated[item.id] = item;
-          else {
-            const idx = overrides.added.findIndex(x => x.id === item.id);
-            if (idx >= 0) overrides.added[idx] = item;
-            else overrides.added.push(item);
-          }
-          imported++;
-        }
-        writeJson(OVERRIDES_KEY, overrides);
-        populateCategoryFilter();
-        renderAll();
-        toast(`Đã nhập ${imported} món từ file JSON.`);
-      } catch (err) {
-        toast('File JSON không hợp lệ: ' + err.message);
-      }
-      e.target.value = '';
-    };
-    reader.readAsText(file);
-  });
-
-  // Publish directly to GitHub via Contents API
-  function b64EncodeUnicode(str) {
-    const bytes = new TextEncoder().encode(str);
-    let bin = '';
-    for (let i = 0; i < bytes.length; i += 0x8000) {
-      bin += String.fromCharCode(...bytes.subarray(i, i + 0x8000));
-    }
-    return btoa(bin);
-  }
-
-  async function ghPutFile(repo, branch, path, content, message, token) {
-    const api = `https://api.github.com/repos/${repo}/contents/${path}`;
-    const headers = {
-      'Authorization': `Bearer ${token}`,
-      'Accept': 'application/vnd.github+json',
-      'Content-Type': 'application/json'
-    };
-    const getRes = await fetch(`${api}?ref=${encodeURIComponent(branch)}`, { headers });
-    let sha;
-    if (getRes.ok) {
-      const info = await getRes.json();
-      sha = info.sha;
-    } else if (getRes.status !== 404) {
-      throw new Error(`Không đọc được ${path} (HTTP ${getRes.status})`);
-    }
-    const putRes = await fetch(api, {
-      method: 'PUT',
-      headers,
-      body: JSON.stringify({
-        message,
-        content: b64EncodeUnicode(content),
-        branch,
-        ...(sha ? { sha } : {})
-      })
-    });
-    if (!putRes.ok) {
-      const err = await putRes.json().catch(() => ({}));
-      throw new Error(err.message || `Lỗi ghi ${path} (HTTP ${putRes.status})`);
-    }
-    return putRes.json();
-  }
-
-  document.getElementById('publishGhBtn').addEventListener('click', async () => {
-    const repo = document.getElementById('ghRepo').value.trim();
-    const branch = document.getElementById('ghBranch').value.trim() || 'main';
-    const token = document.getElementById('ghToken').value.trim();
-    const message = document.getElementById('ghCommitMsg').value.trim() || 'chore(admin): update dishes';
-    const st = document.getElementById('ghStatus');
-    st.classList.remove('err');
-
-    if (!repo || !token) {
-      st.classList.add('err');
-      st.textContent = 'Vui lòng nhập đầy đủ Repo GitHub và Token (PAT).';
-      return;
-    }
-    writeJson(GH_CFG_KEY, { repo, branch, token });
-
-    try {
-      const data = getCleanExportData();
-      const jsonStr = JSON.stringify(data, null, 2) + '\n';
-      const jsStr = 'window.TET_RECIPES_DATA = ' + jsonStr.trimEnd() + ';\n';
-      st.textContent = 'Đang gửi src/data/recipes.json lên GitHub...';
-      await ghPutFile(repo, branch, 'src/data/recipes.json', jsonStr, message, token);
-      st.textContent = 'Đang gửi src/data/recipes.js lên GitHub...';
-      await ghPutFile(repo, branch, 'src/data/recipes.js', jsStr, message, token);
-      st.textContent = `✓ Đã đăng thành công ${data.dishes.length} món lên ${repo}@${branch}! Vercel sẽ tự động build bản mới sau ~15–30 giây.`;
-      toast('Xuất bản GitHub thành công!');
-    } catch (err) {
-      st.classList.add('err');
-      st.textContent = 'Lỗi xuất bản: ' + err.message;
-    }
-  });
-
-  // Change password
-  document.getElementById('changePassBtn').addEventListener('click', async () => {
-    const val = document.getElementById('newPassInput').value;
-    const st = document.getElementById('passStatus');
-    st.classList.remove('err');
-    if (val.length < 6) {
-      st.classList.add('err');
-      st.textContent = 'Mật khẩu phải có ít nhất 6 ký tự.';
-      return;
-    }
-    localStorage.setItem(PASS_KEY, await sha256(val));
-    document.getElementById('newPassInput').value = '';
-    st.textContent = '✓ Đã cập nhật mật khẩu quản trị!';
-  });
-
-  // Reset local overrides
-  document.getElementById('resetLocalBtn').addEventListener('click', () => {
-    if (!confirm('Xóa toàn bộ thay đổi cục bộ và quay về dữ liệu gốc?')) return;
-    overrides = { added: [], updated: {}, deleted: [] };
-    localStorage.removeItem(OVERRIDES_KEY);
-    populateCategoryFilter();
-    renderAll();
-    publishModal.classList.add('hidden');
-    toast('Đã đặt lại về dữ liệu gốc.');
   });
 
   initAuth();
